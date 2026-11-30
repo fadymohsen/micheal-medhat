@@ -2,7 +2,22 @@
 
 import { FormEvent, useState } from 'react';
 
-export default function ContactForm() {
+interface ContactFormProps {
+  contactEmail?: string;
+  formHelpText?: string;
+  opportunityOptions?: string[];
+}
+
+export default function ContactForm({
+  contactEmail = 'micamedhat@gmail.com',
+  formHelpText = 'With the Node server your enquiry is stored securely on the server; when viewed as a standalone file or static host, your email application opens instead.',
+  opportunityOptions = [
+    'Project collaboration',
+    'Creative leadership opportunity',
+    'Speaking / advisory',
+    'Other conversation',
+  ],
+}: ContactFormProps) {
   const [status, setStatus] = useState('');
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -10,7 +25,7 @@ export default function ContactForm() {
     const fd = new FormData(e.currentTarget);
     const kind = String(fd.get('opportunity') || 'Collaboration');
     const msg = `Name: ${fd.get('name')}\nEmail: ${fd.get('email')}\nCompany: ${fd.get('company')}\nType: ${kind}\n\n${fd.get('message')}`;
-    const mailFallback = `mailto:micamedhat@gmail.com?subject=${encodeURIComponent('Website inquiry — ' + kind)}&body=${encodeURIComponent(msg)}`;
+    const mailFallback = `mailto:${contactEmail}?subject=${encodeURIComponent('Website inquiry — ' + kind)}&body=${encodeURIComponent(msg)}`;
 
     const body = {
       name: String(fd.get('name') || ''),
@@ -67,10 +82,9 @@ export default function ContactForm() {
       <label>
         Type of opportunity
         <select className="input" name="opportunity">
-          <option>Project collaboration</option>
-          <option>Creative leadership opportunity</option>
-          <option>Speaking / advisory</option>
-          <option>Other conversation</option>
+          {opportunityOptions.map((opt) => (
+            <option key={opt}>{opt}</option>
+          ))}
         </select>
       </label>
 
@@ -100,16 +114,11 @@ export default function ContactForm() {
         SEND MY ENQUIRY ↗
       </button>
 
-      {status && (
-        <p aria-live="polite" className="form-help" id="formStatus" role="status">
-          {status}
-        </p>
-      )}
-
-      <p className="form-help">
-        With the Node server your enquiry is stored securely; without it, your email application
-        opens instead.
+      <p aria-live="polite" className="form-help" id="formStatus" role="status">
+        {status}
       </p>
+
+      <p className="form-help">{formHelpText}</p>
     </form>
   );
 }

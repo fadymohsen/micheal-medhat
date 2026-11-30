@@ -22,7 +22,8 @@
         "Nissan Patrol — 75th Anniversary",
         "../case-studies/nissan-patrol-75/index.html"
       ]
-    ]
+    ],
+    "id": "role-promovision"
   },
   {
     "period": "NOV 2024 — PRESENT",
@@ -38,7 +39,8 @@
       "Support strategic client presentations and align creative ambition with delivery constraints, team capability and audience relevance."
     ],
     "lens": "Experiential strategy · Creative consultancy",
-    "links": []
+    "links": [],
+    "id": "role-innovation-dynamics"
   },
   {
     "period": "MAR 2025 — PRESENT",
@@ -54,7 +56,8 @@
       "Work across stakeholder alignment, messaging architecture, concept review and practical communication planning."
     ],
     "lens": "Brand communications · Organizational storytelling",
-    "links": []
+    "links": [],
+    "id": "role-adwia"
   },
   {
     "period": "NOV 2023 — NOV 2024",
@@ -70,7 +73,8 @@
       "Presented creative territories to leadership teams and brought clearer decision-making and production discipline to complex, multi-market work."
     ],
     "lens": "Regional leadership · Stakeholder advisory",
-    "links": []
+    "links": [],
+    "id": "role-intermark-network"
   },
   {
     "period": "DEC 2022 — NOV 2023",
@@ -86,7 +90,8 @@
       "Collaborated closely with account and production partners to translate briefs into viable, well-presented creative systems."
     ],
     "lens": "Team leadership · Integrated campaigns",
-    "links": []
+    "links": [],
+    "id": "role-tamav-advertising"
   },
   {
     "period": "JUL 2021 — DEC 2022",
@@ -107,7 +112,8 @@
         "Explore published work",
         "../work/index.html"
       ]
-    ]
+    ],
+    "id": "role-creative-advertising-thinking-cat"
   },
   {
     "period": "SEP 2018 — JUL 2021",
@@ -128,7 +134,8 @@
         "Explore case studies",
         "../work/index.html"
       ]
-    ]
+    ],
+    "id": "role-brandmark"
   },
   {
     "period": "JUL 2017 — JUN 2018",
@@ -149,7 +156,8 @@
         "Explore portfolio",
         "../work/index.html"
       ]
-    ]
+    ],
+    "id": "role-intermark-associate"
   },
   {
     "period": "2017",
@@ -164,7 +172,8 @@
       "Strengthened the craft foundation used later to lead integrated creative teams."
     ],
     "lens": "Creative craft",
-    "links": []
+    "links": [],
+    "id": "role-the-hub-advertising"
   },
   {
     "period": "2015 — 2017",
@@ -179,7 +188,8 @@
       "Worked with creative and production teams to refine concepts and maintain visual standards."
     ],
     "lens": "Visual storytelling and production",
-    "links": []
+    "links": [],
+    "id": "role-intermark-early"
   },
   {
     "period": "2014 — 2015",
@@ -194,7 +204,8 @@
       "Developed foundations in layout, brand consistency and production-ready design."
     ],
     "lens": "In-house design foundations",
-    "links": []
+    "links": [],
+    "id": "role-tcl-egypt"
   },
   {
     "period": "2010 — 2012",
@@ -208,6 +219,7 @@
       "Worked on graphic-design projects before moving into in-house and agency environments."
     ],
     "lens": "Early freelance work (historical portfolio)",
-    "links": []
+    "links": [],
+    "id": "role-independent-freelance"
   }
 ]

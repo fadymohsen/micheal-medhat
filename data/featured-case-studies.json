@@ -10,23 +10,33 @@
     "gallery": [
       {
         "src": "assets/source-images/nissan-master-56-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-master-57-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-master-59-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-master-68-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-pitch-16-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Nissan Oman needed a social identity spanning a broad vehicle range and a place with distinctive heritage, landscapes and different driving motivations. A consistent brand platform had to remain relevant to local audiences without making every vehicle post feel interchangeable.",
@@ -42,7 +52,17 @@
     "source": "Nissan Horizon Pitch and Nissan Oman Horizon Presentation (internal proposal)",
     "subtitle": "90-day automotive content ecosystem",
     "public": false,
-    "link": ""
+    "link": "",
+    "cardHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "caseHero": "assets/source-images/nissan-master-57-1.webp",
+    "caseHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "notice": "Internal creative work or proposal. Images are source-deck visuals, not proof that the campaign or event was executed. Public use requires client and agency permission.",
+    "sourceTextHeading": "Selected creative thinking",
+    "sourceTexts": [
+      "One heritage. Different expressions.",
+      "Nissan meets art.",
+      "Into the Horizon — editorial storytelling for distinct vehicle personalities."
+    ]
   },
   {
     "slug": "nissan-patrol-75",
@@ -55,35 +75,51 @@
     "gallery": [
       {
         "src": "assets/source-images/nissan-master-79-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-master-80-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-master-81-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-master-82-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-master-83-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-master-84-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-master-85-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-master-86-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Celebrate 75 years of the Nissan Patrol while keeping the work rooted in Oman, rather than treating heritage as nostalgia detached from the present.",
@@ -99,7 +135,17 @@
     "source": "Nissan Oman Horizon Presentation — Direction IV, slides 79–86",
     "subtitle": "Patrol anniversary visual world",
     "public": false,
-    "link": ""
+    "link": "",
+    "cardHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "caseHero": "assets/source-images/nissan-master-85-1.webp",
+    "caseHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "notice": "Internal creative work or proposal. Images are source-deck visuals, not proof that the campaign or event was executed. Public use requires client and agency permission.",
+    "sourceTextHeading": "Heritage campaign language",
+    "sourceTexts": [
+      "75 Years. One Presence.",
+      "Patrol Through the Years.",
+      "The Patrol Heritage Gallery."
+    ]
   },
   {
     "slug": "nissan-oman-billboard",
@@ -112,27 +158,39 @@
     "gallery": [
       {
         "src": "assets/source-images/nissan-billboard-01-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-billboard-02-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-billboard-03-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-billboard-04-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-billboard-05-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-billboard-06-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Develop a bold outdoor expression for Nissan Patrol that respects Oman National Day and looks coherent at billboard scale.",
@@ -148,7 +206,17 @@
     "source": "Nissan Patrol Oman National Day — billboard concept and slogan rationales (6-slide deck)",
     "subtitle": "Outdoor / OOH visual development",
     "public": false,
-    "link": ""
+    "link": "",
+    "cardHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "caseHero": "assets/source-images/nissan-billboard-05-1.webp",
+    "caseHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "notice": "Internal creative work or proposal. Images are source-deck visuals, not proof that the campaign or event was executed. Public use requires client and agency permission.",
+    "sourceTextHeading": "Billboard headline territories",
+    "sourceTexts": [
+      "Glory Renewed. History Retold.",
+      "Resolve Advances. Identity Endures.",
+      "A Road We Weave. A Tomorrow We Shape."
+    ]
   },
   {
     "slug": "nissan-social-film",
@@ -161,7 +229,9 @@
     "gallery": [
       {
         "src": "assets/source-images/nissan-pitch-16-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Give Nissan Oman a high-quality editorial campaign, rather than a feed of interchangeable product images.",
@@ -177,7 +247,17 @@
     "source": "Nissan Horizon Pitch — content, creators and social distribution pages",
     "subtitle": "Video/storyboard design — source preview, not final footage",
     "public": false,
-    "link": ""
+    "link": "",
+    "cardHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "caseHero": "assets/source-images/nissan-pitch-16-1.webp",
+    "caseHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "notice": "Internal creative work or proposal. Images are source-deck visuals, not proof that the campaign or event was executed. Public use requires client and agency permission.",
+    "sourceTextHeading": "Film / social storytelling",
+    "sourceTexts": [
+      "Living Heritage",
+      "Every Road Has a Story.",
+      "Before the Drive."
+    ]
   },
   {
     "slug": "nissan-anniversary-experience",
@@ -190,15 +270,21 @@
     "gallery": [
       {
         "src": "assets/source-images/nissan-master-79-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-master-80-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/nissan-master-85-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Translate the Patrol anniversary into a physical environment that encourages visitors to understand and experience its legacy.",
@@ -214,7 +300,11 @@
     "source": "Nissan Mall of Oman 75th Anniversary Canva proposal / Patrol layouts",
     "subtitle": "Exhibition & automotive heritage storytelling",
     "public": false,
-    "link": ""
+    "link": "",
+    "cardHeroAlt": "Patrol 75th — Mall Experience — Nissan Patrol creative artwork",
+    "caseHero": "assets/nissan-patrol-real.webp",
+    "caseHeroAlt": "Patrol 75th — Mall Experience original presentation artwork",
+    "notice": "Internal creative work or proposal. Images are source-deck visuals, not proof that the campaign or event was executed. Public use requires client and agency permission."
   },
   {
     "slug": "sanofi-one-pulse",
@@ -227,15 +317,21 @@
     "gallery": [
       {
         "src": "assets/source-images/sanofi-onepulse-03-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/sanofi-onepulse-10-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/sanofi-onepulse-20-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Create clarity, ownership and connected action for Sanofi Greater Gulf Cycle Meeting 2027, across functions, markets and a large regional audience.",
@@ -251,7 +347,18 @@
     "source": "Sanofi ONE PULSE Creative Proposal (33 slides) — confidential",
     "subtitle": "Creative system / leadership communication",
     "public": false,
-    "link": ""
+    "link": "",
+    "cardHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "caseHero": "assets/source-images/sanofi-onepulse-20-1.webp",
+    "caseHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "notice": "Internal creative work or proposal. Images are source-deck visuals, not proof that the campaign or event was executed. Public use requires client and agency permission.",
+    "sourceTextHeading": "Campaign narrative fragments",
+    "sourceTexts": [
+      "A Clear Decision. A Connected Response.",
+      "Cut Through the Noise",
+      "Own the Decision",
+      "Connect the Force"
+    ]
   },
   {
     "slug": "baxfendy-jump-experience",
@@ -264,51 +371,75 @@
     "gallery": [
       {
         "src": "assets/source-images/baxfendy-03-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/baxfendy-04-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/baxfendy-06-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/baxfendy-09-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/baxfendy-12-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/baxfendy-15-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/baxfendy-18-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/baxfendy-22-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/baxfendy-25-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/baxfendy-31-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/baxfendy-33-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/baxfendy-39-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Turn a narrow event foyer into a purposeful scientific storytelling environment that sets the context before healthcare professionals enter the main session.",
@@ -324,7 +455,19 @@
     "source": "BAXFENDY Foyer Event Flow Plan EN Final (46-slide confidential proposal)",
     "subtitle": "Eight connected scientific touchpoints",
     "public": false,
-    "link": ""
+    "link": "",
+    "cardHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "caseHero": "assets/source-images/baxfendy-03-1.webp",
+    "caseHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "notice": "Internal creative work or proposal. Images are source-deck visuals, not proof that the campaign or event was executed. Public use requires client and agency permission.",
+    "sourceTextHeading": "Experiential story chapters",
+    "sourceTexts": [
+      "From Free Fall to Targeted Control",
+      "Pre-Flight Check-in",
+      "The Wind Tunnel Entry",
+      "The Descent in Numbers",
+      "Landing Zone: Cleared for Touchdown"
+    ]
   },
   {
     "slug": "repatha-prevention-map",
@@ -337,47 +480,69 @@
     "gallery": [
       {
         "src": "assets/source-images/repatha-gps-02-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/repatha-gps-05-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/repatha-gps-09-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/repatha-gps-13-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/repatha-gps-19-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/repatha-gps-20-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/repatha-gps-21-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/repatha-gps-22-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/repatha-gps-23-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/repatha-gps-24-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/repatha-gps-25-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Introduce the next chapter of a cardiovascular prevention conversation to HCPs without turning a complex clinical discussion into an abstract promise.",
@@ -393,7 +558,16 @@
     "source": "Repatha GPS Complete Event Story — VESALIUS-CV scientific event proposal",
     "subtitle": "Human-body map / integrated HCP experience",
     "public": false,
-    "link": ""
+    "link": "",
+    "cardHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "caseHero": "assets/source-images/repatha-gps-02-1.webp",
+    "caseHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "notice": "Internal creative work or proposal. Images are source-deck visuals, not proof that the campaign or event was executed. Public use requires client and agency permission.",
+    "sourceTextHeading": "Creative framing",
+    "sourceTexts": [
+      "Every route belongs to a person.",
+      "Prevention Finds a Way."
+    ]
   },
   {
     "slug": "repatha-new-orbit",
@@ -406,15 +580,21 @@
     "gallery": [
       {
         "src": "assets/source-images/repatha-orbit-01-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/repatha-orbit-04-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/repatha-orbit-06-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Develop an inspiring scientific reveal for the VESALIUS-CV story while keeping the patient and clinical decision in view.",
@@ -430,7 +610,16 @@
     "source": "Repatha Two Concepts Story Rationale — Orbit direction",
     "subtitle": "Satellite / prevention-science storytelling",
     "public": false,
-    "link": ""
+    "link": "",
+    "cardHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "caseHero": "assets/source-images/repatha-orbit-04-1.webp",
+    "caseHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "notice": "Internal creative work or proposal. Images are source-deck visuals, not proof that the campaign or event was executed. Public use requires client and agency permission.",
+    "sourceTextHeading": "Concept lines",
+    "sourceTexts": [
+      "A New Orbit of Prevention",
+      "A Wider View of Risk"
+    ]
   },
   {
     "slug": "repatha-hourglass",
@@ -443,15 +632,15 @@
     "gallery": [
       {
         "src": "assets/source-images/repatha-orbit-16-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/repatha-orbit-17-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
-      },
-      {
-        "src": "assets/source-images/repatha-orbit-28-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Put the human meaning of time at the centre of an earlier clinical conversation without overstating what the scientific evidence supports.",
@@ -467,7 +656,16 @@
     "source": "Repatha Two Concepts Story Rationale — Hourglass direction",
     "subtitle": "Time / clinical conversation / human future",
     "public": false,
-    "link": ""
+    "link": "",
+    "cardHeroAlt": "Original creative project image",
+    "caseHero": "",
+    "caseHeroAlt": "",
+    "notice": "Internal creative work or proposal. Images are source-deck visuals, not proof that the campaign or event was executed. Public use requires client and agency permission.",
+    "sourceTextHeading": "Concept lines",
+    "sourceTexts": [
+      "Act Earlier. Before the First Event.",
+      "The Right Time to Act."
+    ]
   },
   {
     "slug": "astra-hope",
@@ -480,7 +678,9 @@
     "gallery": [
       {
         "src": "assets/source-images/legacy-portfolio-p09-asset1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "Campaign artwork documented in Michael Medhat Portfolio 2023",
+        "alt": "Original creative asset extracted from the portfolio source",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Translate a healthcare portfolio message into a distinct and hopeful creative visual.",
@@ -494,7 +694,11 @@
     "source": "Ads of the World — AstraZeneca: Hope",
     "subtitle": "Oncology visual communication",
     "public": true,
-    "link": "https://www.adsoftheworld.com/campaigns/hope-0d252de1-839e-4a7f-a902-51f3acf3a8cf"
+    "link": "https://www.adsoftheworld.com/campaigns/hope-0d252de1-839e-4a7f-a902-51f3acf3a8cf",
+    "cardHeroAlt": "Original creative asset extracted from the portfolio source",
+    "caseHero": "assets/source-images/legacy-portfolio-p09-asset1.webp",
+    "caseHeroAlt": "Original creative asset extracted from the portfolio source",
+    "notice": "Published campaign: public third-party publication is linked below."
   },
   {
     "slug": "hikma-swallowing",
@@ -507,15 +711,21 @@
     "gallery": [
       {
         "src": "assets/hikma1.webp",
-        "caption": "Original published campaign visual"
+        "caption": "Original published campaign visual",
+        "alt": "Original published campaign visual",
+        "lightboxAlt": "Original published campaign visual"
       },
       {
         "src": "assets/hikma2.webp",
-        "caption": "Campaign artwork variation"
+        "caption": "Campaign artwork variation",
+        "alt": "Campaign artwork variation",
+        "lightboxAlt": "Campaign artwork variation"
       },
       {
         "src": "assets/hikma4.webp",
-        "caption": "Campaign artwork variation"
+        "caption": "Campaign artwork variation",
+        "alt": "Campaign artwork variation",
+        "lightboxAlt": "Campaign artwork variation"
       }
     ],
     "challenge": "Present a product formulation benefit through a distinctive, accessible creative language.",
@@ -529,7 +739,11 @@
     "source": "Ads of the World — The Best Swallowing Experience",
     "subtitle": "Product communication",
     "public": true,
-    "link": "https://www.adsoftheworld.com/campaigns/the-best-swallowing-experience"
+    "link": "https://www.adsoftheworld.com/campaigns/the-best-swallowing-experience",
+    "cardHeroAlt": "The Best Swallowing Experience — Hikma — Suprax D creative artwork",
+    "caseHero": "assets/hikma1.webp",
+    "caseHeroAlt": "The Best Swallowing Experience original presentation artwork",
+    "notice": "Published campaign: public third-party publication is linked below."
   },
   {
     "slug": "novartis-scd-awareness",
@@ -542,11 +756,15 @@
     "gallery": [
       {
         "src": "assets/source-images/legacy-portfolio-p14-asset1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "Original portfolio artwork",
+        "alt": "Original creative asset extracted from the portfolio source",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/legacy-portfolio-p17-asset1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "Related original artwork",
+        "alt": "Original creative asset extracted from the portfolio source",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Give visual clarity to the burden of a complex, often invisible disease.",
@@ -560,7 +778,11 @@
     "source": "Ads of the World — Sickle Cell Disease Awareness",
     "subtitle": "Disease awareness",
     "public": true,
-    "link": "https://www.adsoftheworld.com/campaigns/sickle-cell-disease-awareness-f5037d5e-a431-4819-baad-b2aca1205c8b"
+    "link": "https://www.adsoftheworld.com/campaigns/sickle-cell-disease-awareness-f5037d5e-a431-4819-baad-b2aca1205c8b",
+    "cardHeroAlt": "Sickle Cell Disease Awareness — Novartis creative artwork",
+    "caseHero": "assets/sickle.webp",
+    "caseHeroAlt": "Sickle Cell Disease Awareness original presentation artwork",
+    "notice": "Published campaign: public third-party publication is linked below."
   },
   {
     "slug": "pepsi-made-to-win",
@@ -573,7 +795,9 @@
     "gallery": [
       {
         "src": "assets/source-images/legacy-portfolio-p06-asset1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "Campaign visuals from personal portfolio",
+        "alt": "Original creative asset extracted from the portfolio source",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Create internal culture communication that turns a performance mindset into visual energy and shared participation.",
@@ -587,7 +811,11 @@
     "source": "Ads of the World — Manufactured by Winners",
     "subtitle": "Employee engagement and FMCG",
     "public": true,
-    "link": "https://www.adsoftheworld.com/campaigns/manufactured-by-winners"
+    "link": "https://www.adsoftheworld.com/campaigns/manufactured-by-winners",
+    "cardHeroAlt": "Manufactured by Winners — Pepsi KSA creative artwork",
+    "caseHero": "assets/pepsi.webp",
+    "caseHeroAlt": "Manufactured by Winners original presentation artwork",
+    "notice": "Published campaign: public third-party publication is linked below."
   },
   {
     "slug": "nissan-national-day-showroom",
@@ -600,15 +828,21 @@
     "gallery": [
       {
         "src": "assets/nissan-nationalday-real.webp",
-        "caption": "National Day proposed showroom visual treatment"
+        "caption": "National Day proposed showroom visual treatment",
+        "alt": "National Day proposed showroom visual treatment",
+        "lightboxAlt": "National Day proposed showroom visual treatment"
       },
       {
         "src": "assets/nissan-mall-real.webp",
-        "caption": "Nissan Mall of Oman activation proposal material"
+        "caption": "Nissan Mall of Oman activation proposal material",
+        "alt": "Nissan Mall of Oman activation proposal material",
+        "lightboxAlt": "Nissan Mall of Oman activation proposal material"
       },
       {
         "src": "assets/source-images/nissan-master-80-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "Cultural / Patrol heritage creative route",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Turn the showroom into a relevant destination for Oman National Day, bringing national identity into customer, family and community engagement.",
@@ -624,7 +858,11 @@
     "source": "Nissan Oman National Day / Al Hashar creative proposal and existing V4 case-study archive",
     "subtitle": "Cultural participation meets showroom engagement.",
     "public": false,
-    "link": ""
+    "link": "",
+    "cardHeroAlt": "Oman National Day — Showroom Experiences — Nissan Oman creative artwork",
+    "caseHero": "assets/nissan-nationalday-real.webp",
+    "caseHeroAlt": "Oman National Day — Showroom Experiences original presentation artwork",
+    "notice": "Internal creative work or proposal. Images are source-deck visuals, not proof that the campaign or event was executed. Public use requires client and agency permission."
   },
   {
     "slug": "sanofi-dupixeed-respiratory",
@@ -637,23 +875,33 @@
     "gallery": [
       {
         "src": "assets/source-images/sanofi-dupixeed-02-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/sanofi-dupixeed-04-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/sanofi-dupixeed-06-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/sanofi-dupixeed-08-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       },
       {
         "src": "assets/source-images/sanofi-dupixeed-10-1.webp",
-        "caption": "Standalone original project image · extracted from source media, not a presentation screenshot"
+        "caption": "ORIGINAL PROJECT IMAGE · EXTRACTED VISUAL ASSET",
+        "alt": "Original project artwork / separate source image, not a presentation slide",
+        "lightboxAlt": "Original creative image, extracted from project source file"
       }
     ],
     "challenge": "Develop a differentiated respiratory healthcare event visual system that represents both upper and lower airway relevance in a memorable, human-centered concept.",
@@ -669,6 +917,16 @@
     "source": "DUPIXEED Creative Directions Deck (16 slides) — internal proposal",
     "subtitle": "Seven visual metaphors for one connected respiratory story.",
     "public": false,
-    "link": ""
+    "link": "",
+    "cardHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "caseHero": "assets/source-images/sanofi-dupixeed-08-1.webp",
+    "caseHeroAlt": "Original project artwork / separate source image, not a presentation slide",
+    "notice": "Internal creative work or proposal. Images are source-deck visuals, not proof that the campaign or event was executed. Public use requires client and agency permission.",
+    "sourceTextHeading": "Creative directions",
+    "sourceTexts": [
+      "Power Behind Every Step.",
+      "Open Up. Let Life In.",
+      "A Foundation for What’s Next."
+    ]
   }
 ]

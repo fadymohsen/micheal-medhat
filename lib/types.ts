@@ -3,6 +3,18 @@
 export interface GalleryItem {
   src: string;
   caption: string;
+  alt?: string;
+  lightboxAlt?: string;
+}
+
+export interface CustomSection {
+  id: string;
+  eyebrow?: string;
+  heading: string;
+  body: string;
+  bullets?: string[];
+  image?: string;
+  imageCaption?: string;
 }
 
 export interface CaseStudy {
@@ -13,6 +25,10 @@ export interface CaseStudy {
   year: string;
   status: string;
   hero: string;
+  cardHeroAlt?: string;
+  caseHero?: string;
+  caseHeroAlt?: string;
+  notice?: string;
   gallery: GalleryItem[];
   challenge: string;
   insight: string;
@@ -23,7 +39,9 @@ export interface CaseStudy {
   subtitle: string;
   public: boolean;
   link: string;
+  sourceTextHeading?: string;
   sourceTexts?: string[];
+  customSections?: CustomSection[];
 }
 
 // ─── Archive / Full Inventory ─────────────────────────────────────────────────
@@ -38,13 +56,16 @@ export interface ArchiveItem {
   status: string;
   summary: string;
   image: string;
+  cardAlt?: string;
   url: string;
-  page?: number;
+  page?: number | null;
   credit: string;
   note: string;
   featured: boolean;
   public_ok: boolean;
   image_ok: boolean;
+  gallery?: GalleryItem[];
+  customSections?: CustomSection[];
 }
 
 // ─── Brands ──────────────────────────────────────────────────────────────────
@@ -56,6 +77,7 @@ export type BrandGroup = [string, BrandEntry[]];  // [groupName, brands]
 // ─── Career Experience ────────────────────────────────────────────────────────
 
 export interface CareerRole {
+  id: string;
   period: string;
   company: string;
   title: string;

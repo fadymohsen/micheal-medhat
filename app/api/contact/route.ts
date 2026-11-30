@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { ensureSchema, hasDatabase, query } from '@/lib/db';
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
@@ -105,17 +106,35 @@ export async function POST(req: NextRequest) {
     message,
   };
 
+  // Persist lead to PostgreSQL (preferred, works on Vercel) and local file fallback
+  let savedToDb = false;
+  if (hasDatabase()) {
+    try {
+      await ensureSchema();
+      await query(
+        `INSERT INTO contact_inquiries (id, name, email, company, opportunity, message, status)
+         VALUES ($1, $2, $3, $4, $5, $6, 'new')`,
+        [lead.id, lead.name, lead.email, lead.company, lead.opportunity, lead.message]
+      );
+      savedToDb = true;
+    } catch (err) {
+      console.error('Lead DB write error:', (err as Error).message);
+    }
+  }
+
   try {
     fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
     fs.appendFileSync(path.join(DATA_DIR, 'inquiries.jsonl'), JSON.stringify(lead) + '\n', {
       mode: 0o600,
     });
   } catch (err) {
-    console.error('Lead write error:', (err as Error).message);
-    return NextResponse.json(
-      { ok: false, error: 'Could not receive message. Please email directly.' },
-      { status: 500 }
-    );
+    if (!savedToDb) {
+      console.error('Lead write error:', (err as Error).message);
+      return NextResponse.json(
+        { ok: false, error: 'Could not receive message. Please email directly.' },
+        { status: 500 }
+      );
+    }
   }
 
   // Optional webhook

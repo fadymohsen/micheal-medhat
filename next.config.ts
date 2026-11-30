@@ -1,17 +1,35 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // All pages carry noindex via metadata — keep off during development
-  // Switch to output: 'export' for a fully static deployment without the API route
   images: {
-    // Allow Google favicon service used for brand logos
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'www.google.com',
         pathname: '/s2/favicons/**',
       },
+      {
+        protocol: 'https',
+        hostname: '*.public.blob.vercel-storage.com',
+      },
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+      {
+        source: '/api/admin/(.*)',
+        headers: [{ key: 'Cache-Control', value: 'no-store' }],
+      },
+    ];
   },
 };
 

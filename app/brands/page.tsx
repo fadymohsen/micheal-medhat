@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { brandGroups } from '@/lib/data';
+import { getBrandsContent } from '@/lib/cms';
 import BrandLogo from '@/components/BrandLogo';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Brands & Markets — Global Client Experience',
@@ -8,40 +10,47 @@ export const metadata: Metadata = {
     'Client and brand experience developed across agencies, teams and markets — categorized by industry.',
 };
 
-export default function BrandsPage() {
+export default async function BrandsPage() {
+  const content = await getBrandsContent();
+
   return (
     <>
       <section className="page-hero">
         <div className="container">
           <div className="breadcrumbs">
-            <a href="/">Home</a><span>/</span><span>BRANDS &amp; MARKETS</span>
+            <a href="/">Home</a>
+            <span>/</span>
+            <span>{content.heroEyebrow}</span>
           </div>
-          <div className="eyebrow">BRANDS &amp; MARKETS</div>
-          <h1>Experience with<br /><span className="accent">global brands.</span></h1>
-          <p className="lead">
-            Client and brand experience developed across agencies, teams and markets — categorized
-            by industry.
-          </p>
+          <div className="eyebrow">{content.heroEyebrow}</div>
+          <h1>
+            {content.heroTitleLine1}
+            <br />
+            <span className="accent">{content.heroTitleAccent}</span>
+          </h1>
+          <p className="lead">{content.heroLead}</p>
         </div>
       </section>
 
       <section className="section">
         <div className="container brand-groups">
-          {brandGroups.map(([groupName, brands]) => (
-            <div key={groupName} className="brand-group">
-              <div className="brand-group-label">{groupName}</div>
+          {content.groups.map((group) => (
+            <div key={group.groupName} className="brand-group">
+              <div className="brand-group-label">{group.groupName}</div>
               <div className="brand-grid">
-                {brands.map(([name, domain]) => (
-                  <BrandLogo key={name} name={name} domain={domain} />
+                {group.brands.map((b) => (
+                  <BrandLogo
+                    key={`${b.name}-${b.domain}`}
+                    name={b.name}
+                    domain={b.domain}
+                    logoUrl={b.logoUrl}
+                    wide={b.wide}
+                  />
                 ))}
               </div>
             </div>
           ))}
-          <p className="brands-caption">
-            Brand icons load from internet sources associated with company domains; exact full
-            wordmark SVGs should be approved for publication. Listing brands does not imply
-            endorsement, ongoing contracts or work delivered alone.
-          </p>
+          <p className="brands-caption">{content.caption}</p>
         </div>
       </section>
     </>

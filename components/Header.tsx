@@ -15,7 +15,13 @@ const NAV_LINKS = [
   { href: '/contact',    label: 'Contact' },
 ];
 
-export default function Header() {
+export default function Header({
+  brandFirst = 'MICHAEL',
+  brandSecond = 'MEDHAT',
+}: {
+  brandFirst?: string;
+  brandSecond?: string;
+}) {
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -26,7 +32,7 @@ export default function Header() {
     <header className="topbar">
       <div className="container header-grid">
         <Link href="/" className="brandmark" aria-label="Michael Medhat homepage">
-          MICHAEL<span>.</span>MEDHAT
+          {brandFirst}<span>.</span>{brandSecond}
         </Link>
 
         <nav
@@ -34,16 +40,22 @@ export default function Header() {
           className={`navbar${menuOpen ? ' open' : ''}`}
           id="mobileNav"
         >
-          {NAV_LINKS.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={pathname.startsWith(href) ? 'page' : undefined}
-              onClick={closeMenu}
-            >
-              {label}
-            </Link>
-          ))}
+          {NAV_LINKS.map(({ href, label }) => {
+            const isActive =
+              pathname.startsWith(href) ||
+              (href === '/work' &&
+                (pathname.startsWith('/case-studies') || pathname.startsWith('/archive')));
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={closeMenu}
+              >
+                {label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div aria-label="Color palette" className="theme-pills">

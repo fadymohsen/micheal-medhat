@@ -1,20 +1,19 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getCaseStudy, getCaseStudySlugs, assetSrc } from '@/lib/data';
+import { getCaseStudyBySlug } from '@/lib/cms';
+import { assetSrc } from '@/lib/data';
 import GalleryFigure from '@/components/GalleryFigure';
+
+export const dynamic = 'force-dynamic';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return getCaseStudySlugs();
-}
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const s = getCaseStudy(slug);
+  const s = await getCaseStudyBySlug(slug);
   if (!s) return {};
   return {
     title: `${s.title} — ${s.brand}`,
@@ -24,21 +23,30 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
-  const s = getCaseStudy(slug);
+  const s = await getCaseStudyBySlug(slug);
   if (!s) notFound();
 
-  const isProposal = !s.public;
+  const heroSrc = s.caseHero !== undefined ? s.caseHero : s.hero;
+  const noticeText =
+    s.notice ||
+    (s.public
+      ? 'Published campaign: public third-party publication is linked below.'
+      : 'Internal creative work or proposal. Images are source-deck visuals, not proof that the campaign or event was executed. Public use requires client and agency permission.');
 
   return (
     <>
       <section className="page-hero">
         <div className="container">
           <div className="breadcrumbs">
-            <a href="/">Home</a><span>/</span>
-            <Link href="/work">Work</Link><span>/</span>
+            <a href="/">Home</a>
+            <span>/</span>
+            <Link href="/work">Work</Link>
+            <span>/</span>
             <span>{s.title}</span>
           </div>
-          <div className="eyebrow">{s.sector} / CASE STUDY / {s.year}</div>
+          <div className="eyebrow">
+            {s.sector} / CASE STUDY / {s.year}
+          </div>
           <div className="case-hero">
             <div>
               <h1>{s.title}</h1>
@@ -50,10 +58,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </div>
             </div>
             <div className="case-photo">
-              <img
-                src={assetSrc(s.hero)}
-                alt={`${s.title} — ${s.brand} creative artwork`}
-              />
+              {heroSrc ? (
+                <img
+                  src={assetSrc(heroSrc)}
+                  alt={s.caseHeroAlt || `${s.title} — ${s.brand} creative artwork`}
+                />
+              ) : (
+                <span className="media-pending">PROJECT IMAGE / SOURCE MEDIA NOT AVAILABLE</span>
+              )}
             </div>
           </div>
         </div>
@@ -61,46 +73,105 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
       <section className="section">
         <div className="container">
-          {isProposal && (
-            <div className="notice">
-              Internal creative work or proposal. Images are source-deck visuals, not proof that the
-              campaign or event was executed. Public use requires client and agency permission.
+          <div className="notice">{noticeText}</div>
+
+          {s.challenge && (
+            <div className="case-copy">
+              <h2>The challenge</h2>
+              <div>
+                <p>{s.challenge}</p>
+              </div>
             </div>
           )}
 
-          <div className="case-copy">
-            <h2>The challenge</h2>
-            <div><p>{s.challenge}</p></div>
-          </div>
-
-          <div className="case-copy">
-            <h2>The insight</h2>
-            <div><p>{s.insight}</p></div>
-          </div>
-
-          <div className="case-copy">
-            <h2>The creative direction</h2>
-            <div><p>{s.idea}</p></div>
-          </div>
-
-          <div className="case-copy">
-            <h2>Scope &amp; outputs</h2>
-            <div>
-              <ul>
-                {s.execution.map((item, i) => <li key={i}>{item}</li>)}
-              </ul>
+          {s.insight && (
+            <div className="case-copy">
+              <h2>The insight</h2>
+              <div>
+                <p>{s.insight}</p>
+              </div>
             </div>
-          </div>
+          )}
 
-          <div className="case-copy">
-            <h2>My role</h2>
-            <div><p>{s.role}</p></div>
-          </div>
+          {s.idea && (
+            <div className="case-copy">
+              <h2>The creative direction</h2>
+              <div>
+                <p>{s.idea}</p>
+              </div>
+            </div>
+          )}
 
-          <div className="case-copy">
-            <h2>Source &amp; status</h2>
-            <div><p>{s.source}</p></div>
-          </div>
+          {s.execution.length > 0 && (
+            <div className="case-copy">
+              <h2>Scope &amp; outputs</h2>
+              <div>
+                <ul>
+                  {s.execution.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+
+          {s.role && (
+            <div className="case-copy">
+              <h2>My role</h2>
+              <div>
+                <p>{s.role}</p>
+              </div>
+            </div>
+          )}
+
+          {(s.source || s.link) && (
+            <div className="case-copy">
+              <h2>Source &amp; status</h2>
+              <div>
+                {s.source && <p>{s.source}</p>}
+                {s.link && (
+                  <p>
+                    <a
+                      className="btn small ghost"
+                      href={s.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      VIEW PUBLISHED SOURCE ↗
+                    </a>
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+
+          {s.customSections &&
+            s.customSections.map((sec) => (
+              <div key={sec.id} className="case-copy">
+                <div>
+                  {sec.eyebrow && <div className="eyebrow" style={{ marginBottom: 8 }}>{sec.eyebrow}</div>}
+                  <h2>{sec.heading}</h2>
+                </div>
+                <div>
+                  {sec.body && <p style={{ whiteSpace: 'pre-wrap' }}>{sec.body}</p>}
+                  {sec.bullets && sec.bullets.length > 0 && (
+                    <ul>
+                      {sec.bullets.map((b, idx) => (
+                        <li key={idx}>{b}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {sec.image && (
+                    <div style={{ marginTop: 18 }}>
+                      <GalleryFigure
+                        src={sec.image}
+                        caption={sec.imageCaption || sec.heading}
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
         </div>
       </section>
 
@@ -111,7 +182,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <div className="section-head">
               <div>
                 <div className="eyebrow">VISUAL ARCHIVE / SOURCE MATERIAL</div>
-                <h2>Behind the<br /><span className="accent">concept.</span></h2>
+                <h2>
+                  Behind the
+                  <br />
+                  <span className="accent">concept.</span>
+                </h2>
               </div>
               <p>
                 These frames originate from presentations or original campaign materials. Tap to
@@ -120,12 +195,22 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </div>
             <div className="gallery">
               {s.gallery.map((item, i) => (
-                <GalleryFigure key={i} src={item.src} caption={item.caption} />
+                <GalleryFigure
+                  key={i}
+                  src={item.src}
+                  caption={item.caption}
+                  alt={item.alt}
+                  lightboxAlt={item.lightboxAlt}
+                />
               ))}
             </div>
             <div className="links-bar">
-              <Link href="/work" className="btn ghost">BACK TO ALL PROJECTS ↗</Link>
-              <Link href="/contact" className="btn">DISCUSS A PROJECT ↗</Link>
+              <Link href="/work" className="btn ghost">
+                BACK TO ALL PROJECTS ↗
+              </Link>
+              <Link href="/contact" className="btn">
+                DISCUSS A PROJECT ↗
+              </Link>
             </div>
           </div>
         </section>
@@ -136,33 +221,17 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <section className="source-text-section section">
           <div className="container">
             <div className="eyebrow">SOURCE TEXT / SEPARATE FROM VISUAL ASSETS</div>
-            <h2>Selected creative thinking</h2>
+            <h2>{s.sourceTextHeading || 'Selected creative thinking'}</h2>
             <p>
               Selected native text from the source creative materials. The site uses its own HTML
               layout; these words are not taken from slide screenshots.
             </p>
             <div className="source-text-list">
               {s.sourceTexts.map((t, i) => (
-                <div key={i} className="source-text-item">{t}</div>
+                <div key={i} className="source-text-item">
+                  {t}
+                </div>
               ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* External link */}
-      {s.link && (
-        <section className="section">
-          <div className="container">
-            <div className="links-bar">
-              <a
-                href={s.link}
-                className="btn"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                VIEW ORIGINAL SOURCE ↗
-              </a>
             </div>
           </div>
         </section>

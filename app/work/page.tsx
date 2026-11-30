@@ -1,42 +1,46 @@
 import type { Metadata } from 'next';
-import { featuredCaseStudies, fullInventory } from '@/lib/data';
+import { getArchiveItems, getCaseStudies, getWorkPageContent } from '@/lib/cms';
 import FilterableProjects from '@/components/FilterableProjects';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Work — Selected Case Studies & Portfolio Archive',
   description:
-    'All 16 detailed case studies and 84 portfolio archive entries. Healthcare, automotive, FMCG, tourism and consumer brand work from Egypt, Saudi Arabia and the UAE.',
+    'Detailed creative narratives and portfolio entries — all clickable, searchable and part of the same website.',
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const [content, caseStudies, archive] = await Promise.all([
+    getWorkPageContent(),
+    getCaseStudies(),
+    getArchiveItems(),
+  ]);
+
   return (
     <>
       <section className="page-hero">
         <div className="container">
           <div className="breadcrumbs">
-            <a href="/">Home</a><span>/</span><span>WORK</span>
+            <a href="/">Home</a>
+            <span>/</span>
+            <span>{content.eyebrow}</span>
           </div>
-          <div className="eyebrow">SELECTED WORK &amp; PORTFOLIO ARCHIVE</div>
+          <div className="eyebrow">{content.eyebrow}</div>
           <h1>
-            16 case studies.<br />
-            <span className="accent">84 archive entries.</span>
+            {content.titleLine1}
+            <br />
+            <span className="accent">{content.titleAccent}</span>
           </h1>
-          <p className="lead">
-            Creative strategy, brand experiences and campaign work across healthcare, automotive,
-            FMCG and regional industries. Each entry has its own page, visual evidence and credited
-            status.
-          </p>
+          <p className="lead">{content.lead}</p>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <FilterableProjects
-            caseStudies={featuredCaseStudies}
-            archive={fullInventory}
-          />
-        </div>
-      </section>
+      <FilterableProjects
+        caseStudies={caseStudies}
+        archive={archive}
+        content={content}
+      />
     </>
   );
 }

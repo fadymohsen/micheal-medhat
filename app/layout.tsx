@@ -1,10 +1,15 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import ThemeProvider from '@/components/ThemeProvider';
 import { LightboxProvider } from '@/components/Lightbox';
-import SiteAlert from '@/components/SiteAlert';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import PublicChrome from '@/components/PublicChrome';
+import { getGlobalContent } from '@/lib/cms';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  colorScheme: 'dark',
+};
 
 export const metadata: Metadata = {
   title: {
@@ -14,13 +19,13 @@ export const metadata: Metadata = {
   description:
     'Michael Medhat is a regional creative strategy consultant advising brands and leadership teams on business challenges, communication platforms, brand experiences and creative execution.',
   robots: 'noindex,nofollow',
-  colorScheme: 'dark',
-  viewport: 'width=device-width, initial-scale=1',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const global = await getGlobalContent();
+
   return (
-    <html lang="en" data-theme="navy">
+    <html lang="en" data-theme="navy" suppressHydrationWarning>
       <head>
         {/* Prevent theme flash — runs synchronously before paint */}
         <script
@@ -32,13 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ThemeProvider>
           <LightboxProvider>
-            <a className="skip" href="#main">
-              Skip to content
-            </a>
-            <SiteAlert />
-            <Header />
-            <main id="main">{children}</main>
-            <Footer />
+            <PublicChrome global={global}>{children}</PublicChrome>
           </LightboxProvider>
         </ThemeProvider>
       </body>

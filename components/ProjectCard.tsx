@@ -43,11 +43,14 @@ export default function ProjectCard({
         aria-label={`View ${title} case study`}
       >
         <img
-          src={assetSrc(hero)}
+          src={assetSrc(hero) || '/assets/creative.webp'}
           alt={heroAlt ?? `${title} — ${brand} creative artwork`}
           loading="lazy"
           onError={(e) => {
-            (e.currentTarget as HTMLImageElement).src = '/assets/creative.webp';
+            const img = e.currentTarget as HTMLImageElement;
+            if (!img.src.endsWith('/assets/creative.webp')) {
+              img.src = '/assets/creative.webp';
+            }
           }}
         />
         <span className="card-badge">{status}</span>

@@ -1,8 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { featuredCaseStudies, brandGroups, assetSrc } from '@/lib/data';
+import {
+  getBrandsContent,
+  getCaseStudies,
+  getGlobalContent,
+  getHomeContent,
+} from '@/lib/cms';
+import { assetSrc } from '@/lib/data';
 import ProjectCard from '@/components/ProjectCard';
 import BrandLogo from '@/components/BrandLogo';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Michael Medhat | Creative Strategy Consultant & Regional Brand Advisor',
@@ -10,19 +18,23 @@ export const metadata: Metadata = {
     'Michael Medhat is a regional creative strategy consultant advising brands and leadership teams on business challenges, communication platforms, brand experiences and creative execution.',
 };
 
-const FEATURED_SLUGS = [
-  'nissan-into-the-horizon',
-  'nissan-patrol-75',
-  'nissan-oman-billboard',
-  'nissan-social-film',
-  'nissan-anniversary-experience',
-  'sanofi-one-pulse',
-];
+export default async function HomePage() {
+  const [home, allStudies, brandsPage, global] = await Promise.all([
+    getHomeContent(),
+    getCaseStudies(),
+    getBrandsContent(),
+    getGlobalContent(),
+  ]);
 
-export default function HomePage() {
-  const featured = FEATURED_SLUGS.map((slug) =>
-    featuredCaseStudies.find((s) => s.slug === slug)
-  ).filter(Boolean) as typeof featuredCaseStudies;
+  const featured = allStudies.filter((s) => s.featuredOnHome);
+  const displayStudies = featured.length > 0 ? featured : allStudies.slice(0, 6);
+
+  const homeBrandGroups = brandsPage.groups
+    .map((g) => ({
+      label: g.homeGroupName || g.groupName,
+      brands: g.brands.filter((b) => b.showOnHome !== false),
+    }))
+    .filter((g) => g.brands.length > 0);
 
   return (
     <>
@@ -30,46 +42,43 @@ export default function HomePage() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-text">
-            <div className="eyebrow">MICHAEL MEDHAT · REGIONAL CREATIVE STRATEGY CONSULTANT</div>
+            <div className="eyebrow">{home.heroEyebrow}</div>
             <h1>
-              <span>THINK.</span>
-              <span className="outline">LEAD.</span>
-              <span className="accent-word">CREATE.</span>
+              <span>{home.heroLine1}</span>
+              <span className="outline">{home.heroLine2}</span>
+              <span className="accent-word">{home.heroLine3}</span>
             </h1>
-            <p className="lead">
-              I advise ambitious brands and leadership teams on turning business complexity into
-              clear strategy, compelling creative platforms and experiences that move people to act.
-            </p>
-            <p className="hero-support-line">
-              10+ years · Egypt, Saudi Arabia &amp; UAE · Healthcare, automotive, tourism &amp;
-              consumer brands
-            </p>
+            <p className="lead">{home.heroLead}</p>
+            <p className="hero-support-line">{home.heroSupportLine}</p>
             <div className="button-row">
-              <Link href="/work" className="btn">EXPLORE SELECTED WORK ↗</Link>
-              <Link href="/experience" className="btn ghost">EXPLORE MY EXPERIENCE ↗</Link>
+              <Link href={home.heroPrimaryCtaHref || '/work'} className="btn">
+                {home.heroPrimaryCtaLabel}
+              </Link>
+              <Link href={home.heroSecondaryCtaHref || '/experience'} className="btn ghost">
+                {home.heroSecondaryCtaLabel}
+              </Link>
             </div>
           </div>
           <div className="hero-portrait">
-            <img
-              src="/assets/hero-olive-original-v7.webp"
-              alt="Michael Medhat seated in an olive sweatshirt — original user-supplied portrait, precisely isolated without changing his face or body"
-            />
-            <small>CREATIVITY MEETS DIRECTION / 2026</small>
+            <img src={assetSrc(home.heroPortraitSrc)} alt={home.heroPortraitAlt} />
+            <small>{home.heroPortraitCaption}</small>
           </div>
         </div>
         <div className="container hero-footer">
-          <span>CAIRO · EGYPT / GCC &amp; REGIONAL PROJECTS</span>
-          <span>SCROLL TO EXPLORE ↓</span>
+          <span>{home.heroFooterLeft}</span>
+          <span>{home.heroFooterRight}</span>
         </div>
       </section>
 
       {/* Stats */}
       <section className="stats">
         <div className="container stats-grid">
-          <div className="stat"><strong>10+</strong><span>Years building brands</span></div>
-          <div className="stat"><strong>3</strong><span>Core regional markets</span></div>
-          <div className="stat"><strong>16</strong><span>Detailed case studies</span></div>
-          <div className="stat"><strong>84</strong><span>Archive entries reviewed</span></div>
+          {home.stats.map((st, idx) => (
+            <div key={idx} className="stat">
+              <strong>{st.value}</strong>
+              <span>{st.label}</span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -78,51 +87,45 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="eyebrow">CAREER / THE LEADERSHIP BEHIND THE IDEAS</div>
-              <h2>I built my career<br /><span className="accent">from the work up.</span></h2>
+              <div className="eyebrow">{home.careerEyebrow}</div>
+              <h2>
+                {home.careerTitleLine1}
+                <br />
+                <span className="accent">{home.careerTitleAccent}</span>
+              </h2>
             </div>
-            <p>
-              From graphic design to running creative teams and developing regional platforms. The
-              craft still matters; the ability to lead the whole picture matters more.
-            </p>
+            <p>{home.careerIntro}</p>
           </div>
           <div className="home-career-layout">
             <figure className="editorial-photo home-career-photo">
               <img
-                src="/assets/leadership-stage-original.webp"
-                alt="Michael Medhat presenting on stage in a user-supplied photograph"
+                src={assetSrc(home.careerPhotoSrc)}
+                alt={home.careerPhotoAlt}
                 loading="lazy"
               />
-              <figcaption>LEADING THE CONVERSATION · ON STAGE</figcaption>
+              <figcaption>{home.careerPhotoCaption}</figcaption>
             </figure>
             <div className="home-career-copy">
-              <p className="copy-large">
-                I combine strategic consulting, senior creative leadership and hands-on design
-                judgment. My value is in connecting the right insight, the right team and the right
-                execution—without losing sight of the business objective.
-              </p>
+              <p className="copy-large">{home.careerCopyLarge}</p>
               <div className="home-current-roles">
-                <div>
-                  <span>MAR 2025 — NOW</span>
-                  <strong>ADWIA</strong>
-                  <small>Brand Communication Manager</small>
-                </div>
-                <div>
-                  <span>NOV 2024 — NOW</span>
-                  <strong>Promovision</strong>
-                  <small>Regional Creative Director</small>
-                </div>
-                <div>
-                  <span>NOV 2024 — NOW · PART-TIME</span>
-                  <strong>Innovation Dynamics</strong>
-                  <small>Regional Executive Creative Director</small>
-                </div>
+                {home.careerCurrentRoles.map((r, i) => (
+                  <div key={i}>
+                    <span>{r.period}</span>
+                    <strong>{r.company}</strong>
+                    <small>{r.role}</small>
+                  </div>
+                ))}
               </div>
               <div className="home-career-facts">
-                <span><b>≈10</b> creatives led at BrandMark</span>
-                <span><b>6</b> specialists led at TAMAV</span>
+                {home.careerFacts.map((f, i) => (
+                  <span key={i}>
+                    <b>{f.number}</b> {f.text}
+                  </span>
+                ))}
               </div>
-              <Link href="/experience" className="btn">ALL COMPANIES &amp; EXPERIENCE ↗</Link>
+              <Link href="/experience" className="btn">
+                {home.careerCtaLabel}
+              </Link>
             </div>
           </div>
         </div>
@@ -133,16 +136,17 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="eyebrow">01 / CASE STUDIES</div>
-              <h2>Ideas with<br /><span className="accent">direction.</span></h2>
+              <div className="eyebrow">{home.workEyebrow}</div>
+              <h2>
+                {home.workTitleLine1}
+                <br />
+                <span className="accent">{home.workTitleAccent}</span>
+              </h2>
             </div>
-            <p>
-              Detailed storytelling from automotive, healthcare and brand experiences. Each project
-              has its own page, visual gallery and credited status.
-            </p>
+            <p>{home.workIntro}</p>
           </div>
           <div className="feature-grid">
-            {featured.map((s) => (
+            {displayStudies.map((s) => (
               <ProjectCard
                 key={s.slug}
                 href={`/case-studies/${s.slug}`}
@@ -153,11 +157,14 @@ export default function HomePage() {
                 sector={s.sector}
                 subtitle={s.subtitle}
                 hero={s.hero}
+                heroAlt={s.cardHeroAlt}
               />
             ))}
           </div>
           <div className="button-row">
-            <Link href="/work" className="btn">ALL PROJECTS &amp; CASE STUDIES ↗</Link>
+            <Link href="/work" className="btn">
+              {home.workCtaLabel}
+            </Link>
           </div>
         </div>
       </section>
@@ -166,21 +173,21 @@ export default function HomePage() {
       <section className="section" style={{ background: 'var(--bg2)' }}>
         <div className="container split">
           <div>
-            <div className="eyebrow">02 / BEHIND THE WORK</div>
-            <h2>Creative craft.<br /><span className="accent">Executive perspective.</span></h2>
-            <p className="lead">
-              Art direction evolved into strategic creative leadership, from finding the insight to
-              shaping the story, building the team and guiding the experience.
-            </p>
+            <div className="eyebrow">{home.craftEyebrow}</div>
+            <h2>
+              {home.craftTitleLine1}
+              <br />
+              <span className="accent">{home.craftTitleAccent}</span>
+            </h2>
+            <p className="lead">{home.craftLead}</p>
             <div className="button-row">
-              <Link href="/expertise" className="btn ghost">MY CAPABILITIES ↗</Link>
+              <Link href="/expertise" className="btn ghost">
+                {home.craftCtaLabel}
+              </Link>
             </div>
           </div>
           <div className="about-photo">
-            <img
-              src="/assets/michael-original-photo.webp"
-              alt="Michael Medhat sitting in an olive sweatshirt in a creative studio"
-            />
+            <img src={assetSrc(home.craftPhotoSrc)} alt={home.craftPhotoAlt} />
           </div>
         </div>
       </section>
@@ -190,31 +197,35 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="eyebrow">03 / BRANDS &amp; EXPERIENCE</div>
-              <h2>Across<br /><span className="accent">industries.</span></h2>
+              <div className="eyebrow">{home.brandsEyebrow}</div>
+              <h2>
+                {home.brandsTitleLine1}
+                <br />
+                <span className="accent">{home.brandsTitleAccent}</span>
+              </h2>
             </div>
-            <p>
-              Experience developed with multidisciplinary teams for healthcare, automotive, consumer
-              and destination brands.
-            </p>
+            <p>{home.brandsIntro}</p>
           </div>
-          {brandGroups.map(([groupName, brands]) => (
-            <div key={groupName} className="brand-group">
-              <p className="brand-group-label">{groupName}</p>
+          {homeBrandGroups.map((group) => (
+            <div key={group.label} className="brand-group">
+              <p className="brand-group-label">{group.label}</p>
               <div className="brand-grid">
-                {brands.map(([name, domain]) => (
-                  <BrandLogo key={name} name={name} domain={domain} />
+                {group.brands.map((b) => (
+                  <BrandLogo
+                    key={`${b.name}-${b.domain}`}
+                    name={b.name}
+                    domain={b.domain}
+                    logoUrl={b.logoUrl}
+                    wide={b.wide}
+                    altSuffix="official-site brand mark"
+                  />
                 ))}
               </div>
             </div>
           ))}
-          <p className="brands-caption">
-            Brand marks are retrieved from their official domains through a favicon service.
-            Attribution does not imply direct contract or endorsement; work may have been delivered
-            through agencies.
-          </p>
-          <Link href="/brands" className="btn ghost" style={{ marginTop: '20px', display: 'inline-flex' }}>
-            EXPLORE ALL BRANDS ↗
+          <p className="brands-caption">{home.brandsCaption}</p>
+          <Link href="/brands" className="btn ghost">
+            {home.brandsCtaLabel}
           </Link>
         </div>
       </section>
@@ -224,21 +235,20 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="eyebrow">04 / HOW I WORK</div>
-              <h2>One idea.<br /><span className="accent">Many disciplines.</span></h2>
+              <div className="eyebrow">{home.processEyebrow}</div>
+              <h2>
+                {home.processTitleLine1}
+                <br />
+                <span className="accent">{home.processTitleAccent}</span>
+              </h2>
             </div>
           </div>
           <div className="flow">
-            {[
-              ['01', 'Understand', 'Find the real business and communication challenge beneath the brief.'],
-              ['02', 'Connect', 'Link insights, audiences and brand purpose in one strategic thought.'],
-              ['03', 'Create', 'Turn a strong concept into a coherent visual and content universe.'],
-              ['04', 'Lead', 'Guide teams, executions and audience touchpoints with precision.'],
-            ].map(([num, title, body]) => (
-              <div key={num} className="panel">
-                <div className="num">{num}</div>
-                <h3>{title}</h3>
-                <p>{body}</p>
+            {home.processSteps.map((step, i) => (
+              <div key={i} className="panel">
+                <div className="num">{step.num}</div>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
               </div>
             ))}
           </div>
@@ -248,19 +258,16 @@ export default function HomePage() {
       {/* Testimonial */}
       <section className="section">
         <div className="container">
-          <div className="eyebrow">05 / LINKEDIN RECOMMENDATION</div>
-          <blockquote className="testimonial">
-            &ldquo;Michael has the passion, creativity, and leadership qualities that you want for
-            your team.&rdquo;
-          </blockquote>
+          <div className="eyebrow">{home.testimonialEyebrow}</div>
+          <blockquote className="testimonial">&ldquo;{home.testimonialQuote}&rdquo;</blockquote>
           <div className="quote-credit">
-            Mina Medhat · Public recommendation excerpt on LinkedIn.{' '}
-            <a href="https://www.linkedin.com/in/michaelmedhat/" target="_blank" rel="noopener noreferrer">
-              View original profile ↗
+            {home.testimonialAuthor}{' '}
+            <a href={global.linkedinUrl} target="_blank" rel="noopener noreferrer">
+              {home.testimonialLinkLabel}
             </a>
           </div>
           <p style={{ fontSize: '.78rem', color: 'var(--muted)', marginTop: '18px' }}>
-            Excerpt shortened for clarity. No additional testimonials are fabricated.
+            {home.testimonialFootnote}
           </p>
         </div>
       </section>
@@ -268,11 +275,17 @@ export default function HomePage() {
       {/* CTA */}
       <section className="home-end-cta">
         <div className="container">
-          <div className="eyebrow">YOUR NEXT CHALLENGE</div>
-          <h2>Let&apos;s build something<br /><span className="accent">meaningful.</span></h2>
-          <p>Brand projects, integrated experiences or executive creative opportunities.</p>
+          <div className="eyebrow">{home.endCtaEyebrow}</div>
+          <h2>
+            {home.endCtaTitleLine1}
+            <br />
+            <span className="accent">{home.endCtaTitleAccent}</span>
+          </h2>
+          <p>{home.endCtaLead}</p>
           <div className="button-row" style={{ justifyContent: 'center' }}>
-            <Link href="/contact" className="btn">START A CONVERSATION ↗</Link>
+            <Link href="/contact" className="btn">
+              {home.endCtaButtonLabel}
+            </Link>
           </div>
         </div>
       </section>
