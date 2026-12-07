@@ -6,6 +6,8 @@ import {
   ArrowLeft,
   ArrowUp,
   ExternalLink,
+  Eye,
+  EyeOff,
   Images,
   Layers,
   Loader2,
@@ -526,6 +528,21 @@ export function CaseStudiesManager({
     }
   }
 
+  async function toggleHidden(s: CaseStudyRecord) {
+    const nextHidden = !s.hidden;
+    const res = await fetch(`/api/admin/case-studies/${encodeURIComponent(s.slug)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ hidden: nextHidden }),
+    });
+    if (res.ok) {
+      onToast(nextHidden ? `Hidden "${s.title}" from website` : `Restored "${s.title}" to website`);
+      await onReload();
+    } else {
+      onToast('Could not update visibility.', true);
+    }
+  }
+
   if (editing) {
     return (
       <div>
@@ -573,14 +590,24 @@ export function CaseStudiesManager({
               </h2>
               <p className="adm-card-desc">Core metadata, sector classification, and visibility.</p>
             </div>
-            <label className="adm-toggle">
-              <input
-                type="checkbox"
-                checked={Boolean(editing.featuredOnHome)}
-                onChange={(e) => setEditing({ ...editing, featuredOnHome: e.target.checked })}
-              />
-              Feature on Home page
-            </label>
+            <div style={{ display: 'flex', gap: 18, alignItems: 'center', flexWrap: 'wrap' }}>
+              <label className="adm-toggle">
+                <input
+                  type="checkbox"
+                  checked={Boolean(editing.featuredOnHome)}
+                  onChange={(e) => setEditing({ ...editing, featuredOnHome: e.target.checked })}
+                />
+                Feature on Home page
+              </label>
+              <label className="adm-toggle">
+                <input
+                  type="checkbox"
+                  checked={Boolean(editing.hidden)}
+                  onChange={(e) => setEditing({ ...editing, hidden: e.target.checked })}
+                />
+                Hide from public site
+              </label>
+            </div>
           </div>
 
           <div className="adm-grid-2">
@@ -926,7 +953,11 @@ export function CaseStudiesManager({
 
       <div className="adm-list">
         {filtered.map((s) => (
-          <div key={s.slug} className="adm-item-row">
+          <div
+            key={s.slug}
+            className="adm-item-row"
+            style={s.hidden ? { opacity: 0.62 } : undefined}
+          >
             {s.hero ? (
               <img src={assetSrc(s.hero)} alt={s.title} className="adm-item-thumb" />
             ) : (
@@ -938,12 +969,29 @@ export function CaseStudiesManager({
                 {s.brand} · {s.sector} · {s.year} · {s.gallery.length} frames
               </small>
             </div>
-            {s.featuredOnHome && (
+            {s.hidden && (
+              <span
+                className="adm-pill"
+                style={{ borderColor: 'rgba(248,113,113,0.45)', color: '#fca5a5' }}
+              >
+                <EyeOff size={11} /> Hidden
+              </span>
+            )}
+            {s.featuredOnHome && !s.hidden && (
               <span className="adm-pill accent">
                 <Star size={11} /> Home
               </span>
             )}
             <span className="adm-pill">{s.status}</span>
+            <button
+              type="button"
+              className="adm-btn adm-btn-ghost adm-btn-sm"
+              title={s.hidden ? 'Show on website' : 'Hide from website'}
+              onClick={() => toggleHidden(s)}
+            >
+              {s.hidden ? <Eye size={14} /> : <EyeOff size={14} />}
+              {s.hidden ? 'Enable' : 'Disable'}
+            </button>
             <button
               type="button"
               className="adm-btn adm-btn-ghost adm-btn-sm"
@@ -1071,6 +1119,21 @@ export function ArchiveManager({
     }
   }
 
+  async function toggleHidden(a: ArchiveRecord) {
+    const nextHidden = !a.hidden;
+    const res = await fetch(`/api/admin/archive/${encodeURIComponent(a.id)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ hidden: nextHidden }),
+    });
+    if (res.ok) {
+      onToast(nextHidden ? `Hidden "${a.title}" from website` : `Restored "${a.title}" to website`);
+      await onReload();
+    } else {
+      onToast('Could not update visibility.', true);
+    }
+  }
+
   if (editing) {
     return (
       <div>
@@ -1115,6 +1178,14 @@ export function ArchiveManager({
             <h2 className="adm-card-title">
               {isNew ? 'New Archive Project' : `Edit: ${editing.title}`}
             </h2>
+            <label className="adm-toggle">
+              <input
+                type="checkbox"
+                checked={Boolean(editing.hidden)}
+                onChange={(e) => setEditing({ ...editing, hidden: e.target.checked })}
+              />
+              Hide from public site
+            </label>
           </div>
 
           <div className="adm-grid-2">
@@ -1294,7 +1365,11 @@ export function ArchiveManager({
 
       <div className="adm-list">
         {filtered.map((a) => (
-          <div key={a.id} className="adm-item-row">
+          <div
+            key={a.id}
+            className="adm-item-row"
+            style={a.hidden ? { opacity: 0.62 } : undefined}
+          >
             {a.image ? (
               <img src={assetSrc(a.image)} alt={a.title} className="adm-item-thumb" />
             ) : (
@@ -1307,7 +1382,24 @@ export function ArchiveManager({
                 {(a.gallery?.length || 0) > 0 ? ` · ${a.gallery?.length} gallery frames` : ''}
               </small>
             </div>
+            {a.hidden && (
+              <span
+                className="adm-pill"
+                style={{ borderColor: 'rgba(248,113,113,0.45)', color: '#fca5a5' }}
+              >
+                <EyeOff size={11} /> Hidden
+              </span>
+            )}
             <span className="adm-pill">{a.status}</span>
+            <button
+              type="button"
+              className="adm-btn adm-btn-ghost adm-btn-sm"
+              title={a.hidden ? 'Show on website' : 'Hide from website'}
+              onClick={() => toggleHidden(a)}
+            >
+              {a.hidden ? <Eye size={14} /> : <EyeOff size={14} />}
+              {a.hidden ? 'Enable' : 'Disable'}
+            </button>
             <button
               type="button"
               className="adm-btn adm-btn-ghost adm-btn-sm"

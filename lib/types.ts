@@ -42,6 +42,7 @@ export interface CaseStudy {
   sourceTextHeading?: string;
   sourceTexts?: string[];
   customSections?: CustomSection[];
+  hidden?: boolean;
 }
 
 // ─── Archive / Full Inventory ─────────────────────────────────────────────────
@@ -66,6 +67,7 @@ export interface ArchiveItem {
   image_ok: boolean;
   gallery?: GalleryItem[];
   customSections?: CustomSection[];
+  hidden?: boolean;
 }
 
 // ─── Brands ──────────────────────────────────────────────────────────────────

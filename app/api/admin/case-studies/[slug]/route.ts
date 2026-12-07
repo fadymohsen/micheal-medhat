@@ -52,6 +52,7 @@ export async function PUT(
         source_texts = $24::jsonb,
         custom_sections = $25::jsonb,
         featured_on_home = $26,
+        hidden = $27,
         updated_at = NOW()
       WHERE slug = $1`,
       [
@@ -81,6 +82,7 @@ export async function PUT(
         JSON.stringify(d.sourceTexts),
         JSON.stringify(d.customSections),
         d.featuredOnHome,
+        d.hidden,
       ]
     );
     if (res.rowCount === 0) {
@@ -92,6 +94,31 @@ export async function PUT(
     console.error('[case-studies/put]', err);
     return NextResponse.json({ ok: false, error: 'Could not update case study.' }, { status: 500 });
   }
+}
+
+export async function PATCH(
+  req: NextRequest,
+  context: { params: Promise<{ slug: string }> }
+) {
+  const admin = await requireAdmin(req);
+  if (!admin) {
+    return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
+  }
+  const { slug } = await context.params;
+  const body = await req.json().catch(() => null);
+  if (typeof body?.hidden !== 'boolean') {
+    return NextResponse.json({ ok: false, error: 'Invalid hidden value.' }, { status: 422 });
+  }
+  await ensureSchema();
+  const res = await query(
+    'UPDATE case_studies SET hidden = $2, updated_at = NOW() WHERE slug = $1',
+    [slug, body.hidden]
+  );
+  if (res.rowCount === 0) {
+    return NextResponse.json({ ok: false, error: 'Case study not found.' }, { status: 404 });
+  }
+  revalidateSite();
+  return NextResponse.json({ ok: true, slug, hidden: body.hidden });
 }
 
 export async function DELETE(

@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
   if (!admin) {
     return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
   }
-  const items = await getArchiveItems();
+  const items = await getArchiveItems({ includeHidden: true });
   return NextResponse.json({ ok: true, items });
 }
 
@@ -39,11 +39,11 @@ export async function POST(req: NextRequest) {
       `INSERT INTO archive_items (
         id, sort_order, title, client, category, year, source, status,
         summary, image, card_alt, url, credit, note, public_ok, image_ok,
-        gallery, custom_sections
+        gallery, custom_sections, hidden
       ) VALUES (
         $1, $2, $3, $4, $5, $6, $7, $8,
         $9, $10, $11, $12, $13, $14, $15, $16,
-        $17::jsonb, $18::jsonb
+        $17::jsonb, $18::jsonb, $19
       )`,
       [
         d.id,
@@ -64,6 +64,7 @@ export async function POST(req: NextRequest) {
         Boolean(d.image),
         JSON.stringify(d.gallery),
         JSON.stringify(d.customSections),
+        d.hidden,
       ]
     );
     revalidateSite();

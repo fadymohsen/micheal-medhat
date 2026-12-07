@@ -44,6 +44,7 @@ export async function PUT(
         image_ok = $16,
         gallery = $17::jsonb,
         custom_sections = $18::jsonb,
+        hidden = $19,
         updated_at = NOW()
       WHERE id = $1`,
       [
@@ -65,6 +66,7 @@ export async function PUT(
         Boolean(d.image),
         JSON.stringify(d.gallery),
         JSON.stringify(d.customSections),
+        d.hidden,
       ]
     );
     if (res.rowCount === 0) {
@@ -76,6 +78,31 @@ export async function PUT(
     console.error('[archive/put]', err);
     return NextResponse.json({ ok: false, error: 'Could not update archive item.' }, { status: 500 });
   }
+}
+
+export async function PATCH(
+  req: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  const admin = await requireAdmin(req);
+  if (!admin) {
+    return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
+  }
+  const { id } = await context.params;
+  const body = await req.json().catch(() => null);
+  if (typeof body?.hidden !== 'boolean') {
+    return NextResponse.json({ ok: false, error: 'Invalid hidden value.' }, { status: 422 });
+  }
+  await ensureSchema();
+  const res = await query(
+    'UPDATE archive_items SET hidden = $2, updated_at = NOW() WHERE id = $1',
+    [id, body.hidden]
+  );
+  if (res.rowCount === 0) {
+    return NextResponse.json({ ok: false, error: 'Archive item not found.' }, { status: 404 });
+  }
+  revalidateSite();
+  return NextResponse.json({ ok: true, id, hidden: body.hidden });
 }
 
 export async function DELETE(

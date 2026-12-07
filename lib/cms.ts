@@ -160,6 +160,7 @@ interface CaseStudyRow {
   source_texts: string[];
   custom_sections?: CustomSection[];
   featured_on_home: boolean;
+  hidden?: boolean;
 }
 
 function mapCaseStudyRow(r: CaseStudyRow): CaseStudyRecord {
@@ -190,22 +191,29 @@ function mapCaseStudyRow(r: CaseStudyRow): CaseStudyRecord {
     sourceTexts: Array.isArray(r.source_texts) ? r.source_texts : [],
     customSections: Array.isArray(r.custom_sections) ? r.custom_sections : [],
     featuredOnHome: r.featured_on_home,
+    hidden: Boolean(r.hidden),
   };
 }
 
-export async function getCaseStudies(): Promise<CaseStudyRecord[]> {
+export async function getCaseStudies(options?: {
+  includeHidden?: boolean;
+}): Promise<CaseStudyRecord[]> {
+  const includeHidden = Boolean(options?.includeHidden);
   if (!hasDatabase()) {
     const homeSet = new Set(DEFAULT_FEATURED_HOME_SLUGS);
     return (featuredRaw as CaseStudy[]).map((s, i) => ({
       ...s,
       sortOrder: i,
       featuredOnHome: homeSet.has(s.slug),
+      hidden: false,
     }));
   }
   try {
     await ensureSchema();
     const res = await query<CaseStudyRow>(
-      'SELECT * FROM case_studies ORDER BY sort_order ASC, updated_at DESC'
+      includeHidden
+        ? 'SELECT * FROM case_studies ORDER BY sort_order ASC, updated_at DESC'
+        : 'SELECT * FROM case_studies WHERE COALESCE(hidden, FALSE) = FALSE ORDER BY sort_order ASC, updated_at DESC'
     );
     return res.rows.map(mapCaseStudyRow);
   } catch (err) {
@@ -215,19 +223,27 @@ export async function getCaseStudies(): Promise<CaseStudyRecord[]> {
       ...s,
       sortOrder: i,
       featuredOnHome: homeSet.has(s.slug),
+      hidden: false,
     }));
   }
 }
 
-export async function getCaseStudyBySlug(slug: string): Promise<CaseStudyRecord | undefined> {
+export async function getCaseStudyBySlug(
+  slug: string,
+  options?: { includeHidden?: boolean }
+): Promise<CaseStudyRecord | undefined> {
+  const includeHidden = Boolean(options?.includeHidden);
   if (!hasDatabase()) {
     return (featuredRaw as CaseStudy[]).find((s) => s.slug === slug);
   }
   try {
     await ensureSchema();
-    const res = await query<CaseStudyRow>('SELECT * FROM case_studies WHERE slug = $1 LIMIT 1', [
-      slug,
-    ]);
+    const res = await query<CaseStudyRow>(
+      includeHidden
+        ? 'SELECT * FROM case_studies WHERE slug = $1 LIMIT 1'
+        : 'SELECT * FROM case_studies WHERE slug = $1 AND COALESCE(hidden, FALSE) = FALSE LIMIT 1',
+      [slug]
+    );
     return res.rows[0] ? mapCaseStudyRow(res.rows[0]) : undefined;
   } catch {
     return (featuredRaw as CaseStudy[]).find((s) => s.slug === slug);
@@ -255,6 +271,7 @@ interface ArchiveRow {
   image_ok: boolean;
   gallery?: GalleryItem[];
   custom_sections?: CustomSection[];
+  hidden?: boolean;
 }
 
 function mapArchiveRow(r: ArchiveRow): ArchiveRecord {
@@ -278,32 +295,47 @@ function mapArchiveRow(r: ArchiveRow): ArchiveRecord {
     image_ok: r.image_ok,
     gallery: Array.isArray(r.gallery) ? r.gallery : [],
     customSections: Array.isArray(r.custom_sections) ? r.custom_sections : [],
+    hidden: Boolean(r.hidden),
   };
 }
 
-export async function getArchiveItems(): Promise<ArchiveRecord[]> {
+export async function getArchiveItems(options?: {
+  includeHidden?: boolean;
+}): Promise<ArchiveRecord[]> {
+  const includeHidden = Boolean(options?.includeHidden);
   if (!hasDatabase()) {
-    return (inventoryRaw as ArchiveItem[]).map((a, i) => ({ ...a, sortOrder: i }));
+    return (inventoryRaw as ArchiveItem[]).map((a, i) => ({ ...a, sortOrder: i, hidden: false }));
   }
   try {
     await ensureSchema();
     const res = await query<ArchiveRow>(
-      'SELECT * FROM archive_items ORDER BY sort_order ASC, updated_at DESC'
+      includeHidden
+        ? 'SELECT * FROM archive_items ORDER BY sort_order ASC, updated_at DESC'
+        : 'SELECT * FROM archive_items WHERE COALESCE(hidden, FALSE) = FALSE ORDER BY sort_order ASC, updated_at DESC'
     );
     return res.rows.map(mapArchiveRow);
   } catch (err) {
     console.error('[cms] Failed reading archive_items:', (err as Error).message);
-    return (inventoryRaw as ArchiveItem[]).map((a, i) => ({ ...a, sortOrder: i }));
+    return (inventoryRaw as ArchiveItem[]).map((a, i) => ({ ...a, sortOrder: i, hidden: false }));
   }
 }
 
-export async function getArchiveItemById(id: string): Promise<ArchiveRecord | undefined> {
+export async function getArchiveItemById(
+  id: string,
+  options?: { includeHidden?: boolean }
+): Promise<ArchiveRecord | undefined> {
+  const includeHidden = Boolean(options?.includeHidden);
   if (!hasDatabase()) {
     return (inventoryRaw as ArchiveItem[]).find((a) => a.id === id);
   }
   try {
     await ensureSchema();
-    const res = await query<ArchiveRow>('SELECT * FROM archive_items WHERE id = $1 LIMIT 1', [id]);
+    const res = await query<ArchiveRow>(
+      includeHidden
+        ? 'SELECT * FROM archive_items WHERE id = $1 LIMIT 1'
+        : 'SELECT * FROM archive_items WHERE id = $1 AND COALESCE(hidden, FALSE) = FALSE LIMIT 1',
+      [id]
+    );
     return res.rows[0] ? mapArchiveRow(res.rows[0]) : undefined;
   } catch {
     return (inventoryRaw as ArchiveItem[]).find((a) => a.id === id);

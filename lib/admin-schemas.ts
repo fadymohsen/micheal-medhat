@@ -50,6 +50,7 @@ export const CaseStudyInputSchema = z.object({
   sourceTexts: z.array(z.string().max(1000)).max(30).default([]),
   customSections: z.array(CustomSectionSchema).max(30).default([]),
   featuredOnHome: z.boolean().default(false),
+  hidden: z.boolean().default(false),
 });
 
 export const ArchiveInputSchema = z.object({
@@ -77,4 +78,5 @@ export const ArchiveInputSchema = z.object({
   image_ok: z.boolean().default(true),
   gallery: z.array(GalleryItemSchema).max(60).default([]),
   customSections: z.array(CustomSectionSchema).max(30).default([]),
+  hidden: z.boolean().default(false),
 });

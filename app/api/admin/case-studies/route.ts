@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
   if (!admin) {
     return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
   }
-  const items = await getCaseStudies();
+  const items = await getCaseStudies({ includeHidden: true });
   return NextResponse.json({ ok: true, items });
 }
 
@@ -40,12 +40,12 @@ export async function POST(req: NextRequest) {
         slug, sort_order, title, brand, sector, year, status, subtitle,
         hero, card_hero_alt, case_hero, case_hero_alt, notice,
         challenge, insight, idea, execution, role, source,
-        is_public, link, gallery, source_text_heading, source_texts, custom_sections, featured_on_home
+        is_public, link, gallery, source_text_heading, source_texts, custom_sections, featured_on_home, hidden
       ) VALUES (
         $1, $2, $3, $4, $5, $6, $7, $8,
         $9, $10, $11, $12, $13,
         $14, $15, $16, $17::jsonb, $18, $19,
-        $20, $21, $22::jsonb, $23, $24::jsonb, $25::jsonb, $26
+        $20, $21, $22::jsonb, $23, $24::jsonb, $25::jsonb, $26, $27
       )`,
       [
         d.slug,
@@ -74,6 +74,7 @@ export async function POST(req: NextRequest) {
         JSON.stringify(d.sourceTexts),
         JSON.stringify(d.customSections),
         d.featuredOnHome,
+        d.hidden,
       ]
     );
     revalidateSite();

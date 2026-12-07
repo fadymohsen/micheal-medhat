@@ -148,8 +148,10 @@ async function initSchemaAndSeed(): Promise<void> {
     );
 
     ALTER TABLE case_studies ADD COLUMN IF NOT EXISTS custom_sections JSONB NOT NULL DEFAULT '[]'::jsonb;
+    ALTER TABLE case_studies ADD COLUMN IF NOT EXISTS hidden BOOLEAN NOT NULL DEFAULT FALSE;
     ALTER TABLE archive_items ADD COLUMN IF NOT EXISTS gallery JSONB NOT NULL DEFAULT '[]'::jsonb;
     ALTER TABLE archive_items ADD COLUMN IF NOT EXISTS custom_sections JSONB NOT NULL DEFAULT '[]'::jsonb;
+    ALTER TABLE archive_items ADD COLUMN IF NOT EXISTS hidden BOOLEAN NOT NULL DEFAULT FALSE;
   `);
 
   // Idempotent seed for site_sections
