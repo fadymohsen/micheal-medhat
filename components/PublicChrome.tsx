@@ -5,6 +5,7 @@ import type { GlobalContent } from '@/lib/site-defaults';
 import SiteAlert from './SiteAlert';
 import Header from './Header';
 import Footer from './Footer';
+import MotionEngine from './MotionEngine';
 
 export default function PublicChrome({
   global,
@@ -19,6 +20,7 @@ export default function PublicChrome({
   }
   return (
     <>
+      <MotionEngine />
       <a className="skip" href="#main">
         Skip to content
       </a>

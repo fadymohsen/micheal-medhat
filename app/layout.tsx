@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import './motion.css';
 import ThemeProvider from '@/components/ThemeProvider';
 import { LightboxProvider } from '@/components/Lightbox';
 import PublicChrome from '@/components/PublicChrome';
