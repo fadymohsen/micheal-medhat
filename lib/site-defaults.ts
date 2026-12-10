@@ -286,7 +286,7 @@ export const DEFAULT_HOME: HomeContent = {
     },
   ],
   careerFacts: [
-    { number: '≈10', text: 'creatives led at BrandMark' },
+    { number: '10', text: 'creatives led at BrandMark' },
     { number: '6', text: 'specialists led at TAMAV' },
   ],
   careerCtaLabel: 'ALL COMPANIES & EXPERIENCE ↗',
@@ -425,7 +425,7 @@ export const DEFAULT_ABOUT: AboutContent = {
   practiceTitleLine1: 'Leadership',
   practiceTitleAccent: 'in practice.',
   proofPoints: [
-    { value: '≈10', label: 'creative specialists led at BrandMark' },
+    { value: '10', label: 'creative specialists led at BrandMark' },
     { value: '6', label: 'art, copy and 3D specialists led at TAMAV' },
     { value: '3', label: 'core markets: Egypt, Saudi Arabia and UAE' },
     { value: '15', label: 'campaign publications listed in my current CV' },
