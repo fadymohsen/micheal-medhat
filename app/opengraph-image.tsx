@@ -18,7 +18,7 @@ export default function Image() {
           width: '100%',
           height: '100%',
           display: 'flex',
-          background: '#101c26',
+          backgroundColor: '#101c26',
         }}
       >
         {/* Left — text */}
@@ -93,8 +93,8 @@ export default function Image() {
           <img
             src={base64}
             style={{
-              height: '100%',
-              width: 'auto',
+              height: 630,
+              width: 507,
             }}
           />
         </div>
