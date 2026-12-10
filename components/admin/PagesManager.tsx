@@ -185,6 +185,13 @@ export function GlobalEditor({ onToast }: { onToast: (m: string, e?: boolean) =>
           onChange={(e) => setData({ ...data, footerCopyright: e.target.value })}
         />
       </div>
+      <ImageField
+        label="OpenGraph / Social Share Image (shown when sharing links on WhatsApp, LinkedIn, etc.)"
+        value={data.ogImage}
+        onChange={(url) => setData({ ...data, ogImage: url })}
+        folder="og"
+        onToast={onToast}
+      />
     </div>
   );
 }

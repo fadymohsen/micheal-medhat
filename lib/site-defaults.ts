@@ -9,6 +9,7 @@ export interface GlobalContent {
   linkedinUrl: string;
   behanceUrl: string;
   adsOfTheWorldUrl: string;
+  ogImage: string;
 }
 
 export interface HomeContent {
@@ -237,6 +238,7 @@ export const DEFAULT_GLOBAL: GlobalContent = {
   linkedinUrl: 'https://www.linkedin.com/in/michaelmedhat/',
   behanceUrl: 'https://www.behance.net/michael_me4580',
   adsOfTheWorldUrl: 'https://www.adsoftheworld.com/campaigns?search=michael%20medhat',
+  ogImage: '',
 };
 
 export const DEFAULT_HOME: HomeContent = {
