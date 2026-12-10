@@ -15,9 +15,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const item = await getArchiveItemById(slug);
   if (!item) return {};
+  const ogImage = item.image ? assetSrc(item.image) : '/assets/hero-olive-original-v7.webp';
   return {
     title: `${item.title} — ${item.client}`,
     description: item.summary,
+    openGraph: {
+      images: [{ url: ogImage, alt: `${item.title} — ${item.client}` }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      images: [ogImage],
+    },
   };
 }
 

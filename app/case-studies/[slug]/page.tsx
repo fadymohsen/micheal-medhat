@@ -15,9 +15,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const s = await getCaseStudyBySlug(slug);
   if (!s) return {};
+  const coverSrc = s.caseHero ?? s.hero;
+  const ogImage = coverSrc ? assetSrc(coverSrc) : '/assets/hero-olive-original-v7.webp';
   return {
     title: `${s.title} — ${s.brand}`,
     description: s.challenge.slice(0, 155),
+    openGraph: {
+      images: [{ url: ogImage, alt: `${s.title} — ${s.brand}` }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      images: [ogImage],
+    },
   };
 }
 
