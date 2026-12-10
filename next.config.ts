@@ -1,6 +1,11 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  experimental: {
+    outputFileTracingIncludes: {
+      '/opengraph-image': ['./public/assets/hero-olive-original-v7.webp'],
+    },
+  },
   images: {
     remotePatterns: [
       {
