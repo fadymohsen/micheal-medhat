@@ -94,7 +94,7 @@
 .gallery-figure img{width:100%;height:auto;max-height:85vh;object-fit:contain}
 .gallery-figure figcaption{padding:13px 20px;letter-spacing:.13em;font-size:.66rem;text-transform:uppercase}
 .media-pending{min-height:210px;display:flex;align-items:center;justify-content:center;padding:32px;font-size:.75rem;letter-spacing:.13em;text-align:center;color:var(--muted);background:linear-gradient(140deg,var(--surface2),var(--bg));border:1px dashed var(--line)}
-.hero-portrait img{filter:none;object-fit:contain;object-position:center bottom}
+.hero-portrait img{filter:none;object-fit:contain;object-position:center bottom;mask-image:none}
 @media(min-width:1100px){.case-photo img{max-height:78vh}}
 @media(max-width:700px){.case-photo{padding:8px;min-height:260px}.case-photo img{max-height:67vh}.gallery-figure button{min-height:150px;padding:6px}.gallery-figure img{max-height:64vh}}
 
