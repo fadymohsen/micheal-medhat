@@ -9,7 +9,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 export default async function Image() {
-  const imgData = readFileSync(join(process.cwd(), 'public/assets/hero-olive-original-v7.webp'));
+  const imgData = readFileSync(join(process.cwd(), 'app/og-hero.webp'));
   const base64 = `data:image/webp;base64,${imgData.toString('base64')}`;
 
   return new ImageResponse(
