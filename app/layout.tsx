@@ -26,18 +26,9 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: 'Michael Medhat',
     type: 'website',
-    images: [
-      {
-        url: '/assets/hero-olive-original-v7.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Michael Medhat — Creative Strategy Consultant',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/assets/hero-olive-original-v7.webp'],
   },
 };
 
