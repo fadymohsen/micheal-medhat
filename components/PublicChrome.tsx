@@ -24,7 +24,7 @@ export default function PublicChrome({
       <a className="skip" href="#main">
         Skip to content
       </a>
-      {global.siteAlertEnabled && <SiteAlert text={global.siteAlertText} />}
+
       <Header brandFirst={global.brandFirst} brandSecond={global.brandSecond} />
       <main id="main">{children}</main>
       <Footer global={global} />

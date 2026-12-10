@@ -37,7 +37,7 @@ export default async function ExpertisePage() {
           <div className="grid">
             {content.capabilities.map(({ num, title, body }, i) => (
               <article key={i} className="panel">
-                <div className="eyebrow">{num} / CAPABILITY</div>
+                <div className="eyebrow">{num} CAPABILITY</div>
                 <h3>{title}</h3>
                 <p style={{ color: 'var(--muted)' }}>{body}</p>
               </article>
