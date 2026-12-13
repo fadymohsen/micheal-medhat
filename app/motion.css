@@ -1,167 +1,149 @@
-/* ─── Editorial Motion System (Zero Design Changes · GPU Accelerated) ──────── */
+/* ─── GSAP Editorial Motion & Hero Framing Polish (Zero Design Changes) ───── */
 
 :root {
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ── Top Scroll Progress Hairline ──────────────────────────────────────────── */
+/* ── Fit Entire Hero & Full Portrait Cleanly Inside First 100vh ────────────── */
+@media (min-width: 821px) {
+  .hero {
+    min-height: calc(100vh - 108px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hero-grid {
+    flex: 1;
+    min-height: 0;
+    align-items: end;
+  }
+
+  .hero-text {
+    padding: clamp(16px, 2.8vh, 52px) 0 clamp(16px, 2.8vh, 44px);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, min(7.4vw, 10.5vh), 8rem);
+    line-height: 1.02;
+    margin-bottom: clamp(12px, 2vh, 20px);
+  }
+
+  .hero .eyebrow {
+    margin-bottom: clamp(10px, 1.8vh, 18px);
+  }
+
+  .hero .lead {
+    margin-bottom: clamp(8px, 1.4vh, 14px);
+  }
+
+  .hero .button-row {
+    margin-top: clamp(14px, 2.4vh, 28px);
+  }
+
+  .hero-portrait {
+    min-height: 0;
+    height: 100%;
+    align-self: stretch;
+    align-items: end;
+  }
+
+  .hero-portrait img {
+    height: min(640px, calc(100vh - 168px));
+    max-height: 640px;
+    width: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  .hero-footer {
+    padding: 12px 0;
+  }
+}
+
+/* ── Top Scroll Progress Hairline (driven by GSAP ScrollTrigger) ───────────── */
 .mm-scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 2px;
+  height: 3px;
   z-index: 95;
   pointer-events: none;
   transform-origin: left center;
   transform: scaleX(0);
   background: linear-gradient(90deg, var(--accent2), var(--accent));
-  will-change: transform;
 }
 
-/* ── Base Reveal States (applied dynamically by MotionEngine) ──────────────── */
-[data-anim] {
-  will-change: transform, opacity;
+/* ── Scroll Indicator Rhythmic Float ───────────────────────────────────────── */
+.hero-footer span:last-child {
+  display: inline-block;
+  animation: mmFloatDown 2.1s ease-in-out infinite;
 }
 
-/* Hard editorial rise */
-[data-anim='rise'] {
-  opacity: 0;
-  transform: translate3d(0, 44px, 0);
-  transition:
-    opacity 0.72s var(--ease-expo),
-    transform 0.82s var(--ease-expo);
-  transition-delay: var(--anim-delay, 0ms);
-}
-
-[data-anim='rise'].is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-/* Dramatic headline slam / clip-rise */
-[data-anim='headline'] {
-  opacity: 0;
-  transform: translate3d(0, 56px, 0) skewY(2.2deg);
-  clip-path: inset(0 0 100% 0);
-  transition:
-    opacity 0.65s var(--ease-expo),
-    transform 0.9s var(--ease-expo),
-    clip-path 0.85s var(--ease-expo);
-  transition-delay: var(--anim-delay, 0ms);
-}
-
-[data-anim='headline'].is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) skewY(0deg);
-  clip-path: inset(0 0 -18% 0);
-}
-
-/* Scale-pop card / tile reveal */
-[data-anim='card'] {
-  opacity: 0;
-  transform: translate3d(0, 46px, 0) scale(0.955);
-  transition:
-    opacity 0.68s var(--ease-expo),
-    transform 0.82s var(--ease-expo);
-  transition-delay: var(--anim-delay, 0ms);
-}
-
-[data-anim='card'].is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-/* Brand tile crisp domino pop */
-[data-anim='tile'] {
-  opacity: 0;
-  transform: translate3d(0, 22px, 0) scale(0.92);
-  transition:
-    opacity 0.5s var(--ease-out-strong),
-    transform 0.58s var(--ease-expo);
-  transition-delay: var(--anim-delay, 0ms);
-}
-
-[data-anim='tile'].is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-/* Curtain clip-path image reveal */
-[data-anim='curtain'] {
-  clip-path: inset(0 0 100% 0);
-  opacity: 0.25;
-  transition:
-    clip-path 0.95s var(--ease-curtain),
-    opacity 0.7s var(--ease-out-strong);
-  transition-delay: var(--anim-delay, 0ms);
-}
-
-[data-anim='curtain'] img {
-  transform: scale(1.12);
-  transition: transform 1.15s var(--ease-expo);
-  transition-delay: var(--anim-delay, 0ms);
-}
-
-[data-anim='curtain'].is-visible {
-  clip-path: inset(0 0 0% 0);
-  opacity: 1;
-}
-
-[data-anim='curtain'].is-visible img {
-  transform: scale(1);
-}
-
-/* Hero portrait rise + subtle scale */
-[data-anim='portrait'] {
-  opacity: 0;
-  transform: translate3d(0, 48px, 0) scale(1.05);
-  transition:
-    opacity 0.9s var(--ease-expo),
-    transform 1.05s var(--ease-expo);
-  transition-delay: 140ms;
-}
-
-[data-anim='portrait'].is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-/* Slide from left (timeline chapters, quotes, case copy) */
-[data-anim='slide-left'] {
-  opacity: 0;
-  transform: translate3d(-34px, 0, 0);
-  transition:
-    opacity 0.7s var(--ease-expo),
-    transform 0.8s var(--ease-expo);
-  transition-delay: var(--anim-delay, 0ms);
-}
-
-[data-anim='slide-left'].is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-/* Career dot pulse when chapter arrives */
-.career-role[data-anim].is-visible .career-dot {
-  animation: mmDotPulse 0.75s var(--ease-expo) 0.15s both;
-}
-
-@keyframes mmDotPulse {
-  0% {
-    transform: scale(0.4);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 65%, transparent);
+@keyframes mmFloatDown {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.72;
   }
-  55% {
-    transform: scale(1.35);
-    box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent);
+  50% {
+    transform: translate3d(0, 6px, 0);
+    opacity: 1;
   }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 transparent;
-  }
+}
+
+/* ── Parallax Photo Containers (prevent inner scrub image overflow) ────────── */
+.home-career-photo,
+.about-photo {
+  overflow: hidden;
+}
+
+/* ── Stat Bottom Accent Hairline Sweep ─────────────────────────────────────── */
+.stat {
+  position: relative;
+  overflow: hidden;
+}
+
+.stat::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.85s var(--ease-expo);
+  opacity: 0.75;
+}
+
+.stat.mm-line-in::after {
+  transform: scaleX(1);
+}
+
+/* ── Process Step Top Accent Line on Hover ─────────────────────────────────── */
+.flow .panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.flow .panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-expo);
+}
+
+.flow .panel:hover::before {
+  transform: scaleX(1);
 }
 
 /* ── Tactile Press & Hover Micro-Interactions ──────────────────────────────── */
@@ -170,9 +152,9 @@
 .theme-pills button {
   transition:
     transform 160ms var(--ease-out-strong),
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
     box-shadow 220ms var(--ease-out-strong);
 }
 
@@ -184,59 +166,63 @@
 
 .card-media img,
 .gallery-figure img {
-  transition: transform 0.65s var(--ease-expo);
+  transition: transform 0.6s var(--ease-expo);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .card {
     transition:
-      transform 0.42s var(--ease-expo),
-      border-color 0.25s ease,
-      box-shadow 0.42s var(--ease-expo);
+      border-color 0.24s ease,
+      box-shadow 0.36s var(--ease-expo);
   }
 
-  .card.is-visible:hover {
-    transform: translate3d(0, -6px, 0);
-    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28);
+  .card:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.3);
   }
 
   .card:hover .card-media img {
-    transform: scale(1.06);
+    transform: scale(1.065);
   }
 
   .gallery-figure button:hover img {
-    transform: scale(1.045);
+    transform: scale(1.05);
   }
 
   .brand-logo {
     transition:
-      transform 0.3s var(--ease-expo),
-      border-color 0.22s ease,
-      box-shadow 0.3s var(--ease-expo);
+      transform 0.28s var(--ease-expo),
+      border-color 0.2s ease,
+      box-shadow 0.28s var(--ease-expo);
   }
 
-  .brand-logo.is-visible:hover {
-    transform: translate3d(0, -4px, 0);
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+  .brand-logo:hover {
+    transform: translate3d(0, -4px, 0) scale(1.03);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
   }
 
   .career-mini-card,
   .leadership-proof,
-  .panel {
+  .flow .panel,
+  .home-current-roles > div {
     transition:
-      transform 0.36s var(--ease-expo),
-      border-color 0.24s ease;
+      transform 0.32s var(--ease-expo),
+      border-color 0.22s ease;
   }
 
-  .career-mini-card.is-visible:hover,
-  .leadership-proof.is-visible:hover {
-    transform: translate3d(0, -4px, 0);
+  .career-mini-card:hover,
+  .leadership-proof:hover,
+  .flow .panel:hover {
+    transform: translate3d(0, -5px, 0);
     border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
   }
 
+  .home-current-roles > div:hover {
+    transform: translate3d(5px, 0, 0);
+  }
+
   .btn:hover {
-    transform: translate3d(0, -2px, 0);
-    box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 20%, transparent);
+    box-shadow: 0 12px 26px color-mix(in srgb, var(--accent) 24%, transparent);
   }
 }
 
@@ -245,7 +231,7 @@
   display: flex !important;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 240ms var(--ease-out-strong);
+  transition: opacity 220ms var(--ease-out-strong);
 }
 
 .lightbox img {
@@ -268,12 +254,7 @@
     display: none;
   }
 
-  [data-anim],
-  [data-anim] img {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
-    transition: opacity 0.2s ease !important;
-    animation: none !important;
+  .hero-footer span:last-child {
+    animation: none;
   }
 }
