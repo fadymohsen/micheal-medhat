@@ -33,16 +33,6 @@ export default function ComingSoonPage() {
           max-width:640px;
           width:100%;
         }
-        .monogram{
-          font-family:Georgia,serif;
-          font-size:clamp(5rem,18vw,9rem);
-          font-weight:900;
-          line-height:1;
-          color:color-mix(in srgb,var(--accent2) 20%,transparent);
-          letter-spacing:-.06em;
-          margin-bottom:12px;
-          user-select:none;
-        }
         .eyebrow{
           font-size:.68rem;
           font-weight:800;
@@ -67,36 +57,6 @@ export default function ComingSoonPage() {
           color:var(--accent);
           display:block;
         }
-        .lead{
-          font-size:clamp(1rem,2.2vw,1.2rem);
-          color:var(--muted);
-          line-height:1.65;
-          max-width:480px;
-          margin:0 auto 40px;
-        }
-        .divider{
-          border:none;
-          border-top:1px solid var(--line);
-          width:60px;
-          margin:0 auto 36px;
-        }
-        .contact{
-          font-size:.78rem;
-          font-weight:720;
-          letter-spacing:.08em;
-          text-transform:uppercase;
-          color:var(--muted);
-        }
-        .contact a{
-          color:var(--accent);
-          text-decoration:none;
-          border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
-          padding-bottom:2px;
-          transition:.2s;
-        }
-        .contact a:hover{
-          border-color:var(--accent);
-        }
         .footer-note{
           position:fixed;
           bottom:22px;
@@ -111,23 +71,12 @@ export default function ComingSoonPage() {
       `}</style>
 
       <div className="wrap">
-        <div className="monogram">M.</div>
         <div className="eyebrow">Michael Medhat</div>
         <h1>
           <span>Something</span>
           <span className="outline">New</span>
           <span className="accent">Is Coming.</span>
         </h1>
-        <p className="lead">
-          A new creative strategy platform is on its way. Stay tuned — this space
-          will soon reflect a decade of brand thinking, regional storytelling, and
-          executive creative leadership.
-        </p>
-        <hr className="divider" />
-        <p className="contact">
-          In the meantime, reach out at{' '}
-          <a href="mailto:hello@michaelmedhat.com">hello@michaelmedhat.com</a>
-        </p>
       </div>
 
       <p className="footer-note">michaelmedhat.com &mdash; launching soon</p>
