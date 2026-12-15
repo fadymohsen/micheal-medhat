@@ -780,7 +780,7 @@ export default function QRPage() {
         <footer>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/qr/logo.png" alt="Nothing Advertising Agency" />
-          <p>{CFG.address}</p>
+          <p><a href="https://www.google.com/maps/search/?api=1&query=2+Almaza+Al-Thawra+Main+Street+Cairo+Egypt" target="_blank" rel="noopener">2 Almaza / Al-Thawra Main Street Cairo Egypt</a></p>
           <p><a href={CFG.site} target="_blank" rel="noopener">nothing-ads.com</a></p>
           <div className="socials">
             <a href="https://www.instagram.com/nothing.ads" target="_blank" rel="noopener">Instagram</a>
