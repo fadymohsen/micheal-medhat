@@ -778,8 +778,8 @@ export default function QRPage() {
           <p><a href="https://www.google.com/maps/search/?api=1&query=2+Almaza+Al-Thawra+Main+Street+Cairo+Egypt" target="_blank" rel="noopener">2 Almaza / Al-Thawra Main Street Cairo Egypt</a></p>
           <p><a href={CFG.site} target="_blank" rel="noopener">nothing-ads.com</a></p>
           <div className="socials">
-            <a href="https://www.instagram.com/nothing.ads" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://www.facebook.com/NothingAdsAgency" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.instagram.com/nothingadvertising" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/nothingadvertising" target="_blank" rel="noopener">Facebook</a>
             <a href="https://www.linkedin.com/company/nothingadvertising/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
           <p>© 2026 Nothing Advertising Agency</p>
