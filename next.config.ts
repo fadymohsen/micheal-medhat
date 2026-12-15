@@ -16,11 +16,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: '/qr',
-        destination: '/card',
-        permanent: true,
-      },
+      { source: '/qr', destination: '/nothing-card', permanent: true },
+      { source: '/card', destination: '/nothing-card', permanent: true },
     ];
   },
   async headers() {
