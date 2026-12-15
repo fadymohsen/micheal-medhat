@@ -225,12 +225,11 @@ const CSS = `
 #qr-root h1.big { font-size:clamp(64px,21vw,112px); line-height:.95; font-weight:700; letter-spacing:-.035em; margin-block:8px 0; color:var(--yellow); display:flex; align-items:baseline; flex-wrap:wrap; animation:qr-rise .9s .5s both; }
 #qr-root[dir=rtl] h1.big { letter-spacing:0; font-weight:800; line-height:1.15; }
 #qr-root .slot { display:inline-block; position:relative; overflow:hidden; vertical-align:bottom; height:1em; line-height:1em; }
+#qr-root .slot::before { content:"Something"; display:block; height:0; overflow:hidden; visibility:hidden; pointer-events:none; }
 #qr-root .slot span { display:block; transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .5s; white-space:pre; }
-#qr-root .slot .b { position:absolute; inset-inline-start:0; top:0; transform:translateY(105%); opacity:0; }
+#qr-root .slot .b { position:absolute; inset-inline-start:0; top:0; transform:translateY(105%); opacity:0; color:var(--yellow-2); }
 #qr-root .slot.flip .a { transform:translateY(-105%); opacity:0; }
 #qr-root .slot.flip .b { transform:none; opacity:1; }
-#qr-root .thing { color:var(--ink); transition:color .6s; }
-#qr-root .slot.flip ~ .thing { color:var(--yellow-2); }
 #qr-root h1.big .dot { color:var(--ink); }
 #qr-root .lede { margin-top:22px; font-size:clamp(16px,4.4vw,19px); color:var(--ink); opacity:.86; max-width:30ch; animation:qr-rise .9s .7s both; }
 @keyframes qr-rise { from{opacity:0;translate:0 18px} }
@@ -638,11 +637,8 @@ export default function QRPage() {
                 style={{ cursor: 'pointer' }}
               >
                 <span className={`slot${flipped ? ' flip' : ''}`}>
-                  <span className="a">{isAr ? 'لا ' : 'No'}</span>
-                  <span className="b">{isAr ? ' ' : 'Some'}</span>
-                </span>
-                <span className="thing" style={{ color: flipped ? 'var(--yellow-2)' : 'var(--ink)', transition: 'color .6s' }}>
-                  {isAr ? 'شيء' : 'thing'}
+                  <span className="a">{isAr ? 'لا شيء' : 'Nothing'}</span>
+                  <span className="b">{isAr ? 'شيء' : 'Something'}</span>
                 </span>
                 <span className="dot">.</span>
               </h1>
@@ -758,7 +754,6 @@ export default function QRPage() {
           </nav>
 
           <section className="proof">
-            <p>{tt('proof') as string}</p>
             <div className="marq" aria-hidden="true">
               <div>
                 {[...CLIENTS, ...CLIENTS].map((c, i) => (
@@ -785,7 +780,7 @@ export default function QRPage() {
           <div className="socials">
             <a href="https://www.instagram.com/nothing.ads" target="_blank" rel="noopener">Instagram</a>
             <a href="https://www.facebook.com/NothingAdsAgency" target="_blank" rel="noopener">Facebook</a>
-            <a href={CFG.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.linkedin.com/company/nothingadvertising/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
           <p>© 2026 Nothing Advertising Agency</p>
         </footer>
