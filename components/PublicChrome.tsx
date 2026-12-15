@@ -15,7 +15,7 @@ export default function PublicChrome({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  if (pathname.startsWith('/admin')) {
+  if (pathname.startsWith('/admin') || pathname.startsWith('/qr')) {
     return <>{children}</>;
   }
   return (
