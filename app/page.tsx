@@ -17,6 +17,7 @@ import HorizontalWorkShowcase from '@/components/motion/HorizontalWorkShowcase';
 import ScrollMarquee from '@/components/motion/ScrollMarquee';
 import ScrollHighlightText from '@/components/motion/ScrollHighlightText';
 import LinkedInRecommendations from '@/components/LinkedInRecommendations';
+import StatCounter from '@/components/StatCounter';
 
 const typeDelay = (line1: string) => line1.length * 0.04 + 0.15;
 
@@ -117,14 +118,11 @@ export default async function HomePage() {
         items={[home.heroLine1, home.heroLine2, home.heroLine3, ...home.processSteps.map((x) => x.title)].filter(Boolean)}
       />
 
-      {/* Stats — Scroll-Triggered Stagger + Live Count-Up */}
+      {/* Stats — Scroll-Triggered Count-Up */}
       <section className="stats">
         <div className="container stats-grid">
           {home.stats.map((st, idx) => (
-            <div key={idx} className="stat">
-              <strong>{st.value}</strong>
-              <span>{st.label}</span>
-            </div>
+            <StatCounter key={idx} value={st.value} label={st.label} />
           ))}
         </div>
       </section>
