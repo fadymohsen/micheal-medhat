@@ -4,11 +4,11 @@ import { useState } from 'react';
 
 const recommendations = [
   {
-    name: 'Amal Ahmed MBA-CDMP',
+    name: 'Amal A.',
     role: 'Marketing & Advertising @ InterMark Network | Certified Digital Marketing Professional',
     relationship: 'Same team · December 2024',
     quote:
-      'Michael is a dynamic creative director who turns ideas into stunning visuals. Leads teams with passion and drives innovative campaigns. Transforms brands through strategic creativity. We went together through successful and buzzing campaigns because of his dedication, hard work and brilliant ideas. ALWAYS OUT OF THE BOX.',
+      'Michael is a dynamic creative director who turns ideas into stunning visuals. Leads teams with passion and drives innovative campaigns. Transforms brands through strategic creativity. We went together through successful and buzzing campaigns because of his dedication, hard working and brilliant ideas. ALWAYS OUT OF THE BOX.',
   },
   {
     name: 'Sherry Sherif',
@@ -19,10 +19,10 @@ const recommendations = [
   },
   {
     name: 'Mariam Selim',
-    role: 'Senior Group Brand Manager at Globe International (Mazora) · Reported directly to CEO',
+    role: 'Mazora Senior Group Brand Manager at Globe International · Reported directly to CEO',
     relationship: 'Different teams · October 2021',
     quote:
-      'I would like to thank Michael not just for the level of ownership he has been showing — he always shows a role model in dedication with the same passion and enthusiasm to deliver a winning project. He is a role model in dedication, passion, enthusiasm, ownership and commitment.',
+      'I would like to thank Michael not for the level of ownership as he has been showing, yet he always shows a role model in dedication with the same passion and enthusiasm to deliver a winning project. He is a role model in dedication, passion, enthusiasm, ownership and commitment.',
   },
   {
     name: 'Omar Al-arnosy',
@@ -36,7 +36,7 @@ const recommendations = [
     role: 'Brand Director at almatar | المطار',
     relationship: 'Different teams · April 2020',
     quote:
-      'It is a pleasure working with Michael for around 9 months now. Michael is extremely creative, innovative and hardworking. He always finds a way to exceed expectations rather than saying something is not applicable — a truly rare quality in a creative professional.',
+      'It is a pleasure working with Michael for around 9 months now. Michael is extremely creative, innovative and hardworking. I\'ve never heard Michael say "This is not applicable" or "This won\'t happen". Michael always finds a way to exceed expectations. Keep up the great work!',
   },
   {
     name: 'Amr Kamal',
