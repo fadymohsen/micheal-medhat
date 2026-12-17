@@ -9,19 +9,18 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 export default async function Image() {
-  const global = await getGlobalContent();
-
   let imgSrc = ogHeroB64;
 
-  if (global.ogImage) {
-    try {
+  try {
+    const global = await getGlobalContent();
+    if (global.ogImage) {
       const res = await fetch(global.ogImage);
       const buf = await res.arrayBuffer();
       const mime = global.ogImage.endsWith('.png') ? 'png' : 'jpeg';
       imgSrc = `data:image/${mime};base64,${Buffer.from(buf).toString('base64')}`;
-    } catch {
-      // fall back to bundled default
     }
+  } catch {
+    // fall back to bundled default
   }
 
   return new ImageResponse(
