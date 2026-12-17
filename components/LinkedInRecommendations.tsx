@@ -29,7 +29,7 @@ const recommendations = [
     role: 'CMO at Roboost',
     relationship: 'Same team · June 2021',
     quote:
-      'Michael is a strategic, creative thinker with a strong work ethic who consistently pushed the team toward better ideas. His contribution was clearly valuable, and I wholeheartedly recommend him for creative-director roles.',
+      'I was very fortunate to work alongside Michael. Working with a creative and strategic thinker at the same time was a great experience, and gave me a lot to learn from. His strong work ethic and determination were always inspirational to all the people around him. He constantly pushed himself to learn new things, challenging his comfort zone, and constantly going the extra mile.\n\nHis expertise as a creative director and strategic thinker is considerable and it helped our team to come up with stronger ideas and enhance different projects.\n\nHis contribution to the company was undeniably valuable. I highly recommend Michael as a creative director and would love to work together again.',
   },
   {
     name: 'Sara Badaoui',
@@ -47,17 +47,17 @@ const recommendations = [
   },
   {
     name: 'Waleed Faizy',
-    role: 'Creative Director · Head of Media Production, Creative Technology, AI Filmmaking & Interactive Experiences',
-    relationship: 'Collaborated on shared projects · November 2021',
+    role: 'Creative Director | Head of Media Production | Creative Technology, AI Filmmaking & Interactive Experiences',
+    relationship: 'Different teams · November 2021',
     quote:
-      'Hardworking, creative, and highly dedicated — Michael is exactly the kind of collaborator you want on a project. I am confident he will be a strong asset to any organisation he joins.',
+      'Michael is a hard worker and creative person, we collaborate on a lot of projects and did a really good job. Michael will be a winning card for any organisation cause he is a super dedicated and talented character. Wish you the best of luck in your career.',
   },
   {
     name: 'Mohamed Youssef',
-    role: 'UI/UX Design Lead, IxDF',
-    relationship: 'Senior colleague · ~3 years at InterMark Network · March 2020',
+    role: 'UI/UX Design Lead | IxDF™',
+    relationship: 'Senior to Michael (not direct manager) · ~3 years at InterMark Network · March 2020',
     quote:
-      'Michael is one of the most creative minds I have worked alongside. His humor, broad knowledge, and ability to connect seemingly unrelated ideas make him exceptional at Creative and Art Direction. A natural leader and a genuine team player.',
+      'It is with much enthusiasm that I recommend Michael Medhat as a Creative and Art Director.\n\nI was working with Michael for almost 3 years @ InterMark Network and the two most outstanding characteristics is his creativity and sense of humor. Sometimes he seems to pull his ideas out of the air, though during our communication I discovered his vast knowledge in many spheres, as well as his ability to form associations between objects or subjects that at first seem to have nothing in common.\n\nTherefore, based on such personality traits of Michael, as creativity, communicability, erudition, punctuality, leadership, the ability to work in a team, and also considering his skills in visual arts, he is a perfect for the Creativity and Art Direction.',
   },
 ];
 
