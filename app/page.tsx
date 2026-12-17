@@ -16,6 +16,7 @@ import SlideUp from '@/components/motion/SlideUp';
 import HorizontalWorkShowcase from '@/components/motion/HorizontalWorkShowcase';
 import ScrollMarquee from '@/components/motion/ScrollMarquee';
 import ScrollHighlightText from '@/components/motion/ScrollHighlightText';
+import LinkedInRecommendations from '@/components/LinkedInRecommendations';
 
 const typeDelay = (line1: string) => line1.length * 0.04 + 0.15;
 
@@ -283,23 +284,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Testimonial — Apple-Style Scroll-Scrubbed Word Highlight + Slide Up */}
+      {/* LinkedIn Recommendations Carousel */}
       <section className="section">
         <div className="container">
-          <div className="eyebrow">{home.testimonialEyebrow}</div>
-          <blockquote className="testimonial">
-            &ldquo;<ScrollHighlightText text={home.testimonialQuote} />&rdquo;
-          </blockquote>
-          <SlideUp y={28} delay={0.15}>
-            <div className="quote-credit">
-              {home.testimonialAuthor}{' '}
-              <a href={global.linkedinUrl} target="_blank" rel="noopener noreferrer">
-                {home.testimonialLinkLabel}
-              </a>
-            </div>
-            <p style={{ fontSize: '.78rem', color: 'var(--muted)', marginTop: '18px' }}>
-              {home.testimonialFootnote}
-            </p>
+          <SlideUp y={32}>
+            <LinkedInRecommendations />
           </SlideUp>
         </div>
       </section>

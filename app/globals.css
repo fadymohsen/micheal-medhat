@@ -104,3 +104,25 @@
 .source-text-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:25px}
 .source-text-item{padding:24px 26px;border:1px solid var(--line);background:var(--surface);font-weight:650;line-height:1.3;font-size:clamp(1.05rem,1.5vw,1.45rem)}
 @media(max-width:660px){.source-text-list{grid-template-columns:1fr}}
+
+/* ── LinkedIn Recommendations Carousel ─────────────────────────── */
+.li-recs{max-width:780px;margin:0 auto;text-align:center}
+.li-recs-header{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:40px}
+.li-logo{width:22px;height:22px;color:#0a66c2;flex-shrink:0}
+.li-recs-label{font-size:.68rem;letter-spacing:.12em;font-weight:800;color:var(--muted);text-transform:uppercase}
+.li-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:48px 52px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;text-align:left;transition:border-color .3s}
+.li-card:hover{border-color:var(--accent)}
+.li-quote{font:normal clamp(1.05rem,2vw,1.3rem)/1.72 Georgia,serif;color:var(--ink);margin:0}
+.li-author{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:22px}
+.li-name{font-size:.92rem;font-weight:780;color:var(--accent);letter-spacing:.01em}
+.li-role{font-size:.78rem;color:var(--ink);line-height:1.45}
+.li-rel{font-size:.68rem;color:var(--muted);letter-spacing:.04em}
+.li-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:28px}
+.li-arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s}
+.li-arrow:hover{border-color:var(--accent);color:var(--accent)}
+.li-arrow svg{width:18px;height:18px}
+.li-dots{display:flex;gap:8px;align-items:center}
+.li-dot{width:7px;height:7px;border-radius:50%;border:none;background:var(--line);cursor:pointer;padding:0;transition:background .2s,transform .2s}
+.li-dot.active{background:var(--accent);transform:scale(1.35)}
+.li-counter{font-size:.68rem;letter-spacing:.1em;color:var(--muted);margin-top:14px}
+@media(max-width:600px){.li-card{padding:30px 24px}.li-quote{font-size:1rem}}
