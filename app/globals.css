@@ -110,9 +110,9 @@
 .li-recs-header{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:40px}
 .li-logo{width:22px;height:22px;color:#0a66c2;flex-shrink:0}
 .li-recs-label{font-size:.68rem;letter-spacing:.12em;font-weight:800;color:var(--muted);text-transform:uppercase}
-.li-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:48px 52px;height:420px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;text-align:left;transition:border-color .3s;overflow:hidden}
+.li-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:48px 52px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;text-align:left;transition:border-color .3s}
 .li-card:hover{border-color:var(--accent)}
-.li-quote{font:normal clamp(1.0rem,1.8vw,1.2rem)/1.72 Georgia,serif;color:var(--ink);margin:0;flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical}
+.li-quote{font:normal clamp(1.0rem,1.8vw,1.2rem)/1.72 Georgia,serif;color:var(--ink);margin:0}
 .li-author{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:22px}
 .li-name{font-size:.92rem;font-weight:780;color:var(--accent);letter-spacing:.01em}
 .li-role{font-size:.78rem;color:var(--ink);line-height:1.45}
@@ -125,4 +125,4 @@
 .li-dot{width:7px;height:7px;border-radius:50%;border:none;background:var(--line);cursor:pointer;padding:0;transition:background .2s,transform .2s}
 .li-dot.active{background:var(--accent);transform:scale(1.35)}
 .li-counter{font-size:.68rem;letter-spacing:.1em;color:var(--muted);margin-top:14px}
-@media(max-width:600px){.li-card{padding:30px 24px;height:auto;min-height:400px}.li-quote{font-size:.95rem;-webkit-line-clamp:8}}
+@media(max-width:600px){.li-card{padding:30px 24px}.li-quote{font-size:.95rem}}
