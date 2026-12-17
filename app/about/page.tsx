@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAboutContent, getGlobalContent } from '@/lib/cms';
 import { assetSrc } from '@/lib/data';
+import LinkedInRecommendations from '@/components/LinkedInRecommendations';
 
 export const dynamic = 'force-dynamic';
 
@@ -188,18 +189,10 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Testimonial */}
+      {/* LinkedIn Recommendations Carousel */}
       <section className="section" style={{ background: 'var(--bg2)' }}>
         <div className="container">
-          <div className="eyebrow">{content.testimonialEyebrow}</div>
-          <blockquote className="testimonial">&ldquo;{content.testimonialQuote}&rdquo;</blockquote>
-          <p className="quote-credit">
-            {content.testimonialAuthor}{' '}
-            <a href={global.linkedinUrl} target="_blank" rel="noopener noreferrer">
-              View LinkedIn profile ↗
-            </a>
-          </p>
-          <p className="fineprint">{content.testimonialFootnote}</p>
+          <LinkedInRecommendations />
         </div>
       </section>
 
