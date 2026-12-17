@@ -4,11 +4,39 @@ import { useState } from 'react';
 
 const recommendations = [
   {
+    name: 'Amal Ahmed MBA-CDMP',
+    role: 'Marketing & Advertising @ InterMark Network | Certified Digital Marketing Professional',
+    relationship: 'Same team · December 2024',
+    quote:
+      'Michael is a dynamic creative director who turns ideas into stunning visuals. Leads teams with passion and drives innovative campaigns. Transforms brands through strategic creativity. We went together through successful and buzzing campaigns because of his dedication, hard work and brilliant ideas. ALWAYS OUT OF THE BOX.',
+  },
+  {
+    name: 'Sherry Sherif',
+    role: 'Creative Team Lead — Copy Based / Songwriter',
+    relationship: 'Reported to Michael directly · May 2021',
+    quote:
+      "I've worked with Michael for a year and having dealt with many managers throughout my work experience made me see how Michael is talented as a leader and a manager with a creative vision. He has a wide knowledge and is very patient while dealing with his team. He never gives up and has a solution to every upcoming problem, besides his ability to come up with a creative idea in a short time — crazy ideas just pop up while you speak. He's very dedicated to work and passionate about what he does. That's why I really enjoyed working in his team, learned a lot from him, and would surely recommend anyone to work with him.",
+  },
+  {
+    name: 'Mariam Selim',
+    role: 'Senior Group Brand Manager at Globe International (Mazora) · Reported directly to CEO',
+    relationship: 'Different teams · October 2021',
+    quote:
+      'I would like to thank Michael not just for the level of ownership he has been showing — he always shows a role model in dedication with the same passion and enthusiasm to deliver a winning project. He is a role model in dedication, passion, enthusiasm, ownership and commitment.',
+  },
+  {
     name: 'Omar Al-arnosy',
     role: 'CMO at Roboost',
     relationship: 'Same team · June 2021',
     quote:
       'Michael is a strategic, creative thinker with a strong work ethic who consistently pushed the team toward better ideas. His contribution was clearly valuable, and I wholeheartedly recommend him for creative-director roles.',
+  },
+  {
+    name: 'Sara Badaoui',
+    role: 'Brand Director at almatar | المطار',
+    relationship: 'Different teams · April 2020',
+    quote:
+      'It is a pleasure working with Michael for around 9 months now. Michael is extremely creative, innovative and hardworking. He always finds a way to exceed expectations rather than saying something is not applicable — a truly rare quality in a creative professional.',
   },
   {
     name: 'Amr Kamal',
@@ -23,13 +51,6 @@ const recommendations = [
     relationship: 'Collaborated on shared projects · November 2021',
     quote:
       'Hardworking, creative, and highly dedicated — Michael is exactly the kind of collaborator you want on a project. I am confident he will be a strong asset to any organisation he joins.',
-  },
-  {
-    name: 'Sara Badaoui',
-    role: 'Brand Director at almatar | المطار',
-    relationship: 'Different teams · April 2020',
-    quote:
-      'What sets Michael apart is his creativity, innovation and work ethic. He always finds a way to exceed expectations rather than settling for "not applicable." A truly impressive professional.',
   },
   {
     name: 'Mohamed Youssef',
