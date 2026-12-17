@@ -67,8 +67,6 @@ export default function LinkedInRecommendations() {
   const prev = () => setActive((a) => (a - 1 + recommendations.length) % recommendations.length);
   const next = () => setActive((a) => (a + 1) % recommendations.length);
 
-  const rec = recommendations[active];
-
   return (
     <div className="li-recs">
       <div className="li-recs-header">
@@ -78,13 +76,18 @@ export default function LinkedInRecommendations() {
         <span className="li-recs-label">LinkedIn Recommendations</span>
       </div>
 
-      <div className="li-card">
-        <blockquote className="li-quote">&ldquo;{rec.quote}&rdquo;</blockquote>
-        <div className="li-author">
-          <strong className="li-name">{rec.name}</strong>
-          <span className="li-role">{rec.role}</span>
-          <span className="li-rel">{rec.relationship}</span>
-        </div>
+      {/* All cards rendered in the same grid cell — height = tallest card, no text hidden */}
+      <div className="li-track">
+        {recommendations.map((rec, i) => (
+          <div key={i} className={`li-card${i === active ? ' active' : ''}`} aria-hidden={i !== active}>
+            <blockquote className="li-quote">&ldquo;{rec.quote}&rdquo;</blockquote>
+            <div className="li-author">
+              <strong className="li-name">{rec.name}</strong>
+              <span className="li-role">{rec.role}</span>
+              <span className="li-rel">{rec.relationship}</span>
+            </div>
+          </div>
+        ))}
       </div>
 
       <div className="li-controls">
