@@ -37,11 +37,12 @@ export default function MotionEngine() {
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (pathname.startsWith('/admin')) return;
+    if (pathname.startsWith('/admin') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const root = document.getElementById('main');
     if (!root) return;
+
+    const cleanups: (() => void)[] = [];
 
     const ctx = gsap.context(() => {
       // ── 1. Top Scroll Progress Hairline ───────────────────────────────────
@@ -58,32 +59,21 @@ export default function MotionEngine() {
         });
       }
 
-      if (reducedMotion) return;
-
       const isHome = pathname === '/';
 
       // ── 2. Hero Entrance Choreography (Immediate on Load) ─────────────────
-      const hero = root.querySelector('.hero');
+      const hero = root.querySelector<HTMLElement>('.hero');
       if (hero) {
         const tl = gsap.timeline({ defaults: { ease: 'power4.out', force3D: true } });
 
-        const eyebrow = hero.querySelector('.eyebrow');
-        const lines = hero.querySelectorAll('h1 span');
+        const lines = hero.querySelectorAll('h1 > span');
         const subItems = hero.querySelectorAll('.lead, .hero-support-line, .button-row');
         const portraitImg = hero.querySelector('.hero-portrait img');
         const portraitCap = hero.querySelector('.hero-portrait small');
         const heroFooter = hero.querySelector('.hero-footer');
 
-        if (eyebrow) tl.from(eyebrow, { y: 26, opacity: 0, duration: 0.65 }, 0);
-        if (lines.length) {
-          tl.from(
-            lines,
-            { y: 74, skewY: 3, opacity: 0, duration: 0.92, stagger: 0.11 },
-            0.08
-          );
-        }
         if (subItems.length) {
-          tl.from(subItems, { y: 34, opacity: 0, duration: 0.72, stagger: 0.09 }, 0.34);
+          tl.from(subItems, { y: 38, opacity: 0, duration: 0.78, stagger: 0.09 }, 0.36);
         }
         if (portraitImg) {
           tl.from(
@@ -102,18 +92,22 @@ export default function MotionEngine() {
               trigger: hero,
               start: 'top top',
               end: 'bottom top',
-              scrub: 0.75,
+              scrub: 0.3,
             },
           });
 
           if (lines.length >= 3) {
-            scrubTl.to(lines[0], { x: -64, ease: 'none', force3D: true }, 0);
-            scrubTl.to(lines[1], { x: 76, ease: 'none', force3D: true }, 0);
-            scrubTl.to(lines[2], { x: -46, ease: 'none', force3D: true }, 0);
+            scrubTl.to(lines[0], { x: -220, ease: 'none', force3D: true }, 0);
+            scrubTl.to(lines[1], { x: 260, ease: 'none', force3D: true }, 0);
+            scrubTl.to(lines[2], { x: -150, ease: 'none', force3D: true }, 0);
           }
-          if (portraitImg) {
-            // Subtle upward zoom — stays cleanly inside hero frame!
-            scrubTl.to(portraitImg, { y: -28, scale: 1.06, ease: 'none', force3D: true }, 0);
+          const heroPortrait = hero.querySelector('.hero-portrait');
+          const heroText = hero.querySelector('.hero-text');
+          if (heroPortrait) {
+            scrubTl.to(heroPortrait, { y: -90, ease: 'none', force3D: true }, 0);
+          }
+          if (heroText) {
+            scrubTl.to(heroText, { y: -50, ease: 'none', force3D: true }, 0);
           }
         }
       }
@@ -128,34 +122,53 @@ export default function MotionEngine() {
         if (casePhoto) tl.from(casePhoto, { y: 40, scale: 0.96, opacity: 0, duration: 0.9 }, 0.18);
       }
 
-      // ── 4. Stats Strip + Live Count-Up ────────────────────────────────────
+      // ── 4. Stats Strip — Bold 3D Flip-In + Live Count-Up ──────────────────
       const stats = root.querySelectorAll<HTMLElement>('.stat');
       if (stats.length) {
-        gsap.from(stats, {
-          y: 54,
-          opacity: 0,
-          scale: 0.94,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: 'power4.out',
-          force3D: true,
-          scrollTrigger: {
-            trigger: '.stats',
-            start: 'top 86%',
-            once: true,
-            onEnter: () => {
-              stats.forEach((st) => {
-                st.classList.add('mm-line-in');
-                const strong = st.querySelector<HTMLElement>('strong');
-                if (strong) runCountUp(strong);
-              });
+        gsap.fromTo(
+          stats,
+          { y: 90, opacity: 0, scale: 0.9 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 1.1,
+            stagger: 0.14,
+            ease: 'expo.out',
+            force3D: true,
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: '.stats',
+              start: 'top 86%',
+              once: true,
+              onEnter: () => {
+                stats.forEach((st) => {
+                  st.classList.add('mm-line-in');
+                  const strong = st.querySelector<HTMLElement>('strong');
+                  if (strong) runCountUp(strong);
+                });
+              },
             },
-          },
-        });
+          }
+        );
       }
 
-      // ── 5. Section Heads Across All Pages ─────────────────────────────────
+      // ── 5. Section Heads Across Inner Pages (skip Home heads with SplitText)
       root.querySelectorAll<HTMLElement>('.section-head').forEach((head) => {
+        if (head.querySelector('[data-home-animated]')) {
+          const p = head.querySelector(':scope > p');
+          if (p) {
+            gsap.from(p, {
+              y: 36,
+              opacity: 0,
+              duration: 0.8,
+              ease: 'power4.out',
+              force3D: true,
+              scrollTrigger: { trigger: head, start: 'top 86%', once: true },
+            });
+          }
+          return;
+        }
         const items = head.querySelectorAll('.eyebrow, h2, p');
         if (!items.length) return;
         gsap.from(items, {
@@ -173,98 +186,26 @@ export default function MotionEngine() {
         });
       });
 
-      // ── 6. Home Career Preview & Behind-the-Work Parallax Photos ──────────
-      root.querySelectorAll<HTMLElement>('.home-career-photo, .about-photo').forEach((frame) => {
-        gsap.from(frame, {
-          y: 56,
-          opacity: 0,
-          scale: 0.95,
-          duration: 0.95,
-          ease: 'power4.out',
-          force3D: true,
-          scrollTrigger: {
-            trigger: frame,
-            start: 'top 85%',
-            once: true,
-          },
-        });
-
-        const img = frame.querySelector('img');
-        if (img) {
-          gsap.fromTo(
-            img,
-            { yPercent: -7, scale: 1.12 },
-            {
-              yPercent: 7,
-              scale: 1.04,
-              ease: 'none',
-              force3D: true,
-              scrollTrigger: {
-                trigger: frame,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.85,
-              },
-            }
-          );
-        }
-      });
-
-      // Home career roles & facts
-      const currentRoles = root.querySelectorAll<HTMLElement>('.home-current-roles > div');
-      if (currentRoles.length) {
-        gsap.from(currentRoles, {
-          x: -44,
-          opacity: 0,
-          duration: 0.78,
-          stagger: 0.1,
-          ease: 'power4.out',
-          force3D: true,
-          scrollTrigger: {
-            trigger: '.home-current-roles',
-            start: 'top 86%',
-            once: true,
-          },
-        });
-      }
-
+      // ── 6. Home Career Facts Count-Up ─────────────────────────────────────
       const careerFacts = root.querySelectorAll<HTMLElement>('.home-career-facts span');
       if (careerFacts.length) {
-        gsap.from(careerFacts, {
-          y: 28,
-          opacity: 0,
-          duration: 0.68,
-          stagger: 0.1,
-          ease: 'power3.out',
-          force3D: true,
-          scrollTrigger: {
-            trigger: '.home-career-facts',
-            start: 'top 88%',
-            once: true,
-            onEnter: () => {
-              careerFacts.forEach((f) => {
-                const b = f.querySelector<HTMLElement>('b');
-                if (b) runCountUp(b);
-              });
-            },
+        ScrollTrigger.create({
+          trigger: '.home-career-facts',
+          start: 'top 88%',
+          once: true,
+          onEnter: () => {
+            careerFacts.forEach((f) => {
+              const b = f.querySelector<HTMLElement>('b');
+              if (b) runCountUp(b);
+            });
           },
         });
       }
 
-      // Split text slide-in
-      root.querySelectorAll<HTMLElement>('.split > div:first-child').forEach((el) => {
-        gsap.from(el, {
-          x: -54,
-          opacity: 0,
-          duration: 0.9,
-          ease: 'power4.out',
-          force3D: true,
-          scrollTrigger: { trigger: el, start: 'top 84%', once: true },
-        });
-      });
-
-      // ── 7. Project & Archive Cards (GSAP ScrollTrigger.batch = 60fps!) ────
-      const cards = gsap.utils.toArray<HTMLElement>('.card', root);
+      // ── 7. Project & Archive Cards on Inner Pages (skip Horizontal Showcase)
+      const cards = gsap.utils
+        .toArray<HTMLElement>('.card', root)
+        .filter((c) => !c.closest('[data-home-animated]'));
       if (cards.length) {
         gsap.set(cards, { y: 64, opacity: 0, scale: 0.94 });
         ScrollTrigger.batch(cards, {
@@ -285,49 +226,60 @@ export default function MotionEngine() {
         });
       }
 
-      // ── 8. Brand Logo Groups (Rapid Domino Wave) ──────────────────────────
+      // ── 8. Brand Logo Groups (3D Flip-In Domino Wave) ─────────────────────
       root.querySelectorAll<HTMLElement>('.brand-group').forEach((grp) => {
         const logos = grp.querySelectorAll('.brand-logo');
         if (!logos.length) return;
-        gsap.from(logos, {
-          y: 30,
-          scale: 0.88,
-          opacity: 0,
-          duration: 0.62,
-          stagger: 0.04,
-          ease: 'power3.out',
-          force3D: true,
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: grp,
-            start: 'top 86%',
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          logos,
+          { y: 36, rotateY: 32, scale: 0.84, opacity: 0, transformPerspective: 800 },
+          {
+            y: 0,
+            rotateY: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.72,
+            stagger: 0.045,
+            ease: 'power3.out',
+            force3D: true,
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: grp,
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
       });
 
-      // ── 9. How I Work 4-Step Flow ─────────────────────────────────────────
-      const flowPanels = root.querySelectorAll<HTMLElement>('.flow .panel');
+      // ── 9. How I Work 4-Step Flow (3D Flip-Up Cascade) ────────────────────
+      const flowPanels = root.querySelectorAll<HTMLElement>('.flow .mm-tilt-wrap, .flow > .panel');
       if (flowPanels.length) {
-        gsap.from(flowPanels, {
-          y: 66,
-          scale: 0.93,
-          opacity: 0,
-          duration: 0.86,
-          stagger: 0.11,
-          ease: 'power4.out',
-          force3D: true,
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: '.flow',
-            start: 'top 84%',
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          flowPanels,
+          { y: 76, rotateX: -24, scale: 0.9, opacity: 0, transformPerspective: 1000 },
+          {
+            y: 0,
+            rotateX: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.92,
+            stagger: 0.12,
+            ease: 'power4.out',
+            force3D: true,
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: '.flow',
+              start: 'top 85%',
+              once: true,
+            },
+          }
+        );
       }
 
-      // ── 10. Testimonial Quote ─────────────────────────────────────────────
+      // ── 10. Testimonial Quote (inner pages only; Home uses SplitText) ─────
       root.querySelectorAll<HTMLElement>('.testimonial').forEach((q) => {
+        if (q.querySelector('[data-home-animated]')) return;
         gsap.from(q, {
           y: 48,
           opacity: 0,
@@ -345,18 +297,17 @@ export default function MotionEngine() {
       if (endCta && endCtaInner) {
         gsap.fromTo(
           endCtaInner,
-          { y: 50, scale: 0.92, opacity: 0.35 },
+          { y: 120, scale: 0.8 },
           {
             y: 0,
             scale: 1,
-            opacity: 1,
             ease: 'power2.out',
             force3D: true,
             scrollTrigger: {
               trigger: endCta,
-              start: 'top 92%',
-              end: 'top 42%',
-              scrub: 0.7,
+              start: 'top 95%',
+              end: 'top 25%',
+              scrub: 0.4,
             },
           }
         );
@@ -398,6 +349,7 @@ export default function MotionEngine() {
     }, root);
 
     return () => {
+      cleanups.forEach((fn) => fn());
       ctx.revert();
     };
   }, [pathname]);

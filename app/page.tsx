@@ -7,8 +7,17 @@ import {
   getHomeContent,
 } from '@/lib/cms';
 import { assetSrc } from '@/lib/data';
-import ProjectCard from '@/components/ProjectCard';
 import BrandLogo from '@/components/BrandLogo';
+import SplitText from '@/components/motion/SplitText';
+import TypewriterText from '@/components/motion/TypewriterText';
+import TiltCard3D from '@/components/motion/TiltCard3D';
+import ParallaxMedia from '@/components/motion/ParallaxMedia';
+import SlideUp from '@/components/motion/SlideUp';
+import HorizontalWorkShowcase from '@/components/motion/HorizontalWorkShowcase';
+import ScrollMarquee from '@/components/motion/ScrollMarquee';
+import ScrollHighlightText from '@/components/motion/ScrollHighlightText';
+
+const typeDelay = (line1: string) => line1.length * 0.04 + 0.15;
 
 export const dynamic = 'force-dynamic';
 
@@ -38,15 +47,48 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero */}
+      {/* Hero — Live Looping Typewriter + Per-Character Text Split + Parallax Portrait */}
       <section className="hero">
+        <div className="mm-hero-aura" aria-hidden="true" />
         <div className="container hero-grid">
           <div className="hero-text">
-            <div className="eyebrow">{home.heroEyebrow}</div>
+            <div className="eyebrow">
+              <TypewriterText
+                phrases={[
+                  home.heroEyebrow,
+                  'EXECUTIVE CREATIVE DIRECTOR · EGYPT, KSA & UAE',
+                  'BRAND STRATEGY · CAMPAIGNS · LIVE EXPERIENCES',
+                ]}
+              />
+            </div>
             <h1>
-              <span>{home.heroLine1}</span>
-              <span className="outline">{home.heroLine2}</span>
-              <span className="accent-word">{home.heroLine3}</span>
+              <span>
+                <SplitText
+                  text={home.heroLine1}
+                  mode="chars"
+                  triggerOnScroll={false}
+                  delay={0.05}
+                  stagger={0.04}
+                />
+              </span>
+              <span className="outline">
+                <SplitText
+                  text={home.heroLine2}
+                  mode="chars"
+                  triggerOnScroll={false}
+                  delay={0.25}
+                  stagger={0.04}
+                />
+              </span>
+              <span className="accent-word">
+                <SplitText
+                  text={home.heroLine3}
+                  mode="chars"
+                  triggerOnScroll={false}
+                  delay={0.44}
+                  stagger={0.036}
+                />
+              </span>
             </h1>
             <p className="lead">{home.heroLead}</p>
             <p className="hero-support-line">{home.heroSupportLine}</p>
@@ -70,7 +112,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Stats */}
+      <ScrollMarquee
+        items={[home.heroLine1, home.heroLine2, home.heroLine3, ...home.processSteps.map((x) => x.title)].filter(Boolean)}
+      />
+
+      {/* Stats — Scroll-Triggered Stagger + Live Count-Up */}
       <section className="stats">
         <div className="container stats-grid">
           {home.stats.map((st, idx) => (
@@ -82,30 +128,32 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Career preview */}
+      {/* Career preview — Split Headline + Parallax Photo + Slide Up on Scroll */}
       <section className="section home-career-section" id="experience-preview">
         <div className="container">
           <div className="section-head">
             <div>
               <div className="eyebrow">{home.careerEyebrow}</div>
               <h2>
-                {home.careerTitleLine1}
+                <SplitText text={home.careerTitleLine1} mode="type" />
                 <br />
-                <span className="accent">{home.careerTitleAccent}</span>
+                <span className="accent">
+                  <SplitText text={home.careerTitleAccent} mode="type" delay={typeDelay(home.careerTitleLine1)} />
+                </span>
               </h2>
             </div>
             <p>{home.careerIntro}</p>
           </div>
           <div className="home-career-layout">
-            <figure className="editorial-photo home-career-photo">
+            <ParallaxMedia as="figure" className="editorial-photo home-career-photo" speed={10}>
               <img
                 src={assetSrc(home.careerPhotoSrc)}
                 alt={home.careerPhotoAlt}
                 loading="lazy"
               />
               <figcaption>{home.careerPhotoCaption}</figcaption>
-            </figure>
-            <div className="home-career-copy">
+            </ParallaxMedia>
+            <SlideUp className="home-career-copy" y={54} staggerChildren>
               <p className="copy-large">{home.careerCopyLarge}</p>
               <div className="home-current-roles">
                 {home.careerCurrentRoles.map((r, i) => (
@@ -126,58 +174,32 @@ export default async function HomePage() {
               <Link href="/experience" className="btn">
                 {home.careerCtaLabel}
               </Link>
-            </div>
+            </SlideUp>
           </div>
         </div>
       </section>
 
-      {/* Featured work */}
-      <section className="section" id="selected-work">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="eyebrow">{home.workEyebrow}</div>
-              <h2>
-                {home.workTitleLine1}
-                <br />
-                <span className="accent">{home.workTitleAccent}</span>
-              </h2>
-            </div>
-            <p>{home.workIntro}</p>
-          </div>
-          <div className="feature-grid">
-            {displayStudies.map((s) => (
-              <ProjectCard
-                key={s.slug}
-                href={`/case-studies/${s.slug}`}
-                title={s.title}
-                brand={s.brand}
-                year={s.year}
-                status={s.status}
-                sector={s.sector}
-                subtitle={s.subtitle}
-                hero={s.hero}
-                heroAlt={s.cardHeroAlt}
-              />
-            ))}
-          </div>
-          <div className="button-row">
-            <Link href="/work" className="btn">
-              {home.workCtaLabel}
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Featured work — Pinned Horizontal Scroll Section + 3D Tilt Cards */}
+      <HorizontalWorkShowcase
+        eyebrow={home.workEyebrow}
+        titleLine1={home.workTitleLine1}
+        titleAccent={home.workTitleAccent}
+        intro={home.workIntro}
+        ctaLabel={home.workCtaLabel}
+        studies={displayStudies}
+      />
 
-      {/* Craft section */}
+      {/* Craft section — Slide Up + Split Headline + Parallax Studio Photo */}
       <section className="section" style={{ background: 'var(--bg2)' }}>
         <div className="container split">
-          <div>
+          <SlideUp y={56} staggerChildren>
             <div className="eyebrow">{home.craftEyebrow}</div>
             <h2>
-              {home.craftTitleLine1}
+              <SplitText text={home.craftTitleLine1} mode="type" />
               <br />
-              <span className="accent">{home.craftTitleAccent}</span>
+              <span className="accent">
+                <SplitText text={home.craftTitleAccent} mode="type" delay={typeDelay(home.craftTitleLine1)} />
+              </span>
             </h2>
             <p className="lead">{home.craftLead}</p>
             <div className="button-row">
@@ -185,23 +207,25 @@ export default async function HomePage() {
                 {home.craftCtaLabel}
               </Link>
             </div>
-          </div>
-          <div className="about-photo">
+          </SlideUp>
+          <ParallaxMedia className="about-photo" speed={10}>
             <img src={assetSrc(home.craftPhotoSrc)} alt={home.craftPhotoAlt} />
-          </div>
+          </ParallaxMedia>
         </div>
       </section>
 
-      {/* Brands preview */}
+      {/* Brands preview — Split Headline + Scroll-Triggered Domino Wave */}
       <section className="section">
         <div className="container">
           <div className="section-head">
             <div>
               <div className="eyebrow">{home.brandsEyebrow}</div>
               <h2>
-                {home.brandsTitleLine1}
+                <SplitText text={home.brandsTitleLine1} mode="type" />
                 <br />
-                <span className="accent">{home.brandsTitleAccent}</span>
+                <span className="accent">
+                  <SplitText text={home.brandsTitleAccent} mode="type" delay={typeDelay(home.brandsTitleLine1)} />
+                </span>
               </h2>
             </div>
             <p>{home.brandsIntro}</p>
@@ -230,56 +254,66 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Process */}
+      {/* Process — Split Headline + 3D Tilt Cards */}
       <section className="section" style={{ background: 'var(--bg2)' }}>
         <div className="container">
           <div className="section-head">
             <div>
               <div className="eyebrow">{home.processEyebrow}</div>
               <h2>
-                {home.processTitleLine1}
+                <SplitText text={home.processTitleLine1} mode="type" />
                 <br />
-                <span className="accent">{home.processTitleAccent}</span>
+                <span className="accent">
+                  <SplitText text={home.processTitleAccent} mode="type" delay={typeDelay(home.processTitleLine1)} />
+                </span>
               </h2>
             </div>
           </div>
           <div className="flow">
             {home.processSteps.map((step, i) => (
-              <div key={i} className="panel">
-                <div className="num">{step.num}</div>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </div>
+              <TiltCard3D key={i} maxTilt={11}>
+                <div className="panel" style={{ height: '100%' }}>
+                  <div className="num">{step.num}</div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
+              </TiltCard3D>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonial */}
+      {/* Testimonial — Apple-Style Scroll-Scrubbed Word Highlight + Slide Up */}
       <section className="section">
         <div className="container">
           <div className="eyebrow">{home.testimonialEyebrow}</div>
-          <blockquote className="testimonial">&ldquo;{home.testimonialQuote}&rdquo;</blockquote>
-          <div className="quote-credit">
-            {home.testimonialAuthor}{' '}
-            <a href={global.linkedinUrl} target="_blank" rel="noopener noreferrer">
-              {home.testimonialLinkLabel}
-            </a>
-          </div>
-          <p style={{ fontSize: '.78rem', color: 'var(--muted)', marginTop: '18px' }}>
-            {home.testimonialFootnote}
-          </p>
+          <blockquote className="testimonial">
+            &ldquo;<ScrollHighlightText text={home.testimonialQuote} />&rdquo;
+          </blockquote>
+          <SlideUp y={28} delay={0.15}>
+            <div className="quote-credit">
+              {home.testimonialAuthor}{' '}
+              <a href={global.linkedinUrl} target="_blank" rel="noopener noreferrer">
+                {home.testimonialLinkLabel}
+              </a>
+            </div>
+            <p style={{ fontSize: '.78rem', color: 'var(--muted)', marginTop: '18px' }}>
+              {home.testimonialFootnote}
+            </p>
+          </SlideUp>
         </div>
       </section>
 
-      {/* CTA */}
+      {/* CTA — Split Headline + Scroll-Scrubbed Scale Finale */}
       <section className="home-end-cta">
         <div className="container">
           <div className="eyebrow">{home.endCtaEyebrow}</div>
           <h2>
-            {home.endCtaTitleLine1}
+            <SplitText text={home.endCtaTitleLine1} mode="type" />
             <br />
-            <span className="accent">{home.endCtaTitleAccent}</span>
+            <span className="accent">
+              <SplitText text={home.endCtaTitleAccent} mode="type" delay={typeDelay(home.endCtaTitleLine1)} />
+            </span>
           </h2>
           <p>{home.endCtaLead}</p>
           <div className="button-row" style={{ justifyContent: 'center' }}>
