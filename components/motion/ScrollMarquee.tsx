@@ -3,30 +3,36 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { isFinePointer, MOTION_EASE, prefersReducedMotion } from '@/lib/motion/config';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Two giant rows drifting in opposite directions; scroll velocity whips them faster. */
+/** Dual-row infinite ticker + subtle scroll-velocity boost & desktop mouse nudge. */
 export default function ScrollMarquee({ items }: { items: string[] }) {
   const rootRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!root || prefersReducedMotion()) return;
+
+    const cleanups: (() => void)[] = [];
 
     const ctx = gsap.context(() => {
       const tracks = gsap.utils.toArray<HTMLElement>('.mm-marquee-track', root);
+      const rows = gsap.utils.toArray<HTMLElement>('.mm-marquee-row', root);
+
       const tweens = tracks.map((t, i) =>
         gsap.fromTo(
           t,
           { xPercent: i % 2 ? -50 : 0 },
-          { xPercent: i % 2 ? 0 : -50, duration: 38, ease: 'none', repeat: -1 }
+          { xPercent: i % 2 ? 0 : -50, duration: 32, ease: 'none', repeat: -1 }
         )
       );
 
       const speed = { v: 1 };
       const tick = () => tweens.forEach((tw) => tw.timeScale(speed.v));
       gsap.ticker.add(tick);
+      cleanups.push(() => gsap.ticker.remove(tick));
 
       ScrollTrigger.create({
         trigger: root,
@@ -34,15 +40,27 @@ export default function ScrollMarquee({ items }: { items: string[] }) {
         end: 'bottom top',
         onToggle: (self) => tweens.forEach((tw) => (self.isActive ? tw.resume() : tw.pause())),
         onUpdate: (self) => {
-          speed.v = gsap.utils.clamp(1, 9, 1 + Math.abs(self.getVelocity()) / 220);
-          gsap.to(speed, { v: 1, duration: 1.4, ease: 'power3.out', overwrite: true });
+          speed.v = gsap.utils.clamp(1, 7, 1 + Math.abs(self.getVelocity()) / 240);
+          gsap.to(speed, { v: 1, duration: 1.3, ease: MOTION_EASE.strong, overwrite: true });
         },
       });
 
-      return () => gsap.ticker.remove(tick);
+      // Desktop subtle ±18px horizontal mouse nudge (Darren Harroff)
+      if (isFinePointer() && rows.length) {
+        const nudges = rows.map((r) => gsap.quickTo(r, 'x', { duration: 0.6, ease: MOTION_EASE.strong }));
+        const onMove = (e: MouseEvent) => {
+          const nx = (e.clientX / window.innerWidth - 0.5) * 2; // -1..1
+          nudges.forEach((fn, i) => fn(nx * (i % 2 === 0 ? 18 : -18)));
+        };
+        window.addEventListener('mousemove', onMove, { passive: true });
+        cleanups.push(() => window.removeEventListener('mousemove', onMove));
+      }
     }, root);
 
-    return () => ctx.revert();
+    return () => {
+      cleanups.forEach((fn) => fn());
+      ctx.revert();
+    };
   }, []);
 
   const row = (key: string) => (

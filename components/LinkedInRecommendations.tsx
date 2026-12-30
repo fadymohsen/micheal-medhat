@@ -1,6 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { MOTION_EASE, prefersReducedMotion } from '@/lib/motion/config';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const recommendations = [
   {
@@ -61,14 +66,164 @@ const recommendations = [
   },
 ];
 
-export default function LinkedInRecommendations() {
+interface LinkedInRecommendationsProps {
+  scrollDriven?: boolean;
+}
+
+/**
+ * Exact original `.li-recs` visual design — NO scrollbars — with smooth
+ * directional slide + subtle blur/scale transition animation between recommendations
+ * driven by scroll (and synced with arrow/dot clicks).
+ */
+export default function LinkedInRecommendations({
+  scrollDriven = false,
+}: LinkedInRecommendationsProps) {
   const [active, setActive] = useState(0);
+  const prevActiveRef = useRef(0);
+  const directionRef = useRef<1 | -1>(1);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const stRef = useRef<ScrollTrigger | null>(null);
+  const hasInteractedRef = useRef(false);
+  const activeRef = useRef(0);
 
-  const prev = () => setActive((a) => (a - 1 + recommendations.length) % recommendations.length);
-  const next = () => setActive((a) => (a + 1) % recommendations.length);
+  const total = recommendations.length;
 
-  return (
-    <div className="li-recs">
+  const goTo = useCallback(
+    (nextIndex: number, dir: 1 | -1, syncScroll = true) => {
+      if (nextIndex === activeRef.current) return;
+      hasInteractedRef.current = true;
+      prevActiveRef.current = activeRef.current;
+      directionRef.current = dir;
+      activeRef.current = nextIndex;
+      setActive(nextIndex);
+
+      if (syncScroll && scrollDriven && stRef.current) {
+        const st = stRef.current;
+        const progress = total > 1 ? nextIndex / (total - 1) : 0;
+        const targetY = st.start + progress * (st.end - st.start);
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+    },
+    [scrollDriven, total]
+  );
+
+  const prev = useCallback(() => {
+    goTo((active - 1 + total) % total, -1);
+  }, [active, total, goTo]);
+
+  const next = useCallback(() => {
+    goTo((active + 1) % total, 1);
+  }, [active, total, goTo]);
+
+  // Sticky 100dvh scroll-driven slide advance on Home
+  useEffect(() => {
+    if (!scrollDriven || prefersReducedMotion()) return;
+    const pinEl = pinRef.current;
+    if (!pinEl) return;
+
+    const ctx = gsap.context(() => {
+      stRef.current = ScrollTrigger.create({
+        trigger: pinEl,
+        start: 'top top',
+        end: () => `+=${Math.round(window.innerHeight * 2.6)}`,
+        pin: true,
+        pinSpacing: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const idx = Math.min(total - 1, Math.floor(self.progress * total));
+          if (idx !== activeRef.current) {
+            hasInteractedRef.current = true;
+            prevActiveRef.current = activeRef.current;
+            directionRef.current = idx > activeRef.current ? 1 : -1;
+            activeRef.current = idx;
+            setActive(idx);
+          }
+        },
+      });
+    }, pinEl);
+
+    const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 300);
+    return () => {
+      window.clearTimeout(refreshId);
+      stRef.current = null;
+      ctx.revert();
+    };
+  }, [scrollDriven, total]);
+
+  // Smooth outgoing + incoming directional slide transition between recommendations
+  useEffect(() => {
+    if (!hasInteractedRef.current || prefersReducedMotion()) return;
+    const track = trackRef.current;
+    if (!track) return;
+
+    const cards = Array.from(track.querySelectorAll<HTMLElement>('.li-card'));
+    const incoming = cards[active];
+    const outgoing = cards[prevActiveRef.current];
+    const dir = directionRef.current;
+
+    const tweens: gsap.core.Tween[] = [];
+
+    if (outgoing && outgoing !== incoming) {
+      tweens.push(
+        gsap.fromTo(
+          outgoing,
+          { x: 0, opacity: 1, scale: 1 },
+          {
+            x: -dir * 38,
+            opacity: 0,
+            scale: 0.97,
+            duration: 0.34,
+            ease: 'power2.in',
+            force3D: true,
+            clearProps: 'transform',
+          }
+        )
+      );
+    }
+
+    if (incoming) {
+      tweens.push(
+        gsap.fromTo(
+          incoming,
+          { x: dir * 48, opacity: 0, scale: 0.97 },
+          {
+            x: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.58,
+            ease: MOTION_EASE.expo,
+            force3D: true,
+            clearProps: 'transform,opacity',
+          }
+        )
+      );
+    }
+
+    return () => {
+      tweens.forEach((tw) => tw.kill());
+    };
+  }, [active]);
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      prev();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      next();
+    }
+  };
+
+  const cardBody = (
+    <div
+      className="li-recs"
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+      role="region"
+      aria-label="LinkedIn Recommendations"
+    >
       <div className="li-recs-header">
         <svg className="li-logo" viewBox="0 0 24 24" fill="currentColor" aria-label="LinkedIn">
           <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -76,8 +231,8 @@ export default function LinkedInRecommendations() {
         <span className="li-recs-label">LinkedIn Recommendations</span>
       </div>
 
-      {/* All cards rendered in the same grid cell — height = tallest card, no text hidden */}
-      <div className="li-track">
+      {/* All cards rendered in the same grid cell — height = tallest card, zero scrollbars */}
+      <div ref={trackRef} className="li-track">
         {recommendations.map((rec, i) => (
           <div key={i} className={`li-card${i === active ? ' active' : ''}`} aria-hidden={i !== active}>
             <blockquote className="li-quote">&ldquo;{rec.quote}&rdquo;</blockquote>
@@ -91,7 +246,7 @@ export default function LinkedInRecommendations() {
       </div>
 
       <div className="li-controls">
-        <button className="li-arrow" onClick={prev} aria-label="Previous recommendation">
+        <button className="li-arrow" type="button" onClick={prev} aria-label="Previous recommendation">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M15 18l-6-6 6-6" />
           </svg>
@@ -100,13 +255,14 @@ export default function LinkedInRecommendations() {
           {recommendations.map((_, i) => (
             <button
               key={i}
+              type="button"
               className={`li-dot${i === active ? ' active' : ''}`}
-              onClick={() => setActive(i)}
+              onClick={() => goTo(i, i >= active ? 1 : -1)}
               aria-label={`Go to recommendation ${i + 1}`}
             />
           ))}
         </div>
-        <button className="li-arrow" onClick={next} aria-label="Next recommendation">
+        <button className="li-arrow" type="button" onClick={next} aria-label="Next recommendation">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M9 18l6-6-6-6" />
           </svg>
@@ -116,6 +272,14 @@ export default function LinkedInRecommendations() {
       <p className="li-counter">
         {active + 1} / {recommendations.length}
       </p>
+    </div>
+  );
+
+  if (!scrollDriven) return cardBody;
+
+  return (
+    <div ref={pinRef} className="mm-recs-pin">
+      <div className="container">{cardBody}</div>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { isFinePointer, MOTION_EASE, prefersReducedMotion } from '@/lib/motion/config';
 
 interface TiltCard3DProps {
   children: React.ReactNode;
@@ -13,7 +14,7 @@ interface TiltCard3DProps {
 export default function TiltCard3D({
   children,
   className = '',
-  maxTilt = 9,
+  maxTilt = 7,
   glare = true,
 }: TiltCard3DProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -21,23 +22,22 @@ export default function TiltCard3D({
 
   useEffect(() => {
     const el = wrapRef.current;
-    if (!el) return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
-      return;
-    }
+    if (!el || !isFinePointer() || prefersReducedMotion()) return;
 
-    gsap.set(el, { transformPerspective: 900 });
-    const rotXTo = gsap.quickTo(el, 'rotateX', { duration: 0.35, ease: 'power3.out' });
-    const rotYTo = gsap.quickTo(el, 'rotateY', { duration: 0.35, ease: 'power3.out' });
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' });
+    const clampedTilt = Math.min(maxTilt, 7);
+    gsap.set(el, { transformPerspective: 950 });
+
+    const rotXTo = gsap.quickTo(el, 'rotateX', { duration: 0.42, ease: MOTION_EASE.strong });
+    const rotYTo = gsap.quickTo(el, 'rotateY', { duration: 0.42, ease: MOTION_EASE.strong });
+    const yTo = gsap.quickTo(el, 'y', { duration: 0.42, ease: MOTION_EASE.strong });
 
     const onMove = (e: MouseEvent) => {
       const rect = el.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width; // 0..1
-      const py = (e.clientY - rect.top) / rect.height; // 0..1
-      rotYTo((px - 0.5) * maxTilt * 2);
-      rotXTo((0.5 - py) * maxTilt * 2);
-      yTo(-6);
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      rotYTo((px - 0.5) * clampedTilt * 2);
+      rotXTo((0.5 - py) * clampedTilt * 2);
+      yTo(-5);
 
       if (glareRef.current) {
         glareRef.current.style.opacity = '1';

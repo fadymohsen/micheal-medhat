@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { MOTION_EASE, prefersReducedMotion } from '@/lib/motion/config';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,9 +19,9 @@ interface SlideUpProps {
 export default function SlideUp({
   children,
   className = '',
-  y = 110,
+  y = 36,
   delay = 0,
-  duration = 1.2,
+  duration = 0.9,
   staggerChildren = false,
 }: SlideUpProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -28,14 +29,14 @@ export default function SlideUp({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (prefersReducedMotion()) {
       el.classList.add('mm-ready');
       return;
     }
 
     const ctx = gsap.context(() => {
       const targets = staggerChildren ? Array.from(el.children) : [el];
-      gsap.set(targets, { y, opacity: 0, skewY: 3 });
+      gsap.set(targets, { y: Math.min(y, 48), opacity: 0, skewY: 2.5 });
       el.classList.add('mm-ready');
 
       gsap.to(targets, {
@@ -44,11 +45,11 @@ export default function SlideUp({
         skewY: 0,
         duration,
         delay,
-        stagger: staggerChildren ? 0.14 : 0,
-        ease: 'expo.out',
+        stagger: staggerChildren ? 0.07 : 0,
+        ease: MOTION_EASE.expo,
         force3D: true,
         clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        scrollTrigger: { trigger: el, start: 'top 86%', once: true },
       });
     }, el);
 

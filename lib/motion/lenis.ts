@@ -1,0 +1,55 @@
+'use client';
+
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+let activeLenis: Lenis | null = null;
+let tickerFn: ((time: number) => void) | null = null;
+
+export function initLenis(): Lenis {
+  if (activeLenis) return activeLenis;
+
+  const lenis = new Lenis({
+    duration: 1.25,
+    easing: (t) => Math.min(1, 1 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    syncTouch: false,
+  });
+
+  lenis.on('scroll', ScrollTrigger.update);
+
+  tickerFn = (time: number) => {
+    lenis.raf(time * 1000);
+  };
+  gsap.ticker.add(tickerFn);
+  gsap.ticker.lagSmoothing(0);
+
+  activeLenis = lenis;
+  return lenis;
+}
+
+export function destroyLenis(): void {
+  if (tickerFn) {
+    gsap.ticker.remove(tickerFn);
+    tickerFn = null;
+  }
+  if (activeLenis) {
+    activeLenis.destroy();
+    activeLenis = null;
+  }
+}
+
+export function pauseLenis(): void {
+  activeLenis?.stop();
+}
+
+export function resumeLenis(): void {
+  activeLenis?.start();
+}
+
+export function getLenis(): Lenis | null {
+  return activeLenis;
+}

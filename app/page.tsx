@@ -7,15 +7,15 @@ import {
   getHomeContent,
 } from '@/lib/cms';
 import { assetSrc } from '@/lib/data';
-import BrandLogo from '@/components/BrandLogo';
 import SplitText from '@/components/motion/SplitText';
 import TypewriterText from '@/components/motion/TypewriterText';
-import TiltCard3D from '@/components/motion/TiltCard3D';
 import ParallaxMedia from '@/components/motion/ParallaxMedia';
 import SlideUp from '@/components/motion/SlideUp';
+import CareerScrollRoles from '@/components/motion/CareerScrollRoles';
 import HorizontalWorkShowcase from '@/components/motion/HorizontalWorkShowcase';
+import ProcessStackDeck from '@/components/motion/ProcessStackDeck';
+import CategorizedBrandShowcase from '@/components/motion/CategorizedBrandShowcase';
 import ScrollMarquee from '@/components/motion/ScrollMarquee';
-import ScrollHighlightText from '@/components/motion/ScrollHighlightText';
 import LinkedInRecommendations from '@/components/LinkedInRecommendations';
 import StatCounter from '@/components/StatCounter';
 
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [home, allStudies, brandsPage, global] = await Promise.all([
+  const [home, allStudies, brandsPage] = await Promise.all([
     getHomeContent(),
     getCaseStudies(),
     getBrandsContent(),
@@ -38,7 +38,9 @@ export default async function HomePage() {
   ]);
 
   const featured = allStudies.filter((s) => s.featuredOnHome);
-  const displayStudies = featured.length > 0 ? featured : allStudies.slice(0, 6);
+  const featuredSlugs = new Set(featured.map((s) => s.slug));
+  const extraStudies = allStudies.filter((s) => !featuredSlugs.has(s.slug));
+  const displayStudies = [...featured, ...extraStudies].slice(0, 4);
 
   const homeBrandGroups = brandsPage.groups
     .map((g) => ({
@@ -50,7 +52,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero — Live Looping Typewriter + Per-Character Text Split + Parallax Portrait */}
-      <section className="hero">
+      <section className="hero mm-vh-hero">
         <div className="mm-hero-aura" aria-hidden="true" />
         <div className="container hero-grid">
           <div className="hero-text">
@@ -127,58 +129,22 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Career preview — Split Headline + Parallax Photo + Slide Up on Scroll */}
-      <section className="section home-career-section" id="experience-preview">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="eyebrow">{home.careerEyebrow}</div>
-              <h2>
-                <SplitText text={home.careerTitleLine1} mode="type" />
-                <br />
-                <span className="accent">
-                  <SplitText text={home.careerTitleAccent} mode="type" delay={typeDelay(home.careerTitleLine1)} />
-                </span>
-              </h2>
-            </div>
-            <p>{home.careerIntro}</p>
-          </div>
-          <div className="home-career-layout">
-            <ParallaxMedia as="figure" className="editorial-photo home-career-photo" speed={10}>
-              <img
-                src={assetSrc(home.careerPhotoSrc)}
-                alt={home.careerPhotoAlt}
-                loading="lazy"
-              />
-              <figcaption>{home.careerPhotoCaption}</figcaption>
-            </ParallaxMedia>
-            <SlideUp className="home-career-copy" y={54} staggerChildren>
-              <p className="copy-large">{home.careerCopyLarge}</p>
-              <div className="home-current-roles">
-                {home.careerCurrentRoles.map((r, i) => (
-                  <div key={i}>
-                    <span>{r.period}</span>
-                    <strong>{r.company}</strong>
-                    <small>{r.role}</small>
-                  </div>
-                ))}
-              </div>
-              <div className="home-career-facts">
-                {home.careerFacts.map((f, i) => (
-                  <span key={i}>
-                    <b>{f.number}</b> {f.text}
-                  </span>
-                ))}
-              </div>
-              <Link href="/experience" className="btn">
-                {home.careerCtaLabel}
-              </Link>
-            </SlideUp>
-          </div>
-        </div>
-      </section>
+      {/* Career preview — Exact Original Design + Pinned 100dvh Sequential 3-Role Scroll Reveal */}
+      <CareerScrollRoles
+        eyebrow={home.careerEyebrow}
+        titleLine1={home.careerTitleLine1}
+        titleAccent={home.careerTitleAccent}
+        intro={home.careerIntro}
+        photoSrc={home.careerPhotoSrc}
+        photoAlt={home.careerPhotoAlt}
+        photoCaption={home.careerPhotoCaption}
+        copyLarge={home.careerCopyLarge}
+        currentRoles={home.careerCurrentRoles}
+        facts={home.careerFacts}
+        ctaLabel={home.careerCtaLabel}
+      />
 
-      {/* Featured work — Pinned Horizontal Scroll Section + 3D Tilt Cards */}
+      {/* Featured work — Exact Original ProjectCard Design in Sticky 100dvh Scroll Stage */}
       <HorizontalWorkShowcase
         eyebrow={home.workEyebrow}
         titleLine1={home.workTitleLine1}
@@ -188,10 +154,10 @@ export default async function HomePage() {
         studies={displayStudies}
       />
 
-      {/* Craft section — Slide Up + Split Headline + Parallax Studio Photo */}
-      <section className="section" style={{ background: 'var(--bg2)' }}>
+      {/* Craft section — Slide Up + Split Headline + Circle-to-Rect Portal Studio Photo */}
+      <section className="section mm-vh-section" style={{ background: 'var(--bg2)' }}>
         <div className="container split">
-          <SlideUp y={56} staggerChildren>
+          <SlideUp y={44} staggerChildren>
             <div className="eyebrow">{home.craftEyebrow}</div>
             <h2>
               <SplitText text={home.craftTitleLine1} mode="type" />
@@ -213,86 +179,32 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Brands preview — Split Headline + Scroll-Triggered Domino Wave */}
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="eyebrow">{home.brandsEyebrow}</div>
-              <h2>
-                <SplitText text={home.brandsTitleLine1} mode="type" />
-                <br />
-                <span className="accent">
-                  <SplitText text={home.brandsTitleAccent} mode="type" delay={typeDelay(home.brandsTitleLine1)} />
-                </span>
-              </h2>
-            </div>
-            <p>{home.brandsIntro}</p>
-          </div>
-          {homeBrandGroups.map((group) => (
-            <div key={group.label} className="brand-group">
-              <p className="brand-group-label">{group.label}</p>
-              <div className="brand-grid">
-                {group.brands.map((b) => (
-                  <BrandLogo
-                    key={`${b.name}-${b.domain}`}
-                    name={b.name}
-                    domain={b.domain}
-                    logoUrl={b.logoUrl}
-                    wide={b.wide}
-                    altSuffix="official-site brand mark"
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
-          <p className="brands-caption">{home.brandsCaption}</p>
-          <Link href="/brands" className="btn ghost">
-            {home.brandsCtaLabel}
-          </Link>
-        </div>
+      {/* Brands — Categorized Auto-Flowing Brand Ribbons (Original BrandLogo Design) */}
+      <CategorizedBrandShowcase
+        eyebrow={home.brandsEyebrow}
+        titleLine1={home.brandsTitleLine1}
+        titleAccent={home.brandsTitleAccent}
+        intro={home.brandsIntro}
+        caption={home.brandsCaption}
+        ctaLabel={home.brandsCtaLabel}
+        groups={homeBrandGroups}
+      />
+
+      {/* Process — Exact Original Panel Design in Sticky 100dvh Scroll Stage */}
+      <ProcessStackDeck
+        eyebrow={home.processEyebrow}
+        titleLine1={home.processTitleLine1}
+        titleAccent={home.processTitleAccent}
+        steps={home.processSteps}
+      />
+
+      {/* LinkedIn Recommendations — Exact Original Design with Scroll-Driven Slides */}
+      <section className="mm-recs-scroll-section" data-home-animated="1">
+        <LinkedInRecommendations scrollDriven />
       </section>
 
-      {/* Process — Split Headline + 3D Tilt Cards */}
-      <section className="section" style={{ background: 'var(--bg2)' }}>
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="eyebrow">{home.processEyebrow}</div>
-              <h2>
-                <SplitText text={home.processTitleLine1} mode="type" />
-                <br />
-                <span className="accent">
-                  <SplitText text={home.processTitleAccent} mode="type" delay={typeDelay(home.processTitleLine1)} />
-                </span>
-              </h2>
-            </div>
-          </div>
-          <div className="flow">
-            {home.processSteps.map((step, i) => (
-              <TiltCard3D key={i} maxTilt={11}>
-                <div className="panel" style={{ height: '100%' }}>
-                  <div className="num">{step.num}</div>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </div>
-              </TiltCard3D>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* LinkedIn Recommendations Carousel */}
-      <section className="section">
-        <div className="container">
-          <SlideUp y={32}>
-            <LinkedInRecommendations />
-          </SlideUp>
-        </div>
-      </section>
-
-      {/* CTA — Split Headline + Scroll-Scrubbed Scale Finale */}
-      <section className="home-end-cta">
+      {/* CTA — Split Headline + Magnetic Finale */}
+      <section className="home-end-cta mm-vh-section">
         <div className="container">
           <div className="eyebrow">{home.endCtaEyebrow}</div>
           <h2>

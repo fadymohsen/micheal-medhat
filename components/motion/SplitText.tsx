@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { MOTION_EASE, prefersReducedMotion } from '@/lib/motion/config';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,28 +31,32 @@ export default function SplitText({
     if (!el) return;
 
     const pieces = el.querySelectorAll<HTMLElement>('.mm-split-inner');
-    if (!pieces.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!pieces.length || prefersReducedMotion()) {
       el.classList.add('mm-ready');
       return;
     }
 
     const ctx = gsap.context(() => {
-      // Set the hidden state inline first, then drop the CSS pre-hide: no flash.
       const typing = mode === 'type';
-      gsap.set(pieces, typing ? { opacity: 0 } : { yPercent: 118, rotate: mode === 'chars' ? 8 : 4, opacity: 0 });
+      gsap.set(
+        pieces,
+        typing
+          ? { opacity: 0 }
+          : { yPercent: 100, skewY: mode === 'chars' ? 4 : 2.5, opacity: 0 }
+      );
       el.classList.add('mm-ready');
 
       gsap.to(pieces, {
         yPercent: 0,
-        rotate: 0,
+        skewY: 0,
         opacity: 1,
-        duration: typing ? 0.01 : mode === 'chars' ? 1.0 : 1.05,
-        stagger: stagger ?? (typing ? 0.04 : mode === 'chars' ? 0.03 : 0.08),
+        duration: typing ? 0.01 : 1.0,
+        stagger: stagger ?? (typing ? 0.04 : mode === 'chars' ? 0.032 : 0.09),
         delay,
-        ease: typing ? 'none' : 'expo.out',
+        ease: typing ? 'none' : MOTION_EASE.expo,
         force3D: true,
         clearProps: 'transform,opacity',
-        scrollTrigger: triggerOnScroll ? { trigger: el, start: 'top 90%', once: true } : undefined,
+        scrollTrigger: triggerOnScroll ? { trigger: el, start: 'top 88%', once: true } : undefined,
       });
     }, el);
 

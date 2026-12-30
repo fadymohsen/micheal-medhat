@@ -62,7 +62,7 @@
   }
 }
 
-/* ── Top Scroll Progress Hairline (driven by GSAP ScrollTrigger) ───────────── */
+/* ── Top Scroll Progress Hairline (strictly scaleX, driven by GSAP) ────────── */
 .mm-scroll-progress {
   position: fixed;
   top: 0;
@@ -74,6 +74,54 @@
   transform-origin: left center;
   transform: scaleX(0);
   background: linear-gradient(90deg, var(--accent2), var(--accent));
+}
+
+/* ── Desktop Morphing Custom Cursor (mix-blend-mode: difference, GPU scale) ─ */
+.mm-custom-cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mm-custom-cursor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    z-index: 999;
+    mix-blend-mode: difference;
+    will-change: transform;
+  }
+
+  .mm-custom-cursor-circle {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    will-change: transform;
+  }
+
+  .mm-custom-cursor-label {
+    position: relative;
+    z-index: 1;
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--bg);
+    opacity: 0;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
+
+/* Prefer clip over hidden where sticky/pinned children exist */
+.hero,
+.mm-hscroll-section {
+  overflow-x: clip;
 }
 
 /* ── Hero Ambient Breathing Aura (zero design change, alive kinetic depth) ── */
@@ -292,31 +340,31 @@
   }
 }
 
-/* ── Stat Bottom Accent Hairline Sweep ─────────────────────────────────────── */
+/* ── Stat Top & Bottom Accent Hairline Sweep ───────────────────────────────── */
 .stat {
   position: relative;
   overflow: hidden;
 }
 
-.stat::after {
+.stat::before {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  top: 0;
   height: 2px;
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.85s var(--ease-expo);
-  opacity: 0.75;
+  transition: transform 0.7s var(--ease-expo);
+  opacity: 0.85;
 }
 
-.stat.mm-line-in::after {
+.stat.mm-line-in::before {
   transform: scaleX(1);
 }
 
-/* ── Process Step Top Accent Line on Hover ─────────────────────────────────── */
+/* ── Process Step & Expertise Capability Accent Line Draw ──────────────────── */
 .flow .panel {
   position: relative;
   overflow: hidden;
@@ -332,10 +380,114 @@
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.42s var(--ease-expo);
+  transition: transform 0.8s var(--ease-expo);
 }
 
+.flow .panel.mm-line-in::before,
 .flow .panel:hover::before {
+  transform: scaleX(1);
+}
+
+/* ── /work Sliding Filter Chip Indicator ───────────────────────────────────── */
+.mm-filterbar-sliding {
+  position: relative;
+}
+
+.mm-filter-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width;
+}
+
+.mm-filterbar-sliding .filter-chip {
+  position: relative;
+  z-index: 1;
+}
+
+.mm-filterbar-sliding .filter-chip[aria-pressed='true'] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--bg);
+}
+
+/* ── /experience Continuous Vertical Timeline Rail & Sticky Era ────────────── */
+.career-timeline {
+  position: relative;
+}
+
+.mm-timeline-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5px;
+  width: 2px;
+  background: color-mix(in srgb, var(--line) 85%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mm-timeline-rail-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.mm-era-sticky {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .mm-era-sticky {
+    display: inline-block;
+    position: sticky;
+    top: 84px;
+    z-index: 10;
+    margin-bottom: 18px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity 200ms ease;
+    pointer-events: none;
+  }
+}
+
+/* ── Closing CTA Rising Gold Underline Draw ────────────────────────────────── */
+.home-end-cta h2 {
+  position: relative;
+  display: inline-block;
+}
+
+.home-end-cta h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.home-end-cta:hover h2::after {
   transform: scaleX(1);
 }
 
@@ -375,23 +527,38 @@
   }
 
   .card:hover .card-media img {
-    transform: scale(1.065);
+    transform: scale(1.035);
   }
 
   .gallery-figure button:hover img {
-    transform: scale(1.05);
+    transform: scale(1.03);
   }
 
   .brand-logo {
     transition:
-      transform 0.28s var(--ease-expo),
+      transform 0.3s var(--ease-expo),
+      opacity 0.3s ease,
       border-color 0.2s ease,
       box-shadow 0.28s var(--ease-expo);
   }
 
-  .brand-logo:hover {
-    transform: translate3d(0, -4px, 0) scale(1.03);
+  .brand-grid:hover .brand-logo {
+    opacity: 0.55;
+  }
+
+  .brand-grid .brand-logo:hover {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.05);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+  }
+
+  .readmore {
+    display: inline-block;
+    transition: transform 0.28s var(--ease-expo), color 0.2s ease;
+  }
+
+  .card:hover .readmore {
+    transform: translate3d(3px, -3px, 0);
   }
 
   .career-mini-card,
@@ -424,12 +591,12 @@
   display: flex !important;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 220ms var(--ease-out-strong);
+  transition: opacity 350ms var(--ease-expo);
 }
 
 .lightbox img {
-  transform: scale(0.94);
-  transition: transform 320ms var(--ease-expo);
+  transform: scale(0.96);
+  transition: transform 350ms var(--ease-expo);
 }
 
 .lightbox[aria-hidden='false'] {
@@ -441,21 +608,30 @@
   transform: scale(1);
 }
 
-/* ── Accessibility: Respect prefers-reduced-motion ─────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  .mm-scroll-progress {
-    display: none;
-  }
-
-  .hero-footer span:last-child {
-    animation: none;
-  }
+/* Smooth Contact Form Status Reveal */
+#formStatus {
+  transition: opacity 300ms var(--ease-expo), transform 300ms var(--ease-expo);
 }
 
-/* Reduced motion: no pin, horizontal track becomes a native scroller */
+/* ── Accessibility: Zero-Flash prefers-reduced-motion Safety CSS ───────────── */
 @media (prefers-reduced-motion: reduce) {
+  .mm-marquee-track,
+  .mm-hero-aura,
+  .hero-footer span:last-child {
+    animation: none !important;
+  }
+
+  .mm-scroll-progress,
+  .mm-custom-cursor {
+    display: none !important;
+  }
+
   .mm-hscroll-viewport {
     overflow-x: auto;
+  }
+
+  * {
+    scroll-behavior: auto !important;
   }
 }
 
@@ -511,4 +687,629 @@
   margin: 0 0.42em;
   border-radius: 50%;
   background: var(--accent);
+}
+
+
+/* ==========================================================================
+   V9 MOTION LAYOUT: Original Card & Section Designs Preserved,
+   100dvh Desktop & Mobile Framing, Clean No-Peek Pop-Over Stages,
+   Categorized Auto-Flowing Brand Lanes, & Scroll-Driven LinkedIn Slides
+   ========================================================================== */
+
+main#main {
+  overflow-x: clip;
+}
+
+.mm-vh-section {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(84px, 9.5vh, 112px);
+  padding-bottom: clamp(40px, 5.5vh, 76px);
+}
+
+.mm-vh-hero {
+  min-height: calc(100dvh - 76px);
+}
+
+/* ── Sticky 100dvh Pop-Over Stage (Case Studies & How I Work) ─────────────── */
+.mm-stack-section {
+  position: relative;
+  padding: 0;
+  overflow: visible;
+}
+
+.mm-stack-pin {
+  height: 100dvh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(82px, 10vh, 100px) 0 clamp(20px, 3vh, 32px);
+  overflow: hidden;
+}
+
+.mm-stack-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.mm-stack-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(12px, 1.8vh, 18px);
+  flex-shrink: 0;
+}
+
+.mm-stack-head h2 {
+  font-size: clamp(1.7rem, 3.2vw, 3rem);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.mm-stack-head-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 520px;
+}
+
+.mm-stack-intro {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.mm-stack-all-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.mm-stack-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: clamp(14px, 2vh, 22px);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.mm-stack-hint {
+  white-space: nowrap;
+}
+
+.mm-stack-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.mm-stack-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+/* Case Study Split Card: Photo LEFT, Text + CTA RIGHT (Original .card Styling) */
+.mm-work-split-slot .mm-tilt-wrap {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+}
+
+.mm-work-split-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.mm-work-split-media {
+  height: 100% !important;
+  min-height: 0;
+}
+
+.mm-work-split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mm-work-split-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 3vw, 40px) !important;
+  gap: 16px;
+}
+
+.mm-work-split-body h3 {
+  font-size: clamp(1.45rem, 2.4vw, 2.2rem);
+  line-height: 1.12;
+  margin: 8px 0 12px;
+}
+
+.mm-work-split-body p {
+  font-size: clamp(0.92rem, 1.1vw, 1.04rem);
+  line-height: 1.55;
+}
+
+/* Final Step: All Case Studies Side-by-Side Grid + /work CTA */
+.mm-finale-grid-slot {
+  align-items: center;
+}
+
+.mm-work-finale-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(16px, 2.4vh, 26px);
+}
+
+.mm-work-finale-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.mm-work-finale-grid .card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.mm-work-finale-grid .card-media {
+  height: clamp(130px, 22vh, 210px);
+}
+
+.mm-work-finale-grid .card-body {
+  padding: 14px 16px;
+}
+
+.mm-work-finale-grid .card-body h3 {
+  font-size: 1rem;
+  margin: 4px 0 6px;
+}
+
+.mm-work-finale-grid .card-body p {
+  font-size: 0.8rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.mm-finale-cta-row {
+  display: flex;
+  justify-content: center;
+}
+
+/* How I Work Final Step: All 4 Phases Side-by-Side in Original .flow Grid */
+.mm-process-finale-grid {
+  width: 100%;
+}
+
+/* Career Pinned 100dvh Stage (Original Design + Sequential 3-Role Grid) */
+.mm-career-pin {
+  height: 100dvh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(82px, 9.5vh, 96px) 0 clamp(18px, 2.5vh, 28px);
+  overflow: hidden;
+}
+
+.mm-career-pin .section-head {
+  margin-bottom: clamp(14px, 2vh, 22px);
+}
+
+.mm-career-pin .section-head h2 {
+  font-size: clamp(1.65rem, 2.9vw, 2.7rem);
+  line-height: 1.06;
+}
+
+.mm-career-pin .home-career-layout {
+  align-items: center;
+  gap: clamp(22px, 3vw, 44px);
+}
+
+.mm-career-pin .home-career-photo {
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mm-career-pin .home-career-photo img {
+  height: auto !important;
+  max-height: clamp(360px, 58vh, 540px);
+  width: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.mm-career-pin .home-career-copy {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.8vh, 18px);
+}
+
+.mm-career-pin .copy-large {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.25vw, 1.18rem);
+  line-height: 1.48;
+}
+
+.mm-career-roles-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 !important;
+}
+
+.mm-career-roles-grid > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+  padding: 12px 14px !important;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mm-career-roles-grid > div span {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.mm-career-roles-grid > div strong {
+  font-size: 0.96rem;
+  line-height: 1.2;
+}
+
+.mm-career-roles-grid > div small {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.mm-career-pin .home-career-facts {
+  margin: 0;
+}
+
+.mm-orig-process-slot .mm-tilt-wrap {
+  width: min(100%, 720px);
+  height: auto;
+  max-height: 100%;
+}
+
+.mm-orig-process-panel {
+  width: 100%;
+  padding: clamp(28px, 4vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.mm-orig-process-panel .num {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.mm-orig-process-panel h3 {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  margin: 0;
+}
+
+.mm-orig-process-panel p {
+  font-size: clamp(0.98rem, 1.25vw, 1.15rem);
+  line-height: 1.6;
+  max-width: 54ch;
+  margin: 0;
+}
+
+/* ── Categorized Auto-Flowing Brand Lanes (Original BrandLogo Design) ─────── */
+.mm-brands-head {
+  margin-bottom: clamp(16px, 2.4vh, 26px);
+}
+
+.mm-brand-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(16px, 2.4vh, 28px);
+}
+
+.mm-brand-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.mm-brand-tab:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  color: var(--ink);
+}
+
+.mm-brand-tab.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.mm-brand-tab-count {
+  font-size: 0.66rem;
+  opacity: 0.78;
+}
+
+.mm-brand-lanes {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vh, 22px);
+}
+
+.mm-brand-lane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mm-brand-lane-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mm-brand-lane-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.mm-brand-lane-line {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.mm-brand-lane-count {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.mm-brand-lane-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  padding: 4px 0;
+}
+
+.mm-brand-lane-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.mm-brand-lane-set {
+  display: flex;
+  flex-shrink: 0;
+  gap: 14px;
+  padding-right: 14px;
+}
+
+.mm-brand-lane-tile {
+  width: 176px;
+  flex-shrink: 0;
+}
+
+.mm-brand-lane-tile .brand-logo {
+  height: 82px;
+  width: 100%;
+}
+
+.mm-brands-foot {
+  margin-top: clamp(18px, 2.8vh, 30px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.mm-brands-foot .brands-caption {
+  margin: 0;
+}
+
+/* ── Scroll-Driven LinkedIn Recommendations (Exact Original .li-recs Design) ─ */
+.mm-recs-scroll-section {
+  position: relative;
+  padding: 0;
+}
+
+.mm-recs-pin {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(78px, 9.5vh, 96px) 0 clamp(20px, 3vh, 36px);
+  overflow: hidden;
+}
+
+.mm-recs-pin .li-track {
+  overflow: hidden;
+}
+
+.mm-recs-pin .li-quote {
+  font-size: clamp(0.95rem, 1.15vw, 1.14rem);
+  line-height: 1.55;
+  max-height: none;
+  overflow: visible;
+}
+
+/* ── Mobile 100dvh Refinements (< 900px) ──────────────────────────────────── */
+@media (max-width: 900px) {
+  .mm-vh-section {
+    min-height: 100dvh;
+    padding-top: 84px;
+    padding-bottom: 36px;
+  }
+
+  .mm-stack-pin,
+  .mm-recs-pin {
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 76px 0 18px;
+  }
+
+  .mm-stack-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .mm-stack-head h2 {
+    font-size: clamp(1.35rem, 6vw, 1.9rem);
+  }
+
+  .mm-stack-intro,
+  .mm-process-pills,
+  .mm-stack-hint {
+    display: none;
+  }
+
+  .mm-stack-all-btn {
+    padding: 8px 14px;
+    font-size: 0.72rem;
+  }
+
+  .mm-stack-meta {
+    margin-bottom: 10px;
+  }
+
+  .mm-work-split-card {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: 46% 54%;
+  }
+
+  .mm-work-split-body {
+    padding: 16px !important;
+    gap: 10px;
+  }
+
+  .mm-work-split-body h3 {
+    font-size: clamp(1.15rem, 5vw, 1.45rem);
+    margin: 4px 0 6px;
+  }
+
+  .mm-work-split-body p {
+    font-size: 0.84rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .mm-work-finale-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mm-work-finale-grid .card-media {
+    height: 92px;
+  }
+
+  .mm-work-finale-grid .card-body {
+    padding: 10px;
+  }
+
+  .mm-work-finale-grid .card-body p,
+  .mm-work-finale-grid .readmore {
+    display: none;
+  }
+
+  .mm-process-finale-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .mm-process-finale-grid .panel {
+    padding: 14px !important;
+  }
+
+  .mm-process-finale-grid .panel p {
+    font-size: 0.78rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .mm-career-roles-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+
+  .mm-orig-process-panel {
+    padding: 24px 20px;
+  }
+
+  .mm-brand-lane-tile {
+    width: 136px;
+  }
+
+  .mm-brand-lane-tile .brand-logo {
+    height: 68px;
+  }
 }

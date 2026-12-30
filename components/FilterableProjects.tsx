@@ -1,11 +1,17 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import gsap from 'gsap';
+import { Flip } from 'gsap/Flip';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { CaseStudy, ArchiveItem } from '@/lib/types';
 import { DEFAULT_WORK, type WorkPageContent } from '@/lib/site-defaults';
 import { assetSrc } from '@/lib/data';
+import { MOTION_EASE, prefersReducedMotion } from '@/lib/motion/config';
 import ProjectCard from './ProjectCard';
+
+gsap.registerPlugin(Flip, ScrollTrigger);
 
 const DEFAULT_CATEGORIES = [
   'All',
@@ -32,6 +38,11 @@ export default function FilterableProjects({
 }: FilterableProjectsProps) {
   const [query, setQuery] = useState('');
   const [sector, setSector] = useState('All');
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  const filterBarRef = useRef<HTMLDivElement>(null);
+  const indicatorRef = useRef<HTMLSpanElement>(null);
+  const flipStateRef = useRef<Flip.FlipState | null>(null);
 
   const categories = useMemo(() => {
     const set = new Set<string>(DEFAULT_CATEGORIES);
@@ -68,8 +79,92 @@ export default function FilterableProjects({
 
   const total = filteredStudies.length + filteredArchive.length;
 
+  // Position sliding active filter indicator pill
+  const syncIndicator = useCallback((immediate = false) => {
+    const bar = filterBarRef.current;
+    const ind = indicatorRef.current;
+    if (!bar || !ind) return;
+
+    const activeBtn = bar.querySelector<HTMLButtonElement>('.filter-chip[aria-pressed="true"]');
+    if (!activeBtn) return;
+
+    const barRect = bar.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const x = btnRect.left - barRect.left + bar.scrollLeft;
+    const y = btnRect.top - barRect.top + bar.scrollTop;
+
+    if (immediate || prefersReducedMotion()) {
+      gsap.set(ind, { x, y, width: btnRect.width, height: btnRect.height, opacity: 1 });
+    } else {
+      gsap.to(ind, {
+        x,
+        y,
+        width: btnRect.width,
+        height: btnRect.height,
+        opacity: 1,
+        duration: 0.35,
+        ease: MOTION_EASE.expo,
+        overwrite: 'auto',
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    syncIndicator(true);
+    const onResize = () => syncIndicator(true);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, [syncIndicator]);
+
+  useEffect(() => {
+    syncIndicator(false);
+  }, [sector, syncIndicator]);
+
+  // Run GSAP Flip transition after category filter DOM update
+  useEffect(() => {
+    const state = flipStateRef.current;
+    if (!state) return;
+    flipStateRef.current = null;
+
+    if (prefersReducedMotion()) {
+      ScrollTrigger.refresh();
+      return;
+    }
+
+    const id = requestAnimationFrame(() => {
+      Flip.from(state, {
+        duration: 0.55,
+        ease: MOTION_EASE.curtain,
+        stagger: 0.02,
+        absolute: true,
+        onEnter: (els) =>
+          gsap.fromTo(
+            els,
+            { opacity: 0, scale: 0.95 },
+            { opacity: 1, scale: 1, duration: 0.4, ease: MOTION_EASE.expo }
+          ),
+        onLeave: (els) =>
+          gsap.to(els, { opacity: 0, scale: 0.95, duration: 0.25, ease: 'power2.in' }),
+        onComplete: () => ScrollTrigger.refresh(),
+      });
+    });
+
+    return () => cancelAnimationFrame(id);
+  }, [sector]);
+
+  const handleCategoryClick = (nextCategory: string) => {
+    if (nextCategory === sector) return;
+    if (rootRef.current && !prefersReducedMotion()) {
+      const cards = gsap.utils.toArray<HTMLElement>('[data-project-card]', rootRef.current);
+      if (cards.length) {
+        flipStateRef.current = Flip.getState(cards);
+      }
+    }
+    setSector(nextCategory);
+  };
+
   return (
-    <>
+    <div ref={rootRef}>
       {/* 01 / FEATURED */}
       <section className="section">
         <div className="container">
@@ -80,7 +175,7 @@ export default function FilterableProjects({
             </div>
             <p>{content.featuredIntro}</p>
           </div>
-          <div className="grid">
+          <div className="grid mm-work-featured-grid">
             {filteredStudies.map((s) => (
               <ProjectCard
                 key={s.slug}
@@ -113,7 +208,8 @@ export default function FilterableProjects({
             <p>{content.archiveIntro}</p>
           </div>
 
-          <div className="filterbar">
+          <div ref={filterBarRef} className="filterbar mm-filterbar-sliding">
+            <span ref={indicatorRef} className="mm-filter-indicator" aria-hidden="true" />
             <input
               aria-label="Search all projects"
               className="input"
@@ -130,7 +226,7 @@ export default function FilterableProjects({
                 className="filter-chip"
                 data-category={c}
                 aria-pressed={sector === c ? 'true' : 'false'}
-                onClick={() => setSector(c)}
+                onClick={() => handleCategoryClick(c)}
               >
                 {c}
               </button>
@@ -199,6 +295,6 @@ export default function FilterableProjects({
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
