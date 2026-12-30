@@ -907,9 +907,19 @@ main#main {
   justify-content: center;
 }
 
-/* How I Work Final Step: All 4 Phases Side-by-Side in Original .flow Grid */
+/* How I Work 4-Column Sequential Pop-In Row */
+.mm-process-row-stage {
+  display: flex;
+  align-items: center;
+}
+
 .mm-process-finale-grid {
   width: 100%;
+}
+
+.mm-process-pop-card {
+  height: 100%;
+  will-change: transform, opacity;
 }
 
 /* Career Pinned 100dvh Stage (Original Design + Sequential 3-Role Grid) */
@@ -1042,15 +1052,34 @@ main#main {
 }
 
 /* ── Categorized Auto-Flowing Brand Lanes (Original BrandLogo Design) ─────── */
+.mm-brands-showcase {
+  height: 100dvh;
+  min-height: 100dvh;
+  padding-top: clamp(78px, 9.5vh, 96px);
+  padding-bottom: clamp(18px, 2.5vh, 28px);
+}
+
+.mm-brands-showcase > .container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 .mm-brands-head {
-  margin-bottom: clamp(16px, 2.4vh, 26px);
+  margin-bottom: clamp(10px, 1.5vh, 16px);
+}
+
+.mm-brands-head h2 {
+  font-size: clamp(1.7rem, 3vw, 2.8rem);
+  line-height: 1.05;
 }
 
 .mm-brand-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: clamp(16px, 2.4vh, 28px);
+  margin-bottom: clamp(10px, 1.6vh, 18px);
 }
 
 .mm-brand-tab {
@@ -1311,5 +1340,670 @@ main#main {
 
   .mm-brand-lane-tile .brand-logo {
     height: 68px;
+  }
+}
+
+
+/* ==========================================================================
+   DARREN HARROFF HERO & 3-CARD LINKEDIN RECOMMENDATIONS (NAVY + FOREST)
+   ========================================================================== */
+
+/* ── Darren Harroff Hero Stage ────────────────────────────────────────────── */
+.dh-hero {
+  position: relative;
+  height: calc(100dvh - 76px);
+  min-height: 540px;
+  max-height: 920px;
+  width: 100%;
+  background: var(--bg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dh-hero-container {
+  width: 100%;
+  height: 100%;
+  padding: clamp(32px, 8vh, 72px) clamp(20px, 5vw, 68px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dh-hero-inner {
+  position: relative;
+  width: min(100%, 1240px);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dh-img-wrap {
+  position: relative;
+  width: min(38%, 440px);
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg2);
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+.dh-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+  will-change: transform;
+}
+
+.dh-img-curtain {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  z-index: 2;
+  will-change: transform;
+}
+
+.dh-heading-all {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dh-track {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 25%;
+  will-change: transform;
+}
+
+.dh-align-left {
+  justify-content: flex-start;
+  padding-left: clamp(0px, 1.5vw, 24px);
+}
+
+.dh-align-right {
+  justify-content: flex-end;
+  padding-right: clamp(0px, 1.5vw, 24px);
+}
+
+.dh-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.dh-word {
+  display: inline-block;
+  font-size: clamp(2.6rem, min(7.9vw, 13.2vh), 6.9rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+  text-shadow: 0 10px 36px rgba(0, 0, 0, 0.32);
+  will-change: transform;
+}
+
+.dh-style-heavy-italic {
+  font-weight: 900;
+  font-style: italic;
+}
+
+.dh-style-light-upright {
+  font-weight: 300;
+  font-style: normal;
+  letter-spacing: 0.02em;
+}
+
+.dh-style-serif-italic {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* Darren Harroff Intro Band below Hero */
+.dh-intro-band {
+  padding: clamp(56px, 9vh, 108px) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.dh-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: end;
+}
+
+.dh-intro-lead {
+  margin: 14px 0 0;
+  font-size: clamp(1.35rem, 2.35vw, 2.15rem);
+  line-height: 1.3;
+  color: var(--ink);
+  max-width: 34ch;
+}
+
+.dh-intro-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dh-intro-support {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.dh-intro-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── 3-Card LinkedIn Recommendations Widget (Website Colors) ──────────────── */
+.mm-li-widget {
+  position: relative;
+  padding: clamp(28px, 4.5vw, 52px) clamp(20px, 3.8vw, 48px);
+  border-radius: 22px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.28);
+  outline: none;
+}
+
+.mm-li-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  margin-bottom: clamp(24px, 3.5vh, 36px);
+}
+
+.mm-li-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mm-li-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.mm-li-in-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px 2px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.86em;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.mm-li-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 220ms ease, border-color 220ms ease, transform 200ms var(--ease-expo);
+}
+
+.mm-li-profile-btn:hover {
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  border-color: var(--accent);
+}
+
+.mm-li-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mm-li-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease, transform 180ms ease;
+}
+
+.mm-li-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mm-li-arrow:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(1.06);
+}
+
+.mm-li-grid {
+  flex: 1;
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.mm-li-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: border-color 240ms ease, transform 280ms var(--ease-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mm-li-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+.mm-li-card-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.mm-li-avatar-wrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.mm-li-avatar-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: var(--bg2);
+}
+
+.mm-li-avatar-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.62rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--surface);
+}
+
+.mm-li-author-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.mm-li-name-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mm-li-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mm-li-verified {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.mm-li-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mm-li-rec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.mm-li-rec-pill svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mm-li-quote {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 92%, var(--muted));
+}
+
+.mm-li-readmore {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mm-li-readmore:hover {
+  text-decoration: underline;
+}
+
+.mm-li-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: clamp(20px, 3vh, 30px);
+}
+
+.mm-li-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: color-mix(in srgb, var(--ink) 26%, transparent);
+  cursor: pointer;
+  transition: transform 220ms var(--ease-expo), background-color 220ms ease;
+}
+
+.mm-li-dot.is-active {
+  background: var(--accent);
+  transform: scale(1.3);
+}
+
+/* ── Responsive Darren Hero & LinkedIn Widget (< 900px) ───────────────────── */
+@media (max-width: 900px) {
+  .dh-hero {
+    height: calc(100dvh - 68px);
+    min-height: 480px;
+  }
+
+  .dh-img-wrap {
+    width: min(76%, 320px);
+    height: 78%;
+  }
+
+  .dh-align-left {
+    padding-left: 2%;
+  }
+
+  .dh-align-right {
+    padding-right: 2%;
+  }
+
+  .dh-word {
+    font-size: clamp(2.1rem, 11.5vw, 4.2rem);
+  }
+
+  .dh-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .mm-li-widget {
+    padding: 24px 14px;
+  }
+
+  .mm-li-carousel {
+    gap: 8px;
+  }
+
+  .mm-li-arrow {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+
+/* ── 3D Interactive Brand Icon Cloud Layout (react-icon-cloud) ────────────── */
+.mm-brand-cloud-solo {
+  width: 100%;
+  max-width: 100%;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+}
+
+.mm-brand-cloud-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(62% 62% at 50% 50%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 72%),
+    var(--surface);
+  overflow: hidden;
+}
+
+.mm-brand-cloud-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: center;
+}
+
+.mm-brand-cloud-canvas {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mm-cloud-placeholder {
+  width: 100%;
+  height: 320px;
+}
+
+.mm-brand-cloud-hint {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.mm-brand-categories-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mm-brand-cat-group {
+  margin: 0 !important;
+}
+
+.mm-brand-cat-group .brand-group-label {
+  margin-bottom: 10px;
+}
+
+.mm-brand-cat-grid {
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)) !important;
+  gap: 10px !important;
+}
+
+.mm-brand-cat-grid .brand-logo {
+  height: 68px;
+}
+
+@media (max-width: 900px) {
+  .mm-brands-cloud-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .mm-brand-cloud-panel {
+    min-height: 300px;
+  }
+
+  .mm-brand-cat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+
+/* ── Full 100dvh Open 3D Brand Cloud Stage (No Tabs, No Box, Unclipped) ───── */
+.mm-brands-full {
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: clamp(82px, 9.5vh, 98px) 0 clamp(20px, 2.8vh, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mm-brands-full-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.mm-brands-full-head {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.mm-brands-full-head h2 {
+  font-size: clamp(1.65rem, 3vw, 2.8rem);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.mm-brands-full-stage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mm-brands-full-stage .mm-brand-cloud-canvas {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mm-brands-full .mm-brands-foot {
+  margin-top: 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 24px;
+}
+
+.mm-brands-full .mm-brands-foot .brands-caption {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.mm-brands-full .mm-brands-foot .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .mm-brands-full .mm-brands-foot {
+    flex-wrap: wrap;
+    gap: 12px;
   }
 }

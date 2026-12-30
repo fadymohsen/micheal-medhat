@@ -22,10 +22,10 @@ interface ProcessStackDeckProps {
 }
 
 /**
- * Sticky 100dvh Process Stage (Desktop & Mobile):
- * - No top pill badges (removed per user screenshot).
- * - Exact original `.panel` design; each phase pops cleanly while previous fades to opacity: 0.
- * - Final scroll step shows ALL 4 phases side-by-side in the original `.flow` grid.
+ * Sticky 100dvh 4-Column Process Row (Desktop & Mobile):
+ * Displays all 4 phases side-by-side in the exact original `.flow` grid;
+ * scrolling pops each card (`01` -> `02` -> `03` -> `04`) sequentially into place
+ * with its gold top hairline while earlier cards remain cleanly visible beside it.
  */
 export default function ProcessStackDeck({
   eyebrow,
@@ -34,35 +34,26 @@ export default function ProcessStackDeck({
   steps,
 }: ProcessStackDeckProps) {
   const pinRef = useRef<HTMLDivElement>(null);
-  const stackRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [revealedCount, setRevealedCount] = useState(1);
 
   useEffect(() => {
     const pinEl = pinRef.current;
-    const stackEl = stackRef.current;
-    if (!pinEl || !stackEl || steps.length === 0) return;
+    const gridEl = gridRef.current;
+    if (!pinEl || !gridEl || steps.length === 0) return;
 
-    const slides = gsap.utils.toArray<HTMLElement>('.mm-stack-card', stackEl);
-    if (slides.length <= 1) return;
+    const cards = gsap.utils.toArray<HTMLElement>('.mm-process-pop-card', gridEl);
+    if (!cards.length) return;
 
     const ctx = gsap.context(() => {
-      slides.forEach((slide, i) => {
-        gsap.set(slide, {
-          yPercent: i === 0 ? 0 : 105,
-          scale: 1,
-          opacity: i === 0 ? 1 : 0,
-          zIndex: i + 1,
-          pointerEvents: i === 0 ? 'auto' : 'none',
-        });
-      });
+      gsap.set(cards, { opacity: 0, y: 56, scale: 0.92 });
 
-      const count = slides.length - 1;
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: pinEl,
           start: 'top top',
-          end: () => `+=${Math.round(window.innerHeight * Math.max(2.0, count * 0.8))}`,
+          end: () => `+=${Math.round(window.innerHeight * 1.85)}`,
           pin: true,
           pinSpacing: true,
           scrub: 0.45,
@@ -72,44 +63,36 @@ export default function ProcessStackDeck({
             if (barRef.current) {
               barRef.current.style.transform = `scaleX(${Math.max(0.06, self.progress)})`;
             }
-            const idx = Math.min(slides.length - 1, Math.round(self.progress * count));
-            setActiveIndex((prev) => (prev === idx ? prev : idx));
-            slides.forEach((c, ci) => {
-              c.style.pointerEvents = ci === idx ? 'auto' : 'none';
+            const count = Math.min(
+              cards.length,
+              Math.max(1, Math.ceil(self.progress * cards.length))
+            );
+            setRevealedCount((prev) => (prev === count ? prev : count));
+            cards.forEach((c, idx) => {
+              const panel = c.querySelector('.panel');
+              if (panel) {
+                if (idx < count) panel.classList.add('mm-line-in');
+                else panel.classList.remove('mm-line-in');
+              }
             });
           },
         },
       });
 
-      for (let i = 1; i < slides.length; i++) {
-        const at = i - 1;
+      cards.forEach((card, i) => {
         tl.to(
-          slides[i - 1],
+          card,
           {
-            opacity: 0,
-            scale: 0.96,
-            yPercent: -6,
-            duration: 0.55,
-            ease: 'power2.inOut',
-            force3D: true,
-          },
-          at
-        );
-
-        tl.fromTo(
-          slides[i],
-          { yPercent: 105, opacity: 0, scale: 1 },
-          {
-            yPercent: 0,
             opacity: 1,
+            y: 0,
             scale: 1,
-            duration: 0.85,
-            ease: 'power3.out',
+            duration: 0.8,
+            ease: 'back.out(1.25)',
             force3D: true,
           },
-          at + 0.1
+          i * 0.65
         );
-      }
+      });
     }, pinEl);
 
     const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 300);
@@ -120,10 +103,7 @@ export default function ProcessStackDeck({
     };
   }, [steps.length]);
 
-  const isGridStep = activeIndex >= steps.length;
-  const formattedIndex = isGridStep
-    ? 'ALL'
-    : String(activeIndex + 1).padStart(2, '0');
+  const formattedIndex = String(revealedCount).padStart(2, '0');
   const formattedTotal = String(steps.length).padStart(2, '0');
 
   return (
@@ -154,34 +134,23 @@ export default function ProcessStackDeck({
               <div ref={barRef} className="mm-hscroll-fill" />
             </div>
             <span className="mm-stack-hint">
-              {isGridStep ? 'ALL 4 PHASES' : 'SCROLL THROUGH PHASES ↓'}
+              {revealedCount >= steps.length ? 'ALL 4 PHASES' : 'SCROLL THROUGH PHASES ↓'}
             </span>
           </div>
 
-          <div ref={stackRef} className="mm-stack-stage mm-orig-process-stage">
-            {steps.map((step) => (
-              <div key={step.num} className="mm-stack-card mm-orig-process-slot">
-                <TiltCard3D maxTilt={6}>
-                  <div className="panel mm-orig-process-panel">
-                    <div className="num">{step.num}</div>
-                    <h3>{step.title}</h3>
-                    <p>{step.body}</p>
-                  </div>
-                </TiltCard3D>
-              </div>
-            ))}
-
-            {/* Final Step: All 4 Phases Side-by-Side in Original .flow Grid */}
-            <div className="mm-stack-card mm-finale-grid-slot">
-              <div className="flow mm-process-finale-grid">
-                {steps.map((step) => (
-                  <div key={`grid-${step.num}`} className="panel">
-                    <div className="num">{step.num}</div>
-                    <h3>{step.title}</h3>
-                    <p>{step.body}</p>
-                  </div>
-                ))}
-              </div>
+          <div className="mm-stack-stage mm-process-row-stage">
+            <div ref={gridRef} className="flow mm-process-finale-grid">
+              {steps.map((step) => (
+                <div key={step.num} className="mm-process-pop-card">
+                  <TiltCard3D maxTilt={6}>
+                    <div className="panel" style={{ height: '100%' }}>
+                      <div className="num">{step.num}</div>
+                      <h3>{step.title}</h3>
+                      <p>{step.body}</p>
+                    </div>
+                  </TiltCard3D>
+                </div>
+              ))}
             </div>
           </div>
         </div>

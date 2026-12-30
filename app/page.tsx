@@ -8,14 +8,13 @@ import {
 } from '@/lib/cms';
 import { assetSrc } from '@/lib/data';
 import SplitText from '@/components/motion/SplitText';
-import TypewriterText from '@/components/motion/TypewriterText';
+import DarrenHero from '@/components/motion/DarrenHero';
 import ParallaxMedia from '@/components/motion/ParallaxMedia';
 import SlideUp from '@/components/motion/SlideUp';
 import CareerScrollRoles from '@/components/motion/CareerScrollRoles';
 import HorizontalWorkShowcase from '@/components/motion/HorizontalWorkShowcase';
 import ProcessStackDeck from '@/components/motion/ProcessStackDeck';
 import CategorizedBrandShowcase from '@/components/motion/CategorizedBrandShowcase';
-import ScrollMarquee from '@/components/motion/ScrollMarquee';
 import RecommendationCarousel from '@/components/RecommendationCarousel';
 import StatCounter from '@/components/StatCounter';
 
@@ -51,73 +50,19 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero — Live Looping Typewriter + Per-Character Text Split + Parallax Portrait */}
-      <section className="hero mm-vh-hero">
-        <div className="mm-hero-aura" aria-hidden="true" />
-        <div className="container hero-grid">
-          <div className="hero-text">
-            <div className="eyebrow">
-              <TypewriterText
-                phrases={[
-                  home.heroEyebrow,
-                  'EXECUTIVE CREATIVE DIRECTOR · EGYPT, KSA & UAE',
-                  'BRAND STRATEGY · CAMPAIGNS · LIVE EXPERIENCES',
-                ]}
-              />
-            </div>
-            <h1>
-              <span>
-                <SplitText
-                  text={home.heroLine1}
-                  mode="chars"
-                  triggerOnScroll={false}
-                  delay={0.05}
-                  stagger={0.04}
-                />
-              </span>
-              <span className="outline">
-                <SplitText
-                  text={home.heroLine2}
-                  mode="chars"
-                  triggerOnScroll={false}
-                  delay={0.25}
-                  stagger={0.04}
-                />
-              </span>
-              <span className="accent-word">
-                <SplitText
-                  text={home.heroLine3}
-                  mode="chars"
-                  triggerOnScroll={false}
-                  delay={0.44}
-                  stagger={0.036}
-                />
-              </span>
-            </h1>
-            <p className="lead">{home.heroLead}</p>
-            <p className="hero-support-line">{home.heroSupportLine}</p>
-            <div className="button-row">
-              <Link href={home.heroPrimaryCtaHref || '/work'} className="btn">
-                {home.heroPrimaryCtaLabel}
-              </Link>
-              <Link href={home.heroSecondaryCtaHref || '/experience'} className="btn ghost">
-                {home.heroSecondaryCtaLabel}
-              </Link>
-            </div>
-          </div>
-          <div className="hero-portrait">
-            <img src={assetSrc(home.heroPortraitSrc)} alt={home.heroPortraitAlt} />
-            <small>{home.heroPortraitCaption}</small>
-          </div>
-        </div>
-        <div className="container hero-footer">
-          <span>{home.heroFooterLeft}</span>
-          <span>{home.heroFooterRight}</span>
-        </div>
-      </section>
-
-      <ScrollMarquee
-        items={[home.heroLine1, home.heroLine2, home.heroLine3, ...home.processSteps.map((x) => x.title)].filter(Boolean)}
+      {/* Hero — Darren Harroff Inspired Centered Portrait + 4-Line Staggered Difference Type */}
+      <DarrenHero
+        portraitSrc={home.heroPortraitSrc}
+        portraitAlt={home.heroPortraitAlt}
+        eyebrow={home.heroEyebrow}
+        lead={home.heroLead}
+        supportLine={home.heroSupportLine}
+        primaryCtaLabel={home.heroPrimaryCtaLabel}
+        primaryCtaHref={home.heroPrimaryCtaHref || '/work'}
+        secondaryCtaLabel={home.heroSecondaryCtaLabel}
+        secondaryCtaHref={home.heroSecondaryCtaHref || '/experience'}
+        footerLeft={home.heroFooterLeft}
+        footerRight={home.heroFooterRight}
       />
 
       {/* Stats — Scroll-Triggered Count-Up */}
