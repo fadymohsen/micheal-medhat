@@ -139,45 +139,59 @@ export default function DarrenHero({
         });
       }
 
-      // 3. Scroll-Scrubbed Track Exit & Portrait Rise + Clockwise Tilt
-      const scrollTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: hero,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.55,
-          invalidateOnRefresh: true,
+      // 3. Scroll-Scrubbed Track Exit & Portrait Rise + Clockwise Tilt (Desktop & Mobile)
+      const mm = gsap.matchMedia();
+      mm.add(
+        {
+          isDesktop: '(min-width: 900px)',
+          isMobile: '(max-width: 899px)',
         },
-      });
+        (context) => {
+          const { isDesktop } = context.conditions as { isDesktop: boolean };
+          const travelVw = isDesktop ? 115 : 65;
+          const skewDeg = isDesktop ? 42 : 20;
 
-      words.forEach((word, i) => {
-        const dir = i % 2 === 0 ? 1 : -1;
-        scrollTl.fromTo(
-          word,
-          { x: '0vw', skewX: 0 },
-          {
-            x: `${dir * 115}vw`,
-            skewX: dir * 42,
-            ease: 'none',
-            force3D: true,
-          },
-          0
-        );
-      });
+          const scrollTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: hero,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.2,
+              invalidateOnRefresh: true,
+            },
+          });
 
-      if (imgWrap) {
-        scrollTl.fromTo(
-          imgWrap,
-          { yPercent: 0, rotate: 0 },
-          {
-            yPercent: -44,
-            rotate: 14,
-            ease: 'none',
-            force3D: true,
-          },
-          0
-        );
-      }
+          words.forEach((word, i) => {
+            const dir = i % 2 === 0 ? 1 : -1;
+            scrollTl.fromTo(
+              word,
+              { x: '0vw', skewX: 0 },
+              {
+                x: `${dir * travelVw}vw`,
+                skewX: dir * skewDeg,
+                ease: 'none',
+                force3D: true,
+              },
+              0
+            );
+          });
+
+          if (imgWrap) {
+            scrollTl.fromTo(
+              imgWrap,
+              { yPercent: 0, rotate: 0 },
+              {
+                yPercent: isDesktop ? -44 : -26,
+                rotate: isDesktop ? 14 : 8,
+                ease: 'none',
+                force3D: true,
+              },
+              0
+            );
+          }
+        }
+      );
+      cleanups.push(() => mm.revert());
 
       // Intro band reveal directly below Hero
       if (introRef.current) {

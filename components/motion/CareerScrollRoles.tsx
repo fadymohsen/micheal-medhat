@@ -35,9 +35,9 @@ interface CareerScrollRolesProps {
 }
 
 /**
- * Exact original `acf03ed` Career section design, pinned at 100dvh on scroll:
- * As you scroll, the 3 role titles appear one after another and stay visible
- * together beside each other in the grid, followed by the facts and CTA.
+ * Exact original `acf03ed` Career section design, pinned at 100svh on Desktop & Mobile:
+ * Scrolling reveals all 3 role titles sequentially, then facts & CTA, cleanly sized
+ * to fit inside 100svh with zero bottom clipping on phones.
  */
 export default function CareerScrollRoles({
   eyebrow,
@@ -66,15 +66,16 @@ export default function CareerScrollRoles({
     if (!roleCards.length) return;
 
     const ctx = gsap.context(() => {
-      gsap.set(roleCards, { opacity: 0, y: 36, scale: 0.96 });
-      if (factsRef.current) gsap.set(factsRef.current, { opacity: 0, y: 20 });
-      if (ctaRef.current) gsap.set(ctaRef.current, { opacity: 0, y: 20 });
+      gsap.set(roleCards, { opacity: 0, y: 30, scale: 0.96 });
+      if (factsRef.current) gsap.set(factsRef.current, { opacity: 0, y: 18 });
+      if (ctaRef.current) gsap.set(ctaRef.current, { opacity: 0, y: 18 });
 
+      const isMobile = window.innerWidth < 900;
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: pinEl,
           start: 'top top',
-          end: () => `+=${Math.round(window.innerHeight * 1.65)}`,
+          end: () => `+=${Math.round(window.innerHeight * (isMobile ? 1.25 : 1.65))}`,
           pin: true,
           pinSpacing: true,
           scrub: 0.15,
@@ -83,7 +84,6 @@ export default function CareerScrollRoles({
         },
       });
 
-      // Reveal the 3 role titles sequentially on scroll — all stay visible side-by-side at the end
       roleCards.forEach((card, i) => {
         tl.to(
           card,
@@ -95,16 +95,16 @@ export default function CareerScrollRoles({
             ease: 'power3.out',
             force3D: true,
           },
-          i * 0.75
+          i * 0.72
         );
       });
 
-      const endAt = roleCards.length * 0.75;
+      const endAt = roleCards.length * 0.72;
       if (factsRef.current) {
-        tl.to(factsRef.current, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, endAt);
+        tl.to(factsRef.current, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, endAt);
       }
       if (ctaRef.current) {
-        tl.to(ctaRef.current, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, endAt + 0.15);
+        tl.to(ctaRef.current, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, endAt + 0.12);
       }
     }, pinEl);
 
@@ -131,7 +131,7 @@ export default function CareerScrollRoles({
                 </span>
               </h2>
             </div>
-            <p>{intro}</p>
+            <p className="mm-career-intro">{intro}</p>
           </div>
           <div className="home-career-layout">
             <figure className="editorial-photo home-career-photo">

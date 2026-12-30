@@ -9,8 +9,14 @@ gsap.registerPlugin(ScrollTrigger);
 let activeLenis: Lenis | null = null;
 let tickerFn: ((time: number) => void) | null = null;
 
-export function initLenis(): Lenis {
+export function initLenis(): Lenis | null {
   if (activeLenis) return activeLenis;
+  if (
+    typeof window !== 'undefined' &&
+    (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 900)
+  ) {
+    return null;
+  }
 
   const lenis = new Lenis({
     lerp: 0.14,

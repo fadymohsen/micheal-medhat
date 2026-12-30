@@ -9,6 +9,7 @@ import { destroyLenis, initLenis, pauseLenis, resumeLenis } from '@/lib/motion/l
 import CustomCursor from './motion/CustomCursor';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 function runCountUp(el: HTMLElement) {
   if (el.dataset.counted === '1') return;

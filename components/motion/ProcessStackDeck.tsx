@@ -22,10 +22,9 @@ interface ProcessStackDeckProps {
 }
 
 /**
- * Sticky 100dvh 4-Column Process Row (Desktop & Mobile):
- * Displays all 4 phases side-by-side in the exact original `.flow` grid;
- * scrolling pops each card (`01` -> `02` -> `03` -> `04`) sequentially into place
- * with its gold top hairline while earlier cards remain cleanly visible beside it.
+ * Sticky 100svh 4-Column (Desktop) / 2x2 (Mobile) Process Grid:
+ * Scrolling pops each card (`01` -> `02` -> `03` -> `04`) sequentially into place
+ * on BOTH desktop and mobile with crisp spacing and zero dead gap.
  */
 export default function ProcessStackDeck({
   eyebrow,
@@ -47,13 +46,14 @@ export default function ProcessStackDeck({
     if (!cards.length) return;
 
     const ctx = gsap.context(() => {
-      gsap.set(cards, { opacity: 0, y: 56, scale: 0.92 });
+      gsap.set(cards, { opacity: 0, y: 48, scale: 0.92 });
 
+      const isMobile = window.innerWidth < 900;
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: pinEl,
           start: 'top top',
-          end: () => `+=${Math.round(window.innerHeight * 1.85)}`,
+          end: () => `+=${Math.round(window.innerHeight * (isMobile ? 1.35 : 1.85))}`,
           pin: true,
           pinSpacing: true,
           scrub: 0.15,
@@ -87,7 +87,7 @@ export default function ProcessStackDeck({
             y: 0,
             scale: 1,
             duration: 0.8,
-            ease: 'back.out(1.25)',
+            ease: 'back.out(1.2)',
             force3D: true,
           },
           i * 0.65

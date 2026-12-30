@@ -22,10 +22,10 @@ interface HorizontalWorkShowcaseProps {
 }
 
 /**
- * Sticky 100dvh Case Study Stage (Desktop & Mobile):
- * - Each study renders with Photo LEFT, Text + CTA RIGHT (exact original .card styling).
- * - Scrolling pops each next study cleanly while previous fades to opacity: 0.
- * - Final scroll step reveals ALL studies side-by-side in a grid + CTA to /work.
+ * Sticky 100svh Case Study Stage (Desktop & Mobile):
+ * - Pops each study cleanly one-by-one (zero peeking) and finishes with all 4 studies
+ *   in a side-by-side grid + CTA to /work.
+ * - Tight card sizing on mobile eliminates empty dark gaps inside the card.
  */
 export default function HorizontalWorkShowcase({
   eyebrow,
@@ -39,8 +39,6 @@ export default function HorizontalWorkShowcase({
   const stackRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-
-  const totalSlides = studies.length + 1; // N individual slides + 1 final all-grid slide
 
   useEffect(() => {
     const pinEl = pinRef.current;
@@ -62,11 +60,13 @@ export default function HorizontalWorkShowcase({
       });
 
       const steps = slides.length - 1;
+      const isMobile = window.innerWidth < 900;
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: pinEl,
           start: 'top top',
-          end: () => `+=${Math.round(window.innerHeight * Math.max(2.0, steps * 0.85))}`,
+          end: () =>
+            `+=${Math.round(window.innerHeight * Math.max(isMobile ? 1.6 : 2.0, steps * (isMobile ? 0.65 : 0.85)))}`,
           pin: true,
           pinSpacing: true,
           scrub: 0.15,
@@ -166,7 +166,6 @@ export default function HorizontalWorkShowcase({
           </div>
 
           <div ref={stackRef} className="mm-stack-stage">
-            {/* Individual Slides: Photo LEFT, Text + CTA RIGHT */}
             {studies.map((s) => (
               <div key={s.slug} className="mm-stack-card mm-work-split-slot">
                 <TiltCard3D maxTilt={6}>
@@ -207,7 +206,6 @@ export default function HorizontalWorkShowcase({
               </div>
             ))}
 
-            {/* Final Step: All Case Studies Side-by-Side Grid + CTA to /work */}
             <div className="mm-stack-card mm-finale-grid-slot">
               <div className="mm-work-finale-wrap">
                 <div className="mm-work-finale-grid">

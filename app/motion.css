@@ -2007,3 +2007,203 @@ main#main {
     gap: 12px;
   }
 }
+
+
+/* ==========================================================================
+   MOBILE 100svh PINNED FIT & SPACING POLISH (< 900px — ALL ANIMATIONS KEPT!)
+   ========================================================================== */
+@media (max-width: 899px) {
+  /* Use 100svh on pinned mobile stages so URL bar show/hide never causes pin jumps */
+  .mm-stack-pin,
+  .mm-career-pin,
+  .mm-brands-full {
+    height: 100svh !important;
+    min-height: 100svh !important;
+    padding: 78px 0 28px !important;
+    overflow: hidden;
+  }
+
+  .mm-career-pin {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mm-work-stack {
+    margin-top: 24px;
+  }
+
+  .mm-stack-head {
+    margin-bottom: 10px !important;
+  }
+
+  .mm-stack-meta {
+    margin-bottom: 12px !important;
+  }
+
+  /* Case Studies Mobile: Card hugs its content cleanly (NO huge empty dark void!) */
+  .mm-work-split-slot {
+    align-items: flex-start !important;
+    padding-top: 6px;
+  }
+
+  .mm-work-split-slot .mm-tilt-wrap {
+    height: auto !important;
+    max-height: 100%;
+  }
+
+  .mm-work-split-card {
+    height: auto !important;
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto auto !important;
+  }
+
+  .mm-work-split-media {
+    height: clamp(200px, 36svh, 300px) !important;
+  }
+
+  .mm-work-split-body {
+    justify-content: flex-start !important;
+    padding: 16px !important;
+    gap: 14px !important;
+  }
+
+  .mm-work-split-body .button-row {
+    margin-top: 4px;
+    gap: 8px;
+  }
+
+  .mm-work-split-body .btn {
+    padding: 10px 14px;
+    font-size: 0.72rem;
+  }
+
+  /* How I Work Mobile: Tight 2x2 grid starting right under progress bar (zero dead gap!) */
+  .mm-process-row-stage {
+    align-items: flex-start !important;
+    padding-top: 10px;
+  }
+
+  .mm-process-finale-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .mm-process-finale-grid .panel {
+    padding: 14px 12px !important;
+  }
+
+  .mm-process-finale-grid .panel .num {
+    font-size: 1.85rem !important;
+    margin-bottom: 6px !important;
+  }
+
+  .mm-process-finale-grid .panel h3 {
+    font-size: 1rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .mm-process-finale-grid .panel p {
+    font-size: 0.78rem !important;
+    line-height: 1.4 !important;
+    -webkit-line-clamp: unset !important;
+    display: block !important;
+  }
+
+  /* Career Mobile: Fit photo + copy + all 3 roles + facts + CTA 100% inside 100svh (zero clipping!) */
+  .mm-career-pin {
+    justify-content: flex-start !important;
+  }
+
+  .mm-career-pin .section-head {
+    margin-bottom: 8px !important;
+  }
+
+  .mm-career-pin .section-head h2 {
+    font-size: clamp(1.22rem, 5.2vw, 1.55rem) !important;
+    line-height: 1.06;
+  }
+
+  .mm-career-intro {
+    display: none !important;
+  }
+
+  .mm-career-pin .home-career-layout {
+    gap: 10px !important;
+  }
+
+  .mm-career-pin .home-career-photo img {
+    height: clamp(165px, 24svh, 210px) !important;
+    max-height: 210px !important;
+    object-fit: cover !important;
+    object-position: center 52% !important;
+  }
+
+  .mm-career-pin .home-career-photo figcaption {
+    font-size: 0.62rem;
+    padding: 4px 8px;
+  }
+
+  .mm-career-pin .home-career-copy {
+    gap: 8px !important;
+  }
+
+  .mm-career-pin .copy-large {
+    font-size: 0.8rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .mm-career-roles-grid {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+  }
+
+  .mm-career-roles-grid > div {
+    padding: 7px 10px !important;
+    gap: 1px !important;
+  }
+
+  .mm-career-roles-grid > div span {
+    font-size: 0.58rem;
+  }
+
+  .mm-career-roles-grid > div strong {
+    font-size: 0.84rem;
+  }
+
+  .mm-career-roles-grid > div small {
+    font-size: 0.72rem;
+  }
+
+  .mm-career-pin .home-career-facts {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    font-size: 0.7rem;
+  }
+
+  .mm-career-pin .home-career-facts span {
+    padding: 7px 10px;
+    line-height: 1.25;
+  }
+
+  .mm-career-pin .btn {
+    padding: 10px 16px;
+    font-size: 0.72rem;
+  }
+
+  /* Darren Hero Mobile: 100svh stability */
+  .dh-hero {
+    height: calc(100svh - 68px) !important;
+    min-height: 460px;
+    max-height: 700px;
+  }
+
+  .dh-intro-band {
+    padding: 36px 0 !important;
+  }
+
+  /* Brands 3D Cloud Mobile: full 100svh, centered, zero overlap */
+  .mm-brands-full-stage canvas {
+    max-width: 320px !important;
+    max-height: 320px !important;
+  }
+}
