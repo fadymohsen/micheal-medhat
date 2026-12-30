@@ -1,0 +1,300 @@
+.section {
+  --blue: #0a66c2;
+  --deep: #142433;
+  --muted-text: #516170;
+  --nav: 77px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse at 76% 50%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 68%), var(--bg);
+  overflow-anchor: none;
+}
+
+.section, .stops > div {scroll-margin-top: var(--nav)}
+.stops, .scene {grid-area: 1/1}
+.stops {pointer-events: none}
+.stops > div, .scene {height: calc(100svh - var(--nav))}
+:global(html:not(.lenis)):has(.section) {scroll-snap-type: y proximity}
+:global(html):has(.section:target) {scroll-behavior: auto}
+.stops > div {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.scene {
+  align-self: start;
+  position: sticky;
+  top: var(--nav);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 5svh, 64px) 5vw;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1110px);
+  max-height: 100%;
+  padding: clamp(24px, 4svh, 46px) clamp(32px, 4.5vw, 68px) clamp(18px, 3svh, 32px);
+  color-scheme: light;
+  color: var(--deep);
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 9px 11px 0 color-mix(in srgb, var(--accent) 68%, var(--bg)), 0 22px 70px #0003;
+}
+
+.panel :is(a, button):focus-visible {outline: 3px solid var(--blue); outline-offset: 2px}
+.header, .header h2, .wordmark, .header a, .author, .badge, .controls, .dots, .controls button {
+  display: flex;
+  align-items: center;
+}
+.header {
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: clamp(18px, 3svh, 32px);
+  border-bottom: 1px solid #dee6ed;
+}
+.header h2 {
+  flex-wrap: wrap;
+  gap: .14em .32em;
+  margin: 0;
+  font-size: clamp(1.3rem, 2.25vw, 2rem);
+  font-weight: 740;
+  letter-spacing: -.045em;
+}
+.wordmark {
+  font-size: 1.1em;
+  font-weight: 820;
+  letter-spacing: -.06em;
+  color: var(--blue);
+}
+.wordmark svg {width: .95em; margin-left: .07em}
+.header a {
+  gap: 8px;
+  padding: 0 19px;
+  min-height: 44px;
+  white-space: nowrap;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .89rem;
+  color: var(--blue);
+  background: #edf5fd;
+  border-radius: 30px;
+  transition: background .2s, color .2s;
+}
+.header a:hover {background: var(--blue); color: white}
+.header a svg {transition: transform .25s}
+.header a:hover svg {transform: translate(2px,-2px)}
+
+.reader {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  overflow: clip;
+}
+.slide {
+  grid-area: 1/1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  justify-content: safe center;
+  overflow: clip;
+  min-height: 0;
+}
+.slide[aria-hidden=true] {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+.slide[data-position="-1"] {transform: translate3d(0, -100%, 0)}
+.slide[data-position="1"] {transform: translate3d(0, 100%, 0)}
+.card {
+  flex: none;
+  padding: clamp(26px, 4svh, 44px) 0;
+  overflow-wrap: anywhere;
+}
+.author {gap: 16px}
+.author h3 {font-size: 1.25rem; font-weight: 760; letter-spacing: -.03em; margin: 0 0 5px}
+.author p {margin: 0; color: var(--muted-text); line-height: 1.45; font-size: .93rem}
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #214a69;
+  background: linear-gradient(135deg, #e1f3ff, #b3d3ee);
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: -.04em;
+}
+.avatar[data-tone="1"] {color: #6b4526; background: linear-gradient(135deg, #fff1d8, #f3cead)}
+.avatar[data-tone="2"] {color: #345954; background: linear-gradient(135deg, #d8f5ec, #accfc7)}
+.avatar[data-tone="3"] {color: #574369; background: linear-gradient(135deg, #eee2fa, #cbb9dd)}
+.avatar svg {
+  width: 26px;
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  color: var(--blue);
+  background: white;
+  border: 2px solid white;
+  border-radius: 4px;
+}
+.badge {
+  gap: 6px;
+  margin-left: auto;
+  padding: 5px 10px;
+  background: #edf5fd;
+  border-radius: 6px;
+  font-size: .81rem;
+  color: #095ba8;
+  font-weight: 600;
+}
+.card blockquote {
+  margin: clamp(18px, 3svh, 32px) 0 0;
+  font-size: clamp(1.2rem, 2vw, 1.72rem);
+  letter-spacing: -.026em;
+  line-height: 1.48;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+.card[data-length=long] blockquote {
+  font-size: clamp(1rem, 1.38vw, 1.23rem);
+  letter-spacing: -.012em;
+  line-height: 1.55;
+}
+.controls {
+  justify-content: center;
+  gap: 18px;
+  border-top: 1px solid #dee6ed;
+  padding-top: clamp(14px, 2.4svh, 24px);
+}
+.controls button {
+  flex-shrink: 0;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--deep);
+  height: 44px;
+}
+.controls .arrow {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #dce3e9;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px #10263712;
+  transition: background .2s, color .2s;
+}
+.arrow:first-child {margin-right: auto}
+.arrow:last-child {margin-left: auto}
+.arrow:disabled {opacity: .4; cursor: default}
+.arrow:not(:disabled):hover {background: var(--blue); color: white}
+.dots button {width: 26px}
+.dots button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 10px;
+  background: #b7c4d0;
+  transition: width .26s, background .26s;
+}
+.dots button[aria-current]::before {width: 24px; background: var(--blue)}
+.dots button:hover::before {background: var(--blue)}
+.count {font-size: .83rem; font-variant-numeric: tabular-nums; color: var(--muted-text); white-space: nowrap}
+.count b {color: var(--blue)}
+
+.expand {
+  position: absolute;
+  inset: auto 0 0;
+  padding-top: 36px;
+  background: linear-gradient(transparent, white 36px);
+}
+.expand button, .dialog button {
+  border: none;
+  background: white;
+  color: var(--blue);
+  padding: 0;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.expand button:hover {text-decoration: underline}
+:global(html):has(.dialog[open]) {overflow: hidden}
+.dialog {
+  width: min(660px, 94vw);
+  max-height: 92svh;
+  border: 0;
+  border-radius: 18px;
+  padding: 0;
+  color: var(--deep);
+  background: white;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {background: #061422bb; backdrop-filter: blur(4px)}
+.dialog > div {padding: clamp(20px, 4vw, 36px)}
+.dialog .author {padding-right: 32px}
+.dialog blockquote {margin: 20px 0 0; white-space: pre-line; line-height: 1.6}
+.dialog button {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  width: 44px;
+  border-radius: 50%;
+  color: var(--deep);
+}
+.dialog button:hover {background: #edf5fd}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide {
+    transition: transform .48s cubic-bezier(.45,0,.15,1), opacity .34s ease-in;
+  }
+  .slide[aria-hidden=true] {
+    transition: transform .48s cubic-bezier(.45,0,.15,1), opacity .32s ease-out, visibility 0s .48s;
+  }
+  .slide[aria-hidden=false] .avatar svg {animation: pop .36s ease-out .2s backwards}
+  .dialog[open] {animation: reveal .23s ease-out}
+  @keyframes reveal {from {opacity: 0; transform: translateY(12px)}}
+  @keyframes pop {from {scale: .5} 65% {scale: 1.12}}
+}
+@media (max-width: 820px) {
+  .section {--nav: 69px}
+  .author {flex-wrap: wrap; gap: 14px}
+  .author > div {flex: 1 1 calc(100% - 80px)}
+  .avatar {width: 54px; height: 54px; font-size: 1rem}
+  .badge {margin-left: 0; font-size: .76rem; padding: 3px 8px}
+  .author h3 {font-size: 1.1rem}
+  .author p {font-size: .85rem}
+  .header a {font-size: .82rem; padding: 0 14px}
+}
+@media (max-width: 660px) {
+  .scene {padding: 20px 16px 26px}
+  .panel {padding: 20px 20px 12px; border-radius: 20px; box-shadow: 5px 7px 0 var(--accent)}
+  .header {flex-direction: column; gap: 10px; padding-bottom: 14px}
+  .header h2 {justify-content: center; font-size: clamp(1rem, 5.1vw, 1.35rem)}
+  .header a {min-height: 36px}
+  .card {padding: 18px 0}
+  .card[data-length=long] {padding: 12px 0}
+  .card[data-length=long] .badge {display: none}
+  .card[data-length=long] blockquote {line-height: 1.45; margin-top: 12px; white-space: normal}
+  .card blockquote {margin-top: 14px; font-size: 1.09rem; line-height: 1.55}
+  .controls {gap: 4px; padding-top: 10px}
+  .controls .arrow {width: 40px; height: 40px}
+  .dots button {width: clamp(17px, 5.5vw, 24px)}
+  .dots button[aria-current]::before {width: 90%}
+  .count {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)}
+}
+@media (max-height: 550px) {
+  .scene {padding-block: 10px 14px}
+  .panel {padding-block: 8px}
+  .header {flex-direction: row; padding-bottom: 6px}
+  .header h2 {font-size: 1rem}
+  .header a {min-height: 36px}
+  .card {padding: 14px 0}
+  .controls {padding-top: 4px}
+}

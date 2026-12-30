@@ -16,7 +16,7 @@ import HorizontalWorkShowcase from '@/components/motion/HorizontalWorkShowcase';
 import ProcessStackDeck from '@/components/motion/ProcessStackDeck';
 import CategorizedBrandShowcase from '@/components/motion/CategorizedBrandShowcase';
 import ScrollMarquee from '@/components/motion/ScrollMarquee';
-import LinkedInRecommendations from '@/components/LinkedInRecommendations';
+import RecommendationCarousel from '@/components/RecommendationCarousel';
 import StatCounter from '@/components/StatCounter';
 
 const typeDelay = (line1: string) => line1.length * 0.04 + 0.15;
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [home, allStudies, brandsPage] = await Promise.all([
+  const [home, allStudies, brandsPage, global] = await Promise.all([
     getHomeContent(),
     getCaseStudies(),
     getBrandsContent(),
@@ -198,10 +198,7 @@ export default async function HomePage() {
         steps={home.processSteps}
       />
 
-      {/* LinkedIn Recommendations — Exact Original Design with Scroll-Driven Slides */}
-      <section className="mm-recs-scroll-section" data-home-animated="1">
-        <LinkedInRecommendations scrollDriven />
-      </section>
+      <RecommendationCarousel profileUrl={global.linkedinUrl} />
 
       {/* CTA — Split Headline + Magnetic Finale */}
       <section className="home-end-cta mm-vh-section">
