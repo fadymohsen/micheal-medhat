@@ -45,22 +45,21 @@ export default function MotionEngine() {
 
     initLenis();
 
-    // Pause Lenis when lightbox opens or mobile nav opens; support Escape on lightbox
-    const observer = new MutationObserver(() => {
-      const lightboxOpen = Boolean(document.querySelector('.lightbox[aria-hidden="false"]'));
-      const navOpen = Boolean(document.querySelector('.nav.open, #mobileNav.open'));
-      if (lightboxOpen || navOpen) {
-        pauseLenis();
-      } else {
-        resumeLenis();
-      }
-    });
+    // Observe only the lightbox element (if present) instead of document.body subtree
+    const lightbox = document.querySelector('.lightbox');
+    const observer = lightbox
+      ? new MutationObserver(() => {
+          if (lightbox.getAttribute('aria-hidden') === 'false') {
+            pauseLenis();
+          } else {
+            resumeLenis();
+          }
+        })
+      : null;
 
-    observer.observe(document.body, {
-      subtree: true,
-      attributes: true,
-      attributeFilter: ['aria-hidden', 'class'],
-    });
+    if (lightbox && observer) {
+      observer.observe(lightbox, { attributes: true, attributeFilter: ['aria-hidden'] });
+    }
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -72,7 +71,7 @@ export default function MotionEngine() {
 
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      observer.disconnect();
+      observer?.disconnect();
       destroyLenis();
     };
   }, [pathname.startsWith('/admin')]);

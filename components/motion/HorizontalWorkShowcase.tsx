@@ -69,7 +69,7 @@ export default function HorizontalWorkShowcase({
           end: () => `+=${Math.round(window.innerHeight * Math.max(2.0, steps * 0.85))}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.45,
+          scrub: 0.15,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {

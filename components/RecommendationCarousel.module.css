@@ -1,7 +1,7 @@
 .section {
-  --blue: #0a66c2;
-  --deep: #142433;
-  --muted-text: #516170;
+  --blue: var(--accent);
+  --deep: var(--ink);
+  --muted-text: var(--muted);
   --nav: 77px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -36,11 +36,12 @@
   width: min(100%, 1110px);
   max-height: 100%;
   padding: clamp(24px, 4svh, 46px) clamp(32px, 4.5vw, 68px) clamp(18px, 3svh, 32px);
-  color-scheme: light;
+  color-scheme: dark;
   color: var(--deep);
-  background: #fff;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 28px;
-  box-shadow: 9px 11px 0 color-mix(in srgb, var(--accent) 68%, var(--bg)), 0 22px 70px #0003;
+  box-shadow: 9px 11px 0 color-mix(in srgb, var(--accent) 55%, var(--bg)), 0 22px 70px rgba(0, 0, 0, 0.35);
 }
 
 .panel :is(a, button):focus-visible {outline: 3px solid var(--blue); outline-offset: 2px}
@@ -52,7 +53,7 @@
   justify-content: space-between;
   gap: 16px;
   padding-bottom: clamp(18px, 3svh, 32px);
-  border-bottom: 1px solid #dee6ed;
+  border-bottom: 1px solid var(--line);
 }
 .header h2 {
   flex-wrap: wrap;
@@ -77,12 +78,13 @@
   text-decoration: none;
   font-weight: 700;
   font-size: .89rem;
-  color: var(--blue);
-  background: #edf5fd;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg2));
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
   border-radius: 30px;
-  transition: background .2s, color .2s;
+  transition: background .2s, color .2s, border-color .2s;
 }
-.header a:hover {background: var(--blue); color: white}
+.header a:hover {background: var(--accent); color: var(--bg); border-color: var(--accent)}
 .header a svg {transition: transform .25s}
 .header a:hover svg {transform: translate(2px,-2px)}
 
@@ -126,33 +128,35 @@
   height: 62px;
   flex-shrink: 0;
   border-radius: 50%;
-  color: #214a69;
-  background: linear-gradient(135deg, #e1f3ff, #b3d3ee);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg2));
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
   font-size: 1.2rem;
   font-weight: 750;
   letter-spacing: -.04em;
 }
-.avatar[data-tone="1"] {color: #6b4526; background: linear-gradient(135deg, #fff1d8, #f3cead)}
-.avatar[data-tone="2"] {color: #345954; background: linear-gradient(135deg, #d8f5ec, #accfc7)}
-.avatar[data-tone="3"] {color: #574369; background: linear-gradient(135deg, #eee2fa, #cbb9dd)}
+.avatar[data-tone="1"] {color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, var(--bg))}
+.avatar[data-tone="2"] {color: var(--accent2); background: color-mix(in srgb, var(--accent2) 22%, var(--bg)); border-color: color-mix(in srgb, var(--accent2) 40%, var(--line))}
+.avatar[data-tone="3"] {color: var(--ink); background: color-mix(in srgb, var(--ink) 14%, var(--bg2)); border-color: color-mix(in srgb, var(--ink) 28%, var(--line))}
 .avatar svg {
   width: 26px;
   position: absolute;
   right: -4px;
   bottom: -3px;
-  color: var(--blue);
-  background: white;
-  border: 2px solid white;
+  color: var(--accent);
+  background: var(--surface);
+  border: 2px solid var(--surface);
   border-radius: 4px;
 }
 .badge {
   gap: 6px;
   margin-left: auto;
   padding: 5px 10px;
-  background: #edf5fd;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg2));
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
   border-radius: 6px;
   font-size: .81rem;
-  color: #095ba8;
+  color: var(--accent);
   font-weight: 600;
 }
 .card blockquote {
@@ -171,7 +175,7 @@
 .controls {
   justify-content: center;
   gap: 18px;
-  border-top: 1px solid #dee6ed;
+  border-top: 1px solid var(--line);
   padding-top: clamp(14px, 2.4svh, 24px);
 }
 .controls button {
@@ -186,39 +190,40 @@
 .controls .arrow {
   width: 46px;
   height: 46px;
-  border: 1px solid #dce3e9;
+  border: 1px solid var(--line);
   border-radius: 50%;
-  box-shadow: 0 3px 10px #10263712;
-  transition: background .2s, color .2s;
+  background: color-mix(in srgb, var(--bg2) 70%, transparent);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  transition: background .2s, color .2s, border-color .2s;
 }
 .arrow:first-child {margin-right: auto}
 .arrow:last-child {margin-left: auto}
-.arrow:disabled {opacity: .4; cursor: default}
-.arrow:not(:disabled):hover {background: var(--blue); color: white}
+.arrow:disabled {opacity: .35; cursor: default}
+.arrow:not(:disabled):hover {background: var(--accent); border-color: var(--accent); color: var(--bg)}
 .dots button {width: 26px}
 .dots button::before {
   content: '';
   width: 8px;
   height: 8px;
   border-radius: 10px;
-  background: #b7c4d0;
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
   transition: width .26s, background .26s;
 }
-.dots button[aria-current]::before {width: 24px; background: var(--blue)}
-.dots button:hover::before {background: var(--blue)}
+.dots button[aria-current]::before {width: 24px; background: var(--accent)}
+.dots button:hover::before {background: var(--accent)}
 .count {font-size: .83rem; font-variant-numeric: tabular-nums; color: var(--muted-text); white-space: nowrap}
-.count b {color: var(--blue)}
+.count b {color: var(--accent)}
 
 .expand {
   position: absolute;
   inset: auto 0 0;
   padding-top: 36px;
-  background: linear-gradient(transparent, white 36px);
+  background: linear-gradient(transparent, var(--surface) 36px);
 }
 .expand button, .dialog button {
   border: none;
-  background: white;
-  color: var(--blue);
+  background: var(--surface);
+  color: var(--accent);
   padding: 0;
   min-height: 44px;
   font-size: .9rem;
@@ -229,14 +234,14 @@
 .dialog {
   width: min(660px, 94vw);
   max-height: 92svh;
-  border: 0;
+  border: 1px solid var(--line);
   border-radius: 18px;
   padding: 0;
   color: var(--deep);
-  background: white;
+  background: var(--surface);
   overscroll-behavior: contain;
 }
-.dialog::backdrop {background: #061422bb; backdrop-filter: blur(4px)}
+.dialog::backdrop {background: rgba(6, 14, 22, 0.78); backdrop-filter: blur(6px)}
 .dialog > div {padding: clamp(20px, 4vw, 36px)}
 .dialog .author {padding-right: 32px}
 .dialog blockquote {margin: 20px 0 0; white-space: pre-line; line-height: 1.6}
@@ -248,7 +253,7 @@
   border-radius: 50%;
   color: var(--deep);
 }
-.dialog button:hover {background: #edf5fd}
+.dialog button:hover {background: color-mix(in srgb, var(--accent) 16%, var(--bg2))}
 
 @media (prefers-reduced-motion: no-preference) {
   .slide {

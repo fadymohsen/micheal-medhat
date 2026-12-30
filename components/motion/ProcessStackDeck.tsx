@@ -56,7 +56,7 @@ export default function ProcessStackDeck({
           end: () => `+=${Math.round(window.innerHeight * 1.85)}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.45,
+          scrub: 0.15,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {

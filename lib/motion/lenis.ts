@@ -13,8 +13,7 @@ export function initLenis(): Lenis {
   if (activeLenis) return activeLenis;
 
   const lenis = new Lenis({
-    duration: 1.25,
-    easing: (t) => Math.min(1, 1 - Math.pow(2, -10 * t)),
+    lerp: 0.14,
     smoothWheel: true,
     syncTouch: false,
   });

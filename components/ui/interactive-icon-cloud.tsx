@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 import {
   Cloud,
@@ -128,10 +128,20 @@ export function BrandIconCloud({
   brands: CloudBrandItem[];
   cloudKey?: string;
 }) {
-  const [mounted, setMounted] = useState(false);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const host = hostRef.current;
+    if (!host) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        setInView(Boolean(entries[0]?.isIntersecting));
+      },
+      { rootMargin: '250px 0px' }
+    );
+    io.observe(host);
+    return () => io.disconnect();
   }, []);
 
   const nodes = useMemo(() => {
@@ -148,42 +158,42 @@ export function BrandIconCloud({
     ).flat();
   }, [brands]);
 
-  if (!mounted || !nodes.length) {
-    return <div className="mm-cloud-placeholder" aria-hidden="true" />;
-  }
-
   return (
-    <div className="mm-brand-cloud-canvas">
-      <Cloud
-        key={cloudKey}
-        id={`mm-brand-cloud-${cloudKey.replace(/[^a-z0-9]/gi, '-')}`}
-        {...cloudProps}
-        canvasProps={{
-          style: {
-            width: 'min(100%, 76vh)',
-            height: 'min(100%, 56vh)',
-            maxWidth: '760px',
-            maxHeight: '500px',
-          },
-        }}
-      >
-        {nodes.map((item) => (
-          <a
-            key={item.uid}
-            href="#brands"
-            title={item.name}
-            onClick={(e) => e.preventDefault()}
-          >
-            <img
-              src={item.src}
-              alt={item.name}
-              width={56}
-              height={56}
-              style={{ objectFit: 'contain' }}
-            />
-          </a>
-        ))}
-      </Cloud>
+    <div ref={hostRef} className="mm-brand-cloud-canvas">
+      {inView && nodes.length > 0 ? (
+        <Cloud
+          key={cloudKey}
+          id={`mm-brand-cloud-${cloudKey.replace(/[^a-z0-9]/gi, '-')}`}
+          {...cloudProps}
+          canvasProps={{
+            style: {
+              width: 'min(100%, 76vh)',
+              height: 'min(100%, 56vh)',
+              maxWidth: '760px',
+              maxHeight: '500px',
+            },
+          }}
+        >
+          {nodes.map((item) => (
+            <a
+              key={item.uid}
+              href="#brands"
+              title={item.name}
+              onClick={(e) => e.preventDefault()}
+            >
+              <img
+                src={item.src}
+                alt={item.name}
+                width={56}
+                height={56}
+                style={{ objectFit: 'contain' }}
+              />
+            </a>
+          ))}
+        </Cloud>
+      ) : (
+        <div className="mm-cloud-placeholder" aria-hidden="true" />
+      )}
     </div>
   );
 }
